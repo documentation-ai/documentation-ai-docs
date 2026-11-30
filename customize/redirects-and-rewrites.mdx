@@ -36,6 +36,8 @@ Common use cases for redirects include:
 
   To move a whole section, use a [wildcard](#wildcards): `/beta/:slug*` as the source and `/v2/:slug*` as the destination.
 
+  <Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016449816-32rhi0maky8-redirects-wildcard-rule-form.png?fm=auto&auto=compress%2Cformat" width="1586" height="880" alt="The Add Redirect form under Redirect Rules with a wildcard rule: /guides/:slug* as the Source and /docs/guides/:slug* as the Destination, Status code 308" caption="A wildcard rule that moves a whole section." style="width: 793px; height: auto; margin: 0 auto;" />
+
   </Step>
   <Step title="Choose a status code" icon="list">
 
@@ -48,6 +50,8 @@ Common use cases for redirects include:
 
   </Step>
 </Steps>
+
+<Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016445957-nyd808312sb-redirects-source-pattern-help.png?fm=auto&auto=compress%2Cformat" width="1586" height="880" alt="The pattern help shown when hovering the info icon next to Source" caption="The pattern help next to Source." style="width: 793px; height: auto; margin: 0 auto;" />
 
 Hover the info icon next to **Source** for a reminder of the pattern syntax. The form refuses a rule written in a way the site can't use: a source with two `*`, a `?` or `#` in a source, or a destination that uses a parameter its source doesn't have. It doesn't check where a rule sends visitors, so watch for [redirect loops](#avoid-redirect-loops) and [patterns that match existing pages](#patterns-and-existing-pages).
 

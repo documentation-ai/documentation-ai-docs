@@ -264,7 +264,7 @@ The server provides 43 tools. Read-only tools never change your documentation. D
 
 Most tools also accept `organizationId` and `documentationId` to work on a specific project, and `branch` to work on a specific branch. Tools that return lists accept `limit` and `cursor` to page through results.
 
-You can also connect with an API key, sent as a Bearer token, instead of signing in. A key belongs to one documentation project and has no person behind it, so it gets fewer tools. It does not get `list_projects`, `select_project`, `list_changes`, `diff_page`, the tools that edit pages, `documentation.json`, or banners, `publish`, `resolve_conflict`, the revert tools, `update_site_access`, or the create tools. A key with the editor or admin role can also comment, manage branches, and add or replace media.
+You can also connect with an API key, sent as a Bearer token, instead of signing in. A key belongs to one documentation project and has no person behind it, so it gets fewer tools. It does not get `list_projects`, `select_project`, `list_changes`, `diff_page`, the tools that edit pages, `documentation.json`, or banners, `publish`, `resolve_conflict`, the revert tools, `update_site_access`, or the create tools. A key with the commenter role or above can also comment, and one with the editor or admin role can also manage branches and add or replace media.
 
 ### Projects
 

@@ -442,6 +442,8 @@ There are two kinds:
 - An **endpoint badge** sits beside the endpoint's title on its page. For endpoints generated from a group's spec, the first one also shows beside the endpoint in the sidebar.
 - A **parameter badge** sits beside the name of a parameter, a request body field or a response field.
 
+<Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016413993-ik921qq0azl-api-reference-endpoint-badges.png?fm=auto&auto=compress%2Cformat" width="1463" height="916" alt="An endpoint page with a v2 endpoint badge before the title, a Beta endpoint badge after it, and an Internal parameter badge on the cursor query parameter" caption="Endpoint badges beside the title, and a parameter badge beside a query parameter." style="width: 731px; height: auto; margin: 0 auto;" />
+
 ### Endpoint badge
 
 Add `x-badges` to an operation:
@@ -471,6 +473,8 @@ badges: "Beta:orange, Internal"
 
 The sidebar badge of a connected page is the page's own `badge` in `documentation.json`.
 
+<Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016422654-72de3bveawf-api-reference-sidebar-badges.png?fm=auto&auto=compress%2Cformat" width="743" height="592" alt="The sidebar of an API reference group: List pets with a Beta badge, Update a pet with an Internal badge and Delete a pet with a Deprecated badge" caption="Endpoint badges in the sidebar." style="width: 371px; height: auto; margin: 0 auto;" />
+
 ### Parameter badge
 
 Add `x-badges` to a parameter or to a schema property. It works for path, query and header parameters, request body fields and response fields, at any depth:
@@ -497,6 +501,8 @@ components:
 ```
 
 Parameter badges show after **Required** and **Deprecated**.
+
+<Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016418975-xodta5a35na-api-reference-parameter-badge.png?fm=auto&auto=compress%2Cformat" width="1463" height="642" alt="A request body field named nickname with a green New parameter badge" caption="A parameter badge with a colour, on a request body field." style="width: 731px; height: auto; margin: 0 auto;" />
 
 ### Badge fields
 

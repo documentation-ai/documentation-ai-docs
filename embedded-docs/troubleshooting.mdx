@@ -9,7 +9,7 @@ Start in your browser's console. The embed logs every problem there as `[Documen
 
 | Code | What it means | How to fix it |
 | --- | --- | --- |
-| `origin_not_allowed` | The page's origin isn't one of the key's allowed origins. | Add the exact origin, including its port, in **Settings > Embed** with **Edit**. Changes apply within a few minutes. |
+| `origin_not_allowed` | The page's origin isn't one of the key's allowed origins. | Add the exact origin, including its port, in **Settings > Embed** with **Edit**. For a port that changes on your machine, add a [local development](/embedded-docs/keys-and-origins#local-development) origin such as `http://localhost:*`. Changes apply within a few minutes. |
 | `publishable_key_invalid` | The key is mistyped, revoked, or belongs to another docs site. | Copy the key again from **Settings > Embed**. If it was revoked, create a new key. |
 | `publishable_key_expired` | The key's expiry date has passed. | Create a new key. Expiry can't be extended. |
 | `invalid_token` | The reader token was already used, is more than 60 seconds old, was mistyped, or was made with another embed key. On JWT sites, the JWT failed verification. | Get a new token for every `identify()` call, and make sure your token endpoint's response isn't cached. |

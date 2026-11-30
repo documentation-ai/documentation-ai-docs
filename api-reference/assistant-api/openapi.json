@@ -185,7 +185,7 @@
                 "required": ["origin"],
                 "additionalProperties": false,
                 "properties": {
-                  "origin": { "type": "string", "minLength": 1, "maxLength": 267, "description": "One of the key's allowed origins, exactly as the browser sends it.", "example": "https://app.acme.com" },
+                  "origin": { "type": "string", "minLength": 1, "maxLength": 267, "description": "The visitor's page origin, exactly as the browser sends it, which one of the key's allowed origins covers. Never a wildcard: for a key that allows `http://localhost:*`, send the page's own origin, such as `http://localhost:5173`.", "example": "https://app.acme.com" },
                   "signed_in": { "type": "boolean", "default": true, "description": "Whether the visitor is signed in to your product. `false` limits the credential to public pages." },
                   "roles": { "type": "array", "maxItems": 100, "items": { "type": "string", "minLength": 1, "maxLength": 64 }, "description": "The visitor's roles. Only roles the key also has are kept, each time the credential is used." },
                   "expires_in_seconds": { "type": "integer", "minimum": 60, "maximum": 3600, "default": 900, "description": "From 60 to 3,600. Defaults to 900 (15 minutes)." }
@@ -350,7 +350,7 @@
           "access": { "type": "string", "enum": ["public", "protected"], "description": "What the key is set to read: public pages only, or protected pages too." },
           "answers_from": { "type": "string", "nullable": true, "enum": ["all_pages", "public_pages", "protected_pages", null], "description": "What the key answers from on the site as it is published now. `null` when that can't be worked out, such as before the site is published." },
           "access_roles": { "type": "array", "items": { "type": "string" }, "description": "The roles the key reads. Secret key only." },
-          "allowed_origins": { "type": "array", "items": { "type": "string" }, "description": "The origins whose pages can use the key. Secret key only." },
+          "allowed_origins": { "type": "array", "items": { "type": "string" }, "description": "The origins whose pages can use the key: exact origins, or on local development hosts a wildcard such as `http://localhost:*`. Secret key only." },
           "requests_per_minute": { "type": "number", "description": "The key's request limit per minute." },
           "expires_at": { "type": "string", "format": "date-time", "nullable": true, "description": "When the key expires, in ISO 8601 UTC, or `null` if it never does." }
         }

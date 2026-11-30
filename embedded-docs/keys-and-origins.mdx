@@ -29,10 +29,34 @@ Each docs site can have up to 50 keys. Use separate keys for separate products o
 
 An origin is a site's scheme, host and port, with no path, such as `https://app.example.com` or `https://app.example.com:8443`. The embed works only on the origins its key lists.
 
-- Use `https`. Plain `http` works only for `localhost`, `127.0.0.1` and `[::1]`.
-- List each origin in full. Wildcards such as `https://*.example.com` aren't supported.
+- Use `https`. Plain `http` works only for [local development](#local-development) hosts.
+- List each public origin in full. Wildcards such as `https://*.example.com` aren't supported for public sites.
 - Add every environment that shows your docs: production, staging and your development server.
 - A key with no origins loads nowhere. Each key can have up to 50 origins.
+
+### Local development
+
+On your own machine, origins can be looser, so the embed works however your development setup serves the page. Local development hosts are `localhost`, `127.0.0.1`, and any name ending in `.localhost` or `.local`. On these hosts an origin can:
+
+- use plain `http`;
+- start a name with `*.` for every name below it, such as `*.local` (not an address such as `127.0.0.1`);
+- end with `:*` for any port.
+
+| Origin | Matches | Use it for |
+| ------ | ------- | ---------- |
+| `http://localhost:*` | `localhost` on any port | A dev server or desktop app that picks a free port when it starts, such as an Electron shell |
+| `http://*.localhost:*` | `app.localhost`, `docs.app.localhost`, on any port | Several projects on one machine, each with its own name |
+| `http://*.local:*` | Any `.local` name, on any port | Projects served by name on your network |
+| `http://project-a.local:5173` | That name and port only | One project |
+
+A wildcard origin matches the way a browser reads it in a security policy:
+
+- `*.local` covers the names below `local`, not a host named `local` itself.
+- An origin without a port matches the scheme's default port only (80 for `http`). Add `:*` for any port.
+- The scheme must match: `http://*.local:*` doesn't cover `https://app.local`. If your local pages use `https`, add `https://*.local:*` as well.
+- Wildcards work on local development hosts only. Public origins stay exact and use `https`.
+- Use `localhost` rather than `[::1]` for an embed. A browser's security policy has no way to write an IPv6 address, so the docs can't let a page on `[::1]` frame them.
+- A browser treats a plain `http` page on a `.local` name as not secure, so the copy buttons in the embedded docs don't work there. `localhost` and `.localhost` names don't have this limit.
 
 ## Edit a key
 

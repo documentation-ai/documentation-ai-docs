@@ -84,7 +84,7 @@ DocumentationAI.Widget({ target: '#help', defaultView: 'docs', assistant: false 
 
 ## Match your product's look
 
-- **Light and dark**: pass `theme` to `init()`, then call `setTheme()` from your app's theme switch. Without `theme`, embedded docs open in your docs site's [default theme](/customize/colors-and-typography#choose-a-default-theme). If your docs site has **Lock theme** on, embedded docs keep that theme whatever your app asks for.
+- **Light and dark**: pass `theme` to `init()`, then call `setTheme()` from your app's theme switch. Embedded docs take their theme from your app, or from the reader's device when you don't pass `theme`. Your docs site's [**Default theme** and **Lock theme**](/customize/colors-and-typography#choose-a-default-theme) don't apply to them.
 - **Brand color**: pass `accentColor` to `init()` to use your color in the AI Assistant. Without it, the AI Assistant uses your docs site's brand color.
 
 ```js

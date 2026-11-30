@@ -6,7 +6,7 @@ description: >-
 ---
 ## Overview
 
-The Authoring MCP Server lets an MCP-compatible AI client work in your documentation project. It can read pages, write and reorganize content, add images and files, update `documentation.json`, manage branches, and publish changes.
+The Authoring MCP Server lets an MCP-compatible AI client work in your documentation project. It can read pages, write and reorganize content, add images and files, update `documentation.json`, manage branches, comment on pages, and publish changes. It can also check deployments, read your site's analytics, set who can read your site, and create organizations and documentation projects.
 
 This is the server your **documentation team** connects to, and it uses your role on each documentation project. To give readers AI access to your published docs, use the [Reader MCP Server](/ai/reader-mcp-server). To work over HTTP from your own scripts or CI/CD, use the [REST API](/api-reference/overview).
 
@@ -17,6 +17,8 @@ This is the server your **documentation team** connects to, and it uses your rol
 - Publishing a branch includes every unpublished change on it, including your teammates' edits.
 - Media is the exception. Your media library is shared by every branch, so importing, replacing, or deleting a file takes effect right away. Replacing or deleting a file changes every page that uses it, including your live site.
 - [Banners](/customize/banners) are another exception. They belong to your live site, not to a branch, so adding, changing, or deleting one reaches readers right away.
+- Site access is another exception. Changing who can read your site redeploys your live branch, so readers get the change once that deployment finishes.
+- Comments don't change page content. A comment the agent writes appears in the editor right away, the same as a teammate's comment.
 
 <Callout kind="alert" collapsed="false">
   The server acts with your Documentation.AI permissions. Connect it only to AI clients you trust, and ask the agent to work on a separate branch when you want a review before anything goes live.
@@ -30,7 +32,7 @@ How you connect depends on your AI client:
 - **ChatGPT:** install the [Documentation.AI plugin](https://chatgpt.com/plugins/plugin_asdk_app_6adb3cc1852881918af40a4c81a9c271) from the ChatGPT plugin directory. You don't need the server URL.
 - **Claude Code, Cursor, VS Code, and other MCP clients:** add the server URL below to your client.
 
-Either way, you then sign in with your Documentation.AI account. No API keys are needed.
+Either way, you then sign in with your Documentation.AI account. No API keys are needed. If you don't have an account yet, sign up from the sign-in screen. You come back to the approval screen to finish connecting.
 
 ```text
 https://api.documentation.ai/mcp
@@ -138,6 +140,8 @@ https://api.documentation.ai/mcp
 
 Tell the agent which documentation project and branch to work on, ideally in your first message. It finds and selects the project with `list_projects` and `select_project`, and works on your live branch unless you name a different one. If you belong to more than one organization, naming the project saves the agent from guessing.
 
+If you don't belong to an organization yet, ask the agent to create one. It creates the organization with its first documentation project, which starts with starter pages and is published at its docs address. The agent can also add another documentation project to an organization you belong to.
+
 For example: `Use the Acme Docs project and create a branch called update-billing-guides.`
 
 ## Example workflow
@@ -180,7 +184,8 @@ The agent can change your live documentation, so how you ask matters as much as 
 - **Ask for targeted edits.** Ask the agent to change the sections that need it rather than rewrite whole pages. A targeted edit touches only the text it names, so a teammate editing the same page at the same time keeps their changes.
 - **Have it check the syntax first.** Ask the agent to look up a component before it uses one, and the settings reference before it changes `documentation.json`. Documentation.AI components have their own attributes, and components from other platforms don't render.
 - **Review before you publish.** Ask for a summary of what changed and the diff of each page, or open the Changes panel in the editor. Publishing a branch includes every unpublished change on it, including your teammates' edits.
-- **Keep confirmations on.** Leave your client's approval prompts on for tools that publish, merge, delete, or overwrite content. Media and banner changes take effect right away, without a publish step.
+- **Check the deployment.** After a publish, ask the agent whether the deployment finished. It tells you when the site is updated, and why the build failed if it did.
+- **Keep confirmations on.** Leave your client's approval prompts on for tools that publish, merge, delete, or overwrite content, or change who can read your site. Media, banner, and site access changes take effect without a publish step.
 
 Prompts that follow these practices look like this:
 
@@ -209,7 +214,7 @@ For step-by-step instructions, limits, and supported file types, see [Media libr
 
 ## Tools reference
 
-The server provides 36 tools. Read-only tools never change your documentation. Destructive tools can overwrite or discard content, including your teammates' unpublished edits, so most clients ask you to confirm them first. Only tools that add something new, such as creating a page or importing a file, go through without a prompt.
+The server provides 43 tools. Read-only tools never change your documentation. Destructive tools can overwrite or discard content, including your teammates' unpublished edits, so most clients ask you to confirm them first. Only tools that add something new, such as creating a page or importing a file, go through without a prompt.
 
 | Tool                      | What it does                                                | Minimum role | Behavior        |
 | ------------------------- | ----------------------------------------------------------- | ------------ | --------------- |
@@ -229,6 +234,12 @@ The server provides 36 tools. Read-only tools never change your documentation. D
 | `list_media`              | Lists files in your media library, with URLs and snippets   | Viewer       | Read-only       |
 | `search_media`            | Finds files in your media library by name or alt text       | Viewer       | Read-only       |
 | `list_banners`            | Lists your site's banners in the order readers see them     | Viewer       | Read-only       |
+| `list_comments`           | Lists comment threads on a page or a branch                 | Viewer       | Read-only       |
+| `get_deployment`          | Reports whether a deployment finished, and why it failed    | Viewer       | Read-only       |
+| `get_analytics`           | Returns your site's analytics reports                       | Viewer       | Read-only       |
+| `create_organization`     | Creates an organization and its first project               | Any account  | Makes changes   |
+| `create_documentation`    | Creates another documentation project in an organization    | Org member   | Makes changes   |
+| `comment`                 | Starts, replies to, resolves, or reopens a comment thread   | Commenter    | Makes changes   |
 | `create_page`             | Creates a page or another file                              | Editor       | Makes changes   |
 | `create_branch`           | Creates a branch                                            | Editor       | Makes changes   |
 | `import_media`            | Adds files to your media library from URLs                  | Editor       | Makes changes   |
@@ -249,8 +260,11 @@ The server provides 36 tools. Read-only tools never change your documentation. D
 | `update_banner`           | Changes a banner on your live site                          | Editor       | Destructive     |
 | `delete_banner`           | Deletes a banner from your live site                        | Editor       | Destructive     |
 | `delete_media`            | Deletes files from your media library                       | Admin        | Destructive     |
+| `update_site_access`      | Sets who can read your published site                       | Admin        | Destructive     |
 
 Most tools also accept `organizationId` and `documentationId` to work on a specific project, and `branch` to work on a specific branch. Tools that return lists accept `limit` and `cursor` to page through results.
+
+You can also connect with an API key, sent as a Bearer token, instead of signing in. A key belongs to one documentation project and has no person behind it, so it gets fewer tools. It does not get `list_projects`, `select_project`, `list_changes`, `diff_page`, the tools that edit pages, `documentation.json`, or banners, `publish`, `resolve_conflict`, the revert tools, `update_site_access`, or the create tools. A key with the editor or admin role can also comment, manage branches, and add or replace media.
 
 ### Projects
 
@@ -276,6 +290,38 @@ Most tools also accept `organizationId` and `documentationId` to work on a speci
   </ParamField>
 </Expandable>
 
+<Expandable title="create_organization" default-open="false">
+  Creates an organization with its first documentation project, and selects that project. Use it when you don't belong to an organization yet, or want a new one. You become the organization owner and the admin of the project.
+
+  The project is named after the company, starts with starter pages, and is published at its docs address. The site is live once that first publish finishes, in about a minute. The result has the organization, the documentation project and your role on it, the site URL, and a link to open the project in the dashboard.
+
+  <ParamField body="companyName" param-type="string" required="true" deprecated="false" show-location="false">
+    Company or team name, up to 100 characters. It also names the first documentation project.
+  </ParamField>
+
+  <ParamField body="docsAddress" param-type="string" required="false" deprecated="false" show-location="false">
+    Docs address: lowercase letters, digits, and hyphens, such as `acme`. The site is served at `acme.documentationai.com`. Omit it to make one from the name. Pass one when the name has no Latin letters. A taken address is refused with a free one to try.
+  </ParamField>
+</Expandable>
+
+<Expandable title="create_documentation" default-open="false">
+  Creates another documentation project in an organization you belong to, and selects it. You become the admin of the project. Like the first project, it starts with starter pages, is published at its docs address, and returns the site URL and a dashboard link.
+
+  Each plan allows a set number of documentation projects. Past that number, the call is refused with where to upgrade.
+
+  <ParamField body="organizationId" param-type="string" required="true" deprecated="false" show-location="false">
+    Organization ID from `list_projects`
+  </ParamField>
+
+  <ParamField body="name" param-type="string" required="true" deprecated="false" show-location="false">
+    Documentation project name
+  </ParamField>
+
+  <ParamField body="docsAddress" param-type="string" required="false" deprecated="false" show-location="false">
+    Docs address, as for `create_organization`. Omit it to make one from the name.
+  </ParamField>
+</Expandable>
+
 ### Authoring reference
 
 <Expandable title="get_component_reference" default-open="false">
@@ -297,9 +343,25 @@ Most tools also accept `organizationId` and `documentationId` to work on a speci
 ### Read content
 
 <Expandable title="get_site_config" default-open="false">
-  Returns your `documentation.json`, including navigation, branding, and site settings.
+  Returns your `documentation.json`, including navigation, branding, and site settings, with unpublished changes. On a large site, the agent can read an outline of the navigation, one part of the file, or the entries that match a search.
 
-  **Parameters:** `branch` (optional)
+  It also returns `site`, where your site is served: its live URL, docs address, and any custom domain or subpath. And it returns `access`, who can read your site.
+
+  <ParamField body="outline" param-type="boolean" required="false" deprecated="false" show-location="false">
+    Return an outline of the navigation instead of the file: each tab and group with its pointer and the number of pages beneath it
+  </ParamField>
+
+  <ParamField body="depth" param-type="integer" required="false" deprecated="false" show-location="false">
+    With `outline`, how many navigation levels to show. `1` shows the top level only.
+  </ParamField>
+
+  <ParamField body="find" param-type="string" required="false" deprecated="false" show-location="false">
+    Return the navigation entries whose title or path contains this text, each with its pointer
+  </ParamField>
+
+  <ParamField body="pointer" param-type="string" required="false" deprecated="false" show-location="false">
+    JSON pointer to one part of the file, such as `/navigation/tabs/0` or `/colors`. With `outline` or `find`, it limits them to that part of the navigation.
+  </ParamField>
 </Expandable>
 
 <Expandable title="list_pages" default-open="false">
@@ -309,15 +371,31 @@ Most tools also accept `organizationId` and `documentationId` to work on a speci
 </Expandable>
 
 <Expandable title="get_page" default-open="false">
-  Returns the content of a file, including unpublished changes.
+  Returns the content of a file, including unpublished changes. A file over 200 KB is too large to return whole, so its opening lines come back, with an outline for a page. The agent then reads the rest a part at a time.
 
   <ParamField body="path" param-type="string" required="true" deprecated="false" show-location="false">
     File path including the extension, such as `guides/setup.mdx`
   </ParamField>
+
+  <ParamField body="offset" param-type="integer" required="false" deprecated="false" show-location="false">
+    First line to return, counting from 1
+  </ParamField>
+
+  <ParamField body="limit" param-type="integer" required="false" deprecated="false" show-location="false">
+    How many lines to return from `offset`. Defaults to 400.
+  </ParamField>
+
+  <ParamField body="find" param-type="string" required="false" deprecated="false" show-location="false">
+    Return the lines that contain this text, with their line numbers, instead of the file
+  </ParamField>
+
+  <ParamField body="outline" param-type="boolean" required="false" deprecated="false" show-location="false">
+    For a page, return its headings and components with the lines each spans, instead of the file
+  </ParamField>
 </Expandable>
 
 <Expandable title="search" default-open="false">
-  Searches your published documentation and returns matching pages with a title, link, and snippet.
+  Searches your published documentation by meaning and keyword, and returns matching pages with a title, path, link, and snippet.
 
   <ParamField body="query" param-type="string" required="true" deprecated="false" show-location="false">
     What to search for
@@ -326,6 +404,10 @@ Most tools also accept `organizationId` and `documentationId` to work on a speci
   <ParamField body="limit" param-type="integer" required="false" deprecated="false" show-location="false">
     Maximum number of results, from 1 to 50. Defaults to 10.
   </ParamField>
+
+  <ParamField body="semanticRatio" param-type="number" required="false" deprecated="false" show-location="false">
+    Balance between meaning and exact words, from `0` (keywords only) to `1` (meaning only). Defaults to `0.75`. Lower it to find an exact term, such as a function or header name.
+  </ParamField>
 </Expandable>
 
 <Expandable title="fetch" default-open="false">
@@ -333,6 +415,54 @@ Most tools also accept `organizationId` and `documentationId` to work on a speci
 
   <ParamField body="id" param-type="string" required="true" deprecated="false" show-location="false">
     The `id` from a search result
+  </ParamField>
+</Expandable>
+
+<Expandable title="get_analytics" default-open="false">
+  Returns one analytics report for your site, as the dashboard's Analytics screens show it. Use it to find what to write or fix next. It never returns readers' email addresses.
+
+  - `overview`: views by people and AI agents, feedback, and AI Assistant answers, compared with the period before
+  - `traffic`: views per day
+  - `pages` and `referrers`: the most-read pages, and where readers came from
+  - `agents`: which AI agents and bots read your docs
+  - `feedback` and `feedback_comments`: thumbs up and down per page, then one page's comments
+  - `search` and `search_queries`: searches on your site, and what readers searched for
+  - `ai_questions` and `ai_answer_feedback`: what readers asked the AI Assistant, and how they rated the answers
+
+  <ParamField body="report" param-type="string" required="true" deprecated="false" show-location="false">
+    The report to return, from the list above
+  </ParamField>
+
+  <ParamField body="startDate" param-type="string" required="false" deprecated="false" show-location="false">
+    First day, `YYYY-MM-DD` in UTC. Defaults to 7 days before `endDate`. A range covers at most 90 days.
+  </ParamField>
+
+  <ParamField body="endDate" param-type="string" required="false" deprecated="false" show-location="false">
+    Last day, `YYYY-MM-DD` in UTC. Defaults to today.
+  </ParamField>
+
+  <ParamField body="audience" param-type="string" required="false" deprecated="false" show-location="false">
+    Whose visits to count: `human`, `agent`, or `other_bot`. Defaults to `human`, or `agent` for the `agents` report. The feedback reports take `human` or `agent`.
+  </ParamField>
+
+  <ParamField body="pagePath" param-type="string" required="false" deprecated="false" show-location="false">
+    For `feedback`, only pages whose path contains this text. For `feedback_comments`, the page to read comments for, which is required.
+  </ParamField>
+
+  <ParamField body="noResultsOnly" param-type="boolean" required="false" deprecated="false" show-location="false">
+    For `search_queries`, only searches that found nothing
+  </ParamField>
+
+  <ParamField body="maxConfidence" param-type="number" required="false" deprecated="false" show-location="false">
+    For `ai_questions`, only answers below this confidence, from `0` to `1`
+  </ParamField>
+
+  <ParamField body="limit" param-type="integer" required="false" deprecated="false" show-location="false">
+    Rows to return, up to 100. Defaults to 20.
+  </ParamField>
+
+  <ParamField body="offset" param-type="integer" required="false" deprecated="false" show-location="false">
+    Rows to skip, to get the next page of `feedback`, `feedback_comments`, `search_queries`, `ai_questions`, or `ai_answer_feedback`
   </ParamField>
 </Expandable>
 
@@ -429,8 +559,20 @@ Most tools also accept `organizationId` and `documentationId` to work on a speci
 <Expandable title="publish" default-open="false">
   Publishes all unpublished changes on a branch. Publishing your live branch updates your live site.
 
+  The result includes `siteUrl`, where the changes can be seen once the deployment finishes: your live site for the live branch, or the branch's preview site for any other branch. It also includes a `deploymentId` to check with `get_deployment`.
+
   <ParamField body="commitMessage" param-type="string" required="true" deprecated="false" show-location="false">
     A short summary of the changes
+  </ParamField>
+</Expandable>
+
+<Expandable title="get_deployment" default-open="false">
+  Reports whether a deployment finished: its status, the URL it is served at, the branch and commit it deployed, and why it failed if it did. It also lists the five latest deployments. Use it after `publish` to find out when your site is updated. It does not publish or redeploy anything.
+
+  The status is `pending` or `building` while the deployment runs, `ready` when your site serves it, `error` when the build failed, or `cancelled` when a newer deployment replaced it. A build usually takes one to two minutes.
+
+  <ParamField body="deploymentId" param-type="string" required="false" deprecated="false" show-location="false">
+    The `deploymentId` from `publish` or `update_site_access`. Omit it for the latest deployment.
   </ParamField>
 </Expandable>
 
@@ -458,6 +600,46 @@ Most tools also accept `organizationId` and `documentationId` to work on a speci
   Discards every unpublished change on a branch, across all files and all collaborators, and restores its published state. Use it only to abandon all pending work on that branch, and check `list_changes` first to see what will be discarded.
 
   **Parameters:** `branch` (optional)
+</Expandable>
+
+<Expandable title="update_site_access" default-open="false">
+  Sets who can read your published site. See [Access Control](/customize/access-control/overview). Your site can be open to everyone, or protected on every page or on every page not marked public. Readers sign in with a password, their Documentation.AI login, email verification, a JWT from your own app, or OAuth. `get_site_config` shows the current access. It does not change page content.
+
+  Saving redeploys your live branch, so readers get the change once that deployment finishes. The result includes a `deploymentId` to check with `get_deployment`. If the deployment does not start, the setting is still saved and applies at your next publish.
+
+  Email verification, JWT, and OAuth need the Professional plan or above. The JWT signing key and the OAuth client secret are set only in the dashboard, never through the chat.
+
+  <ParamField body="protection" param-type="string" required="false" deprecated="false" show-location="false">
+    `off` opens the site to everyone. `full` protects every page. `partial` protects every page not marked public.
+  </ParamField>
+
+  <ParamField body="method" param-type="string" required="false" deprecated="false" show-location="false">
+    How readers sign in: `password`, `documentationai`, `email_verification`, `jwt`, or `oauth`
+  </ParamField>
+
+  <ParamField body="password" param-type="string" required="false" deprecated="false" show-location="false">
+    The password readers type, at least 8 characters
+  </ParamField>
+
+  <ParamField body="generatePassword" param-type="boolean" required="false" deprecated="false" show-location="false">
+    Generate a strong password instead of passing `password`. It is shown only once, so save it.
+  </ParamField>
+
+  <ParamField body="helperText" param-type="string" required="false" deprecated="false" show-location="false">
+    Text under the sign-in button, such as who to ask for access, up to 500 characters. Markdown links are allowed. An empty string clears it.
+  </ParamField>
+
+  <ParamField body="emailVerification" param-type="object" required="false" deprecated="false" show-location="false">
+    For `email_verification`: `access` (`auto` lets a verified email in at once, `request` has an admin approve each email), `emailDomainRule` (`any`, `allow`, or `block`), and `emailDomains`, such as `acme.com`
+  </ParamField>
+
+  <ParamField body="jwt" param-type="object" required="false" deprecated="false" show-location="false">
+    For `jwt`: your app's `loginUrl`, and optionally `issuer` and `audience`
+  </ParamField>
+
+  <ParamField body="oauth" param-type="object" required="false" deprecated="false" show-location="false">
+    For `oauth`: `authorizationUrl`, `tokenUrl`, `clientId`, `scopes`, `userInfoUrl`, and `logoutUrl`
+  </ParamField>
 </Expandable>
 
 ### Branches
@@ -509,6 +691,56 @@ Most tools also accept `organizationId` and `documentationId` to work on a speci
 
   <ParamField body="branchName" param-type="string" required="true" deprecated="false" show-location="false">
     Branch to delete
+  </ParamField>
+</Expandable>
+
+### Comments
+
+Comments are the threads your team leaves on pages in the editor. They belong to a branch but never change page content, so they need no `publish`. A comment the agent writes appears in the editor right away, highlighted on its text, and the people in the thread are notified. It shows as `<person> · via <AI client>`, or as `<key name> (API key)` when written with an API key.
+
+<Expandable title="list_comments" default-open="false">
+  Lists the comment threads on one page, or on every page of a branch. Each thread has the text it is anchored to, whether it is open or resolved, and its messages with their authors. Use it to read review feedback before editing, or to find the thread to reply to or resolve.
+
+  Across every page, threads with the latest activity come first, so a reply moves its thread up. On one page, the newest threads come first. The result includes the total number of threads.
+
+  <ParamField body="path" param-type="string" required="false" deprecated="false" show-location="false">
+    Page to list threads of, such as `guides/setup.mdx`. Omit it for every page.
+  </ParamField>
+
+  <ParamField body="status" param-type="string" required="false" deprecated="false" show-location="false">
+    `open` or `resolved`. Omit it for both.
+  </ParamField>
+
+  <ParamField body="limit" param-type="integer" required="false" deprecated="false" show-location="false">
+    Maximum threads to return, from 1 to 100. Defaults to 20.
+  </ParamField>
+</Expandable>
+
+<Expandable title="comment" default-open="false">
+  Comments on a page as your team does in the editor: starts a thread on a passage of text, replies to a thread, or resolves or reopens one. Use it to leave feedback or questions without changing the page, or to answer and close threads found with `list_comments`. Resolving or reopening someone else's thread needs the editor role or above.
+
+  <ParamField body="action" param-type="string" required="true" deprecated="false" show-location="false">
+    `create`, `reply`, `resolve`, or `reopen`
+  </ParamField>
+
+  <ParamField body="path" param-type="string" required="false" deprecated="false" show-location="false">
+    For `create`: the page to comment on
+  </ParamField>
+
+  <ParamField body="quote" param-type="string" required="false" deprecated="false" show-location="false">
+    For `create`: the text to comment on, as the page reads, without Markdown such as `**` or link syntax. Up to 1,000 characters.
+  </ParamField>
+
+  <ParamField body="occurrence" param-type="integer" required="false" deprecated="false" show-location="false">
+    For `create`: which match of `quote` to use when the text appears more than once, `1` for the first
+  </ParamField>
+
+  <ParamField body="content" param-type="string" required="false" deprecated="false" show-location="false">
+    For `create` and `reply`: the comment, up to 5,000 characters
+  </ParamField>
+
+  <ParamField body="threadId" param-type="string" required="false" deprecated="false" show-location="false">
+    For `reply`, `resolve`, and `reopen`: the thread from `list_comments`
   </ParamField>
 </Expandable>
 
@@ -661,9 +893,11 @@ Your role on the documentation project decides which tools you can use there. Se
 | Role       | Access                                 |
 | ---------- | -------------------------------------- |
 | **Viewer** | Read-only tools, plus `select_project` |
-| **Commenter** | Read-only tools, plus `select_project` |
-| **Editor** | All tools except `delete_media`        |
+| **Commenter** | Read-only tools, `select_project`, and `comment` |
+| **Editor** | All tools except `delete_media` and `update_site_access` |
 | **Admin**  | All tools                              |
+
+Creating an organization needs only a Documentation.AI account. Creating another documentation project needs you to be a member of that organization. Resolving or reopening someone else's comment thread needs the editor role.
 
 If you want an AI client to read your published documentation without being able to change it, use the [Reader MCP Server](/ai/reader-mcp-server) instead.
 
@@ -678,7 +912,7 @@ If you want an AI client to read your published documentation without being able
 </Expandable>
 
 <Expandable title="An editing tool is refused" default-open="false">
-  Editing, publishing, branch changes, and importing or replacing files require the editor or admin role. Deleting files requires the admin role. Ask an admin of that documentation project to update your role.
+  Editing, publishing, branch changes, and importing or replacing files require the editor or admin role. Deleting files and changing site access require the admin role. Commenting requires the commenter role or above. Ask an admin of that documentation project to update your role.
 </Expandable>
 
 <Expandable title="A file does not import" default-open="false">
@@ -695,6 +929,14 @@ If you want an AI client to read your published documentation without being able
 
 <Expandable title="Publishing reports a conflict" default-open="false">
   Someone published changes to the same part of a page, so nothing was published. Ask the agent to resolve the conflict, then publish again.
+</Expandable>
+
+<Expandable title="Published changes do not show on the site" default-open="false">
+  A deployment usually takes one to two minutes. Ask the agent to check the deployment. If the build failed, the reason usually names the file to fix. Fix it, then publish again.
+</Expandable>
+
+<Expandable title="A site access change is refused" default-open="false">
+  Email verification, JWT, and OAuth need the Professional plan or above. JWT also needs a signing key, and OAuth a client secret, which you set only in the dashboard's access settings. Set them there, then ask the agent again.
 </Expandable>
 
 <Expandable title="A banner change is refused" default-open="false">

@@ -262,6 +262,11 @@
                 "icon": "git-branch"
               },
               {
+                "title": "Linting",
+                "path": "write-and-publish/linting",
+                "icon": "spell-check"
+              },
+              {
                 "title": "Media Library",
                 "path": "write-and-publish/media-library",
                 "icon": "images"

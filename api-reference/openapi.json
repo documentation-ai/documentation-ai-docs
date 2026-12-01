@@ -1069,7 +1069,7 @@
           },
           "401": { "$ref": "#/components/responses/Unauthorized" },
           "403": {
-            "description": "The API key needs the editor or admin role, or the plan does not include PDF export.",
+            "description": "The API key needs the admin role, or the plan does not include PDF export.",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
           },
           "404": {

@@ -61,6 +61,11 @@
                 "icon": "zap"
               },
               {
+                "title": "Set up with an AI agent",
+                "path": "setup",
+                "icon": "bot"
+              },
+              {
                 "group": "Migration guide",
                 "path": "migrations/overview",
                 "icon": "arrow-right-left",

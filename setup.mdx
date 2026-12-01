@@ -1,0 +1,183 @@
+---
+title: Set up with an AI agent
+description: >-
+  Instructions an AI agent follows to connect to Documentation.AI, create a
+  documentation site, and publish its first page. Covers Claude, ChatGPT,
+  Claude Code, Codex, Cursor, and VS Code.
+---
+<Callout kind="info" collapsed="false">
+  **Setting this up for yourself?** Paste this into your AI assistant, and it does the rest:
+
+  ```text
+  Set up Documentation.AI for me. Follow the instructions at https://documentation.ai/docs/setup.md
+  ```
+
+  To connect by hand instead, see [Authoring MCP Server](/ai/authoring-mcp-server#configure-your-mcp-client).
+</Callout>
+
+The rest of this page is written for the AI agent doing the setup.
+
+## How setup works
+
+The person you're helping wants a Documentation.AI site, or wants to work on one they already have. Everything happens through the Documentation.AI MCP server at `https://api.documentation.ai/mcp`. Signing in to it also lets a new person sign up, and its tools create the organization and site, write pages, and publish. There is no CLI to install and no API key.
+
+Work through these parts in order, and skip any part that is already done:
+
+1. [Check whether you're connected](#1-check-whether-youre-connected)
+2. [Connect](#2-connect)
+3. [Set up the site](#3-set-up-the-site)
+4. [Write and publish a first page](#4-write-and-publish-a-first-page)
+
+## Keep messages short
+
+Each message to the person says what is done and the one thing they do next, in two or three sentences. Don't pass on IDs, tokens, file paths, or tool output. Give a link only when they need to open it now.
+
+## 1. Check whether you're connected
+
+Look at your tools. If you have the Documentation.AI tools, such as `list_projects`, `create_organization`, and `publish`, you're connected. Skip to [Set up the site](#3-set-up-the-site).
+
+Don't add the server a second time. Two copies of the same tools make every later call ambiguous.
+
+## 2. Connect
+
+Which steps apply depends on one question: can you run commands and edit files on the person's computer?
+
+### No: you're a hosted assistant, such as Claude or ChatGPT
+
+Adding a connector is a setting only the person can change, so don't try, and don't stop at "I can't do that". Send them the steps as a short numbered list, then stop.
+
+In Claude, send something close to this:
+
+> Documentation.AI connects to Claude as a connector:
+>
+> 1. Open the [Documentation.AI connector](https://claude.ai/directory/connectors/documentation-ai) and add it. If your organization doesn't allow directory connectors, use the [Add custom connector link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Documentation.AI&connectorUrl=https%3A%2F%2Fapi.documentation.ai%2Fmcp) instead. It fills everything in.
+> 2. Sign in with your Documentation.AI account. If you don't have one, sign up on the same screen. You come back to finish connecting.
+> 3. Start a new chat and paste the same setup message you sent me.
+
+In ChatGPT, send something close to this:
+
+> Documentation.AI connects to ChatGPT as a plugin:
+>
+> 1. Install the [Documentation.AI plugin](https://chatgpt.com/plugins/plugin_asdk_app_6adb3cc1852881918af40a4c81a9c271).
+> 2. Sign in with your Documentation.AI account. If you don't have one, sign up on the same screen.
+> 3. Start a new chat, type `@`, choose **Documentation.AI**, and paste the same setup message you sent me.
+
+The new chat starts again at [Check whether you're connected](#1-check-whether-youre-connected), finds the tools, and carries on from there. The rest of this section is for coding agents.
+
+### Yes: you're a coding agent
+
+Work out which client you're running in: Claude Code, Codex, Cursor, or VS Code. If you can't tell, ask, because a configuration written for the wrong client does nothing. Then follow that client's steps below. You add the server, and the person signs in once, because sign-in opens their browser.
+
+#### Ground rules
+
+- **Look for an existing connection first.** If the client already has a server pointing at `https://api.documentation.ai/mcp`, or at the earlier `https://api.documentationai.app/mcp`, under any name, keep it and use it. Only its sign-in may be missing.
+- **Read a configuration file before you change it.** Add only the `documentation-ai` entry, keep everything else exactly as it was, and check that the file still parses.
+- **Say which file you're about to change** before you change it.
+- **Never ask for or handle a password, token, or API key.** Sign-in happens in the browser, and the client keeps the credentials.
+
+#### Claude Code
+
+1. Run `claude mcp list`. If it shows Documentation.AI, it's already added. That includes `claude.ai Documentation.AI`, which comes from the person's Claude account. If it says the server needs authentication, go to step 3.
+2. Add the server for all of the person's projects:
+
+   ```bash
+   claude mcp add --transport http --scope user documentation-ai https://api.documentation.ai/mcp
+   ```
+
+3. Send the person the sign-in steps, then stop:
+
+   > Documentation.AI is added. To sign in:
+   >
+   > 1. Exit Claude Code, then run `claude --continue` to come back to this conversation.
+   > 2. Type `/mcp`, choose **documentation-ai**, and select **Authenticate**. Sign in, or sign up if you don't have an account.
+   > 3. Tell me when you're done.
+
+**In Claude Code on the web, or a non-interactive run such as `claude -p`,** nobody can complete a sign-in, and a server added there doesn't last. Ask the person to add Documentation.AI in Claude instead, with the steps under [hosted assistants](#no-youre-a-hosted-assistant-such-as-claude-or-chatgpt). Claude Code sessions signed in with the same Claude account get the connector automatically, so they then start a new session and paste the setup message again.
+
+#### Codex
+
+1. Run `codex mcp list`. If it shows a Documentation.AI server, use it. If your tools already include Documentation.AI, for example from the ChatGPT plugin, skip to [Set up the site](#3-set-up-the-site).
+2. Add the server:
+
+   ```bash
+   codex mcp add documentation-ai --url https://api.documentation.ai/mcp
+   ```
+
+3. Send the person the sign-in steps, then stop:
+
+   > Documentation.AI is added. To sign in:
+   >
+   > 1. Exit Codex and run `codex mcp login documentation-ai` in your terminal. Sign in, or sign up if you don't have an account.
+   > 2. Run `codex resume --last` to come back to this conversation, and tell me when you're done.
+
+#### Cursor
+
+1. Read `~/.cursor/mcp.json`, and `.cursor/mcp.json` in the project if there is one. If either already has a Documentation.AI server, use it.
+2. Add this entry under `mcpServers` in `~/.cursor/mcp.json`, so it works in every project. Create the file if it doesn't exist.
+
+   ```json
+   {
+     "mcpServers": {
+       "documentation-ai": {
+         "url": "https://api.documentation.ai/mcp"
+       }
+     }
+   }
+   ```
+
+3. Send the person the sign-in steps, then stop:
+
+   > Documentation.AI is added. To sign in:
+   >
+   > 1. Open Cursor's MCP settings and sign in to **documentation-ai** when it asks. Sign up there if you don't have an account.
+   > 2. Start a new chat and paste the same setup message you sent me.
+
+#### VS Code
+
+1. Read `.vscode/mcp.json` in the workspace. If it already has a Documentation.AI server, use it.
+2. Add this entry under `servers`. Create the file if it doesn't exist.
+
+   ```json
+   {
+     "servers": {
+       "documentation-ai": {
+         "type": "http",
+         "url": "https://api.documentation.ai/mcp"
+       }
+     }
+   }
+   ```
+
+3. Send the person the sign-in steps, then stop:
+
+   > Documentation.AI is added. To sign in:
+   >
+   > 1. Start **documentation-ai** from the MCP servers list, and sign in when it asks. Sign up there if you don't have an account.
+   > 2. Start a new chat and paste the same setup message you sent me.
+
+#### Any other client
+
+Give the client the server URL, `https://api.documentation.ai/mcp`, and have the person sign in when it asks. If the client only runs local servers, use the `mcp-remote` configuration in [Authoring MCP Server](/ai/authoring-mcp-server#configure-your-mcp-client).
+
+## 3. Set up the site
+
+1. Call `list_projects`.
+2. **If the person has no organization**, the account is new. Ask one question: what the company or product is called. Then call `create_organization` with that name as `companyName`. Pass `docsAddress` only when the person asks for a particular address, or when the result says the name can't make one. The tool creates the organization and its first documentation site with starter pages, publishes it, and selects it.
+3. **If the person has organizations**, ask whether to work on one of their sites or create a new one, naming the sites in plain words. For an existing site, call `select_project`. For a new one, call `create_documentation` with the organization and a name. If it's refused because the organization already has as many sites as it can, offer one of the existing sites instead.
+4. **If the person already has documentation on another platform**, such as Mintlify, GitBook, ReadMe, or Docusaurus, offer to move it over with the [migrator](/migrations/install). It runs in Claude Code, Codex, and Claude Cowork.
+5. Tell the person the site's address from the result. It's live about a minute after the first publish finishes. If the result says the site is still being set up, wait a minute before you edit it.
+
+## 4. Write and publish a first page
+
+1. Offer to write a first page, and ask what it should cover. If they'd rather not, finish with step 5.
+2. Call `get_component_reference` before you use any component, and `get_site_config` with `outline` to see where the starter pages sit.
+3. Write the page with `create_page`, and use `addToNav` to place it in the navigation.
+4. Tell the person what you wrote in a sentence or two, and publish with `publish` when they agree. Then call `get_deployment` until the deployment finishes, and give them the page's address.
+5. Close with where to go next: they can keep asking you for changes, edit in the web editor at the dashboard address from the result, or connect a Git repository and a custom domain in the dashboard.
+
+## If something goes wrong
+
+- **The tools don't appear after sign-in.** Start a new chat or session. In Claude, check that the connector is turned on for the chat.
+- **Sign-in fails, or the browser window never finishes.** Remove the server and add it again, then sign in once more. See [Troubleshooting](/ai/authoring-mcp-server#troubleshooting).
+- **A tool says no documentation project is selected.** Call `list_projects`, then `select_project`.
+- **A tool is refused for the person's role.** Editing and publishing need the editor or admin role on that site. Ask the person to have an admin of the site change their role.

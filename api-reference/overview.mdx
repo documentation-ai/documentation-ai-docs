@@ -68,7 +68,7 @@ Write endpoints return `403 Forbidden` if the API key role does not have suffici
 
 Deploying sits behind **editor** because it publishes to your live site. Analytics is read-only, so a **viewer** key is enough.
 
-PDF exports need an **admin** key: starting one, reading the current export and the link it carries, and listing the PDF templates.
+Starting a PDF export needs **editor**. Reading the current export, and the link it carries, needs only **viewer**.
 
 ## Rate Limiting
 

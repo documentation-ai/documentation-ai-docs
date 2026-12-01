@@ -520,7 +520,7 @@ Parameter badges show after **Required** and **Deprecated**.
 
 ## Variants
 
-A request body, a parameter or a field can take one of several shapes, such as a payment method that is either a card or a bank account. Your spec writes this with `oneOf` (exactly one shape applies) or `anyOf` (one or more apply). The API reference shows these variants as a picker titled **One of** or **Any of**, with a tab for each variant and the fields of the one picked. Past three variants, the picker is a dropdown.
+A request body, a parameter or a field can take one of several shapes, such as a payment method that is either a card or a bank account. Your spec writes this with `oneOf` (exactly one shape applies) or `anyOf` (one or more apply). The API reference shows these variants as tabs, one for each variant, with the fields of the one picked.
 
 ```yaml
 requestBody:
@@ -566,7 +566,7 @@ Variants nested inside other variants are shown down to a fixed depth. Deeper on
 
 ### In the playground
 
-The playground's request body has the same picker. It starts on the variant the spec's example is written for, or on the first variant when the body has no example. Picking another variant starts the body again from that variant's example, so nothing typed for the previous variant is sent with the new one. A field made of variants has a picker of its own, which fills the field with the picked variant's example as JSON to edit.
+The playground's request body has a picker for its variants. It starts on the variant the spec's example is written for, or on the first variant when the body has no example. Picking another variant starts the body again from that variant's example, so nothing typed for the previous variant is sent with the new one. A field made of variants has a picker of its own, which fills the field with the picked variant's example as JSON to edit.
 
 ### Rules the API reference does not show
 

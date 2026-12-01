@@ -127,24 +127,24 @@ On pages generated from an OpenAPI spec, parameter badges come from the spec. Se
 
 ### Variants
 
-A parameter or body field that takes one of several shapes holds the Variants component: a picker titled **One of** or **Any of**, with a tab for each variant. Each `Variant` holds that variant's fields:
+A parameter or body field that takes one of several shapes holds the [Tabs component](/components/tabs), with a tab for each variant. Each `Tab` holds that variant's fields:
 
 ```mdx
 <ParamField body="payment_method" param-type="object" required="true">
   How the customer pays.
 
-  <Variants kind="one-of">
-    <Variant title="card">
+  <Tabs>
+    <Tab title="card">
       <ParamField body="number" param-type="string" required="true">The card number.</ParamField>
-    </Variant>
-    <Variant title="us_bank_account">
+    </Tab>
+    <Tab title="us_bank_account">
       <ParamField body="account_number" param-type="string" required="true">The bank account number.</ParamField>
-    </Variant>
-  </Variants>
+    </Tab>
+  </Tabs>
 </ParamField>
 ```
 
-`kind` is `one-of`, the default, when exactly one variant applies, or `any-of` when one or more can. Each `Variant` needs a `title`, the name readers pick it by.
+Each `Tab` needs a `title`, the name readers pick the variant by.
 
 On pages generated from an OpenAPI spec, the variants come from `oneOf` and `anyOf`. See [Variants](/api-documentation-and-playground/openapi-import#variants).
 

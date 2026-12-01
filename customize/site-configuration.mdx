@@ -1548,7 +1548,8 @@ Configure search engine optimization and meta tag behavior.
     "robots:index": true,
     "robots:follow": true,
     "sitemap:enabled": true,
-    "llms-txt:enabled": true
+    "llms-txt:enabled": true,
+    "skill-md:enabled": true
   }
 }
 ```
@@ -1575,7 +1576,13 @@ Configure search engine optimization and meta tag behavior.
 ### LLMs.txt Generation
 
 <ParamField path="llms-txt:enabled" param-type="boolean" required="false" deprecated="false" show-location="true">
-  Generate and serve `/llms.txt` and `/llms-full.txt` files for LLM consumption. Default: `true`. See [Robots.txt & llms.txt](/seo-and-geo/robots-txt-and-llm-txt) for details.
+  Generate and serve `/llms.txt` and `/llms-full.txt` files for LLM consumption. Default: `true`. See [llms.txt](/seo-and-geo/llms-txt) for details.
+</ParamField>
+
+### skill.md Generation
+
+<ParamField path="skill-md:enabled" param-type="boolean" required="false" deprecated="false" show-location="true">
+  Serve `/skill.md`, the Agent Skills index and the agent card for AI agents. A `skill.md` file beside `documentation.json` is served as it is. Without one, a `skill.md` is written from your public pages within a day of a publish, on the Standard plan and above. Default: `true`. See [skill.md](/seo-and-geo/skill-md) for details.
 </ParamField>
 
 ## Search Configuration

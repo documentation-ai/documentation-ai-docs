@@ -14,7 +14,7 @@ Automatically generated metadata includes:
 - Open Graph image
 - Open Graph title, description, URL, type, and image
 - Twitter card title, description, card type, and image
-- Site-level JSON-LD structured data using the `WebSite` and `Organization` schemas
+- JSON-LD structured data on every page, from your site and the page
 
 You can customize metadata visually through the web editor or directly in the MDX frontmatter at the top of the page file.
 
@@ -204,9 +204,9 @@ Protected and private pages return `noindex, nofollow` and do not expose their r
 
 ## Structured data (JSON-LD)
 
-Documentation.AI automatically adds site-level JSON-LD to each page using the `WebSite` and `Organization` schemas. The generated data uses your site name, domain URL, and configured logo, and does not require frontmatter configuration.
+Documentation.AI automatically adds JSON-LD to each page as one connected graph of `Organization`, `WebSite`, `WebPage`, `BreadcrumbList` and `Article` data. It uses your site name, domain URL and logo, and the page's title, description and dates, and needs no frontmatter. Change the site-wide fields in Site Config under **SEO**, in **Structured Data**.
 
-The `jsonLd` frontmatter field, also accepted as `jsonld`, is defined for page-level Schema.org data such as `Article`, `TechArticle`, `FAQPage`, or `HowTo`. The current renderer does not output document-level `jsonLd` values, so adding this field does not currently add page-specific structured data to the published HTML. You can set `jsonLd` in **SEO and meta** in the web editor or in MDX frontmatter.
+Add page-level Schema.org data with the `jsonLd` frontmatter field, also accepted as `jsonld`. A node of a kind the graph already has replaces that node: a `TechArticle` replaces the `Article`. A node of any other kind, such as `HowTo`, `FAQPage` or `VideoObject`, is added to the graph. You can set `jsonLd` in **SEO and meta** in the web editor or in MDX frontmatter.
 
 When you use the JSON-LD field in **SEO and meta** in the web editor, enter valid JSON. Invalid JSON is silently skipped, so make sure the input is properly formatted.
 
@@ -237,6 +237,29 @@ jsonLd:
 </CodeGroup>
 
 For the complete frontmatter field list, see the [page configuration reference](/customize/page-configuration#properties).
+
+### FAQ and video structured data
+
+Documentation.AI does not generate `FAQPage` or `VideoObject` data from your pages. Google shows FAQ rich results only for well-known government and health websites, and video data needs a thumbnail and an upload date that an embedded video does not carry. To describe a page's questions or a video, add the data with `jsonLd`:
+
+<CodeGroup show-lines="true" tabs={[]}>
+
+```yaml
+title: Billing questions
+description: Answers to common questions about invoices and refunds.
+jsonLd:
+  "@type": FAQPage
+  mainEntity:
+    - "@type": Question
+      name: When are invoices sent?
+      acceptedAnswer:
+        "@type": Answer
+        text: Invoices are sent on the first day of each month.
+```
+
+</CodeGroup>
+
+For a video, add a `VideoObject` with at least `name`, `thumbnailUrl` and `uploadDate`, the properties Google requires.
 
 <Callout kind="info">
 

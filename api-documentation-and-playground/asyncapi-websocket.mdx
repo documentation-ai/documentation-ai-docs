@@ -1,0 +1,158 @@
+---
+title: AsyncAPI and WebSocket
+description: >-
+  Generate a reference page for each channel of an AsyncAPI 3.0 spec, with a
+  WebSocket Try it for channels on ws and wss servers.
+---
+## Overview
+
+Add an AsyncAPI 3.0 spec to a navigation group, and every deployment generates a page for each channel in it: the channel's address, parameters, authentication, and the messages readers send and receive. A channel on a `ws` or `wss` server also gets a **Try it** console that connects from the reader's browser.
+
+Use AsyncAPI when your API is event-driven: WebSocket channels, message brokers or streams that a REST spec can't describe.
+
+<Callout kind="alert" collapsed="false">
+  Only AsyncAPI 3.0 specs are supported. A 2.x spec fails the deployment. Convert it first with the AsyncAPI CLI's `asyncapi convert` command.
+</Callout>
+
+## Add a spec in the dashboard
+
+<Steps>
+  <Step title="Open the group's + menu" icon="plus" title-type="p">
+    In the editor's **Navigation** tab, hover the group that should hold the channel pages, click **+**, then **Add AsyncAPI spec**.
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796100076773-zdx6tzfshv-asyncapi-add-menu-framed.png?fm=auto&auto=compress%2Cformat" width="1148" height="984" alt="A navigation group's + menu, listing Add OpenAPI spec, Add AsyncAPI spec and Add GraphQL schema after Add unpublished pages" caption="A group's + menu, with one item for each kind of spec." style="width: 574px; height: auto; margin: 0 auto;" />
+  </Step>
+
+  <Step title="Choose the spec" icon="file-up" title-type="p">
+    Pick one of four ways to provide it:
+
+    - **Upload**: a `.json`, `.yaml` or `.yml` file, up to 5 MB.
+    - **Paste**: the spec's JSON or YAML, then a file name.
+    - **From URL**: the address of a spec hosted elsewhere. See [Connect a hosted spec](#connect-a-hosted-spec).
+    - **Existing**: an AsyncAPI spec already open in the editor.
+
+    The dialog checks the spec before adding it and shows its title and number of channels. A spec of another kind is refused, and the message names the menu item that takes it.
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796100089451-38z49z9qjic-asyncapi-dialog-valid-framed.png?fm=auto&auto=compress%2Cformat" width="1224" height="1624" alt="The Add AsyncAPI spec dialog on the Paste tab, with a Chat API spec pasted, the check reading Valid AsyncAPI 3.0.0, Chat API, 3 channels, and the file name chat.yaml" caption="The dialog checks the spec and shows its title and number of channels." style="width: 612px; height: auto; margin: 0 auto;" />
+  </Step>
+
+  <Step title="Add it" icon="check" title-type="p">
+    Click **Add spec**. The spec is saved in the `api-reference` folder and connected to the group, and the channel picker opens so you can choose which channels get a page.
+  </Step>
+</Steps>
+
+The editor's **API Reference** tab lists every spec in your project, in a section per kind. Click an AsyncAPI spec there to open its file.
+
+## Choose which channels get a page
+
+Every channel in the spec gets a page unless you hide it. To choose, click the spec's row under its group in the **Navigation** tab. The channel picker lists the channels grouped by tag, each ticked. Untick the channels you want to leave out, then click **Save Changes**.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796100085311-2msphjiop9o-asyncapi-channel-picker-framed.png?fm=auto&auto=compress%2Cformat" width="2408" height="1352" alt="The channel picker for the Chat API spec: the spec's card, connected to the Realtime API group, and its three channels grouped under Untagged, Chat and Tools, each ticked" caption="The channel picker. Untick a channel to leave it out." />
+
+The picker saves the hidden channels in the group's `hidden-channels` setting.
+
+## Configure in documentation.json
+
+Add the `asyncapi` property to a group:
+
+```json
+{
+  "navigation": {
+    "groups": [
+      {
+        "group": "Realtime API",
+        "icon": "radio",
+        "asyncapi": "api-reference/asyncapi.yaml",
+        "hidden-channels": ["internalStatus"],
+        "pages": [
+          {
+            "title": "Connecting",
+            "path": "realtime/connecting"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+**Group-level AsyncAPI properties:**
+
+<ParamField path="asyncapi" param-type="string" required="true" deprecated="false">
+  Path to your AsyncAPI 3.0 spec in the repository (`.json`, `.yaml` or `.yml`), or the http(s) URL of a hosted spec.
+</ParamField>
+
+<ParamField path="hidden-channels" param-type="array" required="false" deprecated="false">
+  Ids of channels to leave out, as the keys under `channels` in your spec (for example, `"internalStatus"`).
+</ParamField>
+
+<ParamField path="asyncapi-output" param-type="string" required="false" deprecated="false">
+  Folder for the pages of a hosted spec. Default: `asyncapi-reference`. Ignored for a spec in the repository.
+</ParamField>
+
+A group holds at most one spec of each kind: one OpenAPI spec, one AsyncAPI spec and one [GraphQL schema](/api-documentation-and-playground/graphql-support). Their pages follow the group's own pages in that order.
+
+### Connect a hosted spec
+
+Set `asyncapi` to the spec's URL, or use the **From URL** tab in the dashboard. The URL must be public. The spec is fetched again on every deployment, so a change at the source appears on your site after the next one.
+
+No file is added to your repository, so the pages go in the folder named by `asyncapi-output`.
+
+### Where the pages go
+
+The pages of a spec in your repository go in a folder beside it, named after the file: `api-reference/asyncapi.yaml` makes pages such as `api-reference/asyncapi/chatRoom`. Each page is named after its channel's id.
+
+In the sidebar, the channel pages follow the group's own pages, grouped by the channels' tags, untagged channels first. A page's title is the channel's `title`, or its id when it has none. A channel on a `ws` or `wss` server shows a **WSS** badge.
+
+<Callout kind="info" collapsed="false">
+  If two specs would make the same page, or a page with that path is already in your repository, the deployment stops and names both. Rename one of the spec files, or give hosted specs different output folders.
+</Callout>
+
+## What a channel page shows
+
+From top to bottom:
+
+1. **Try it**, for a channel on a `ws` or `wss` server.
+2. The channel's description.
+3. **Parameters**: the variables in the channel's address, such as `{roomId}` in `/rooms/{roomId}`.
+4. **Authentication**: the security schemes of the channel's servers and where each value goes. When there is more than one, the page says that any one of them is enough, as AsyncAPI 3.0 defines.
+5. **Send**: the messages a reader sends to your server, each with its fields and an example.
+6. **Receive**: the messages your server sends, including the replies of a request and reply operation.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796100080803-fyymr5vgees-asyncapi-channel-page-framed.png?fm=auto&auto=compress%2Cformat" width="2356" height="1782" alt="The Chat room channel page: a WSS badge and the address /rooms/{roomId} beside Try it, then Parameters with roomId, and Authentication with an api_key query parameter and an Authorization header" caption="A channel page. Channels on a wss server show a WSS badge in the sidebar." />
+
+Send and Receive are written from the reader's side: a `receive` operation in your spec, where your application receives, lists its messages under **Send**.
+
+Each message's example is the first example in your spec, or one generated from its payload schema.
+
+<Callout kind="info" collapsed="false">
+  A payload in Avro, Protobuf or another format that isn't JSON Schema is shown as its schema in a code block, naming the format, without field rows.
+</Callout>
+
+## Try it
+
+On a channel with a `ws` or `wss` server, **Try it** opens a console:
+
+1. Pick the server, and fill in the channel's parameters.
+2. Enter the key, if the API takes it in the address.
+3. Click **Connect**.
+4. Send a message. Each message the channel takes has its own box, filled with its example.
+
+The log shows what was sent, what came back, and when the connection opened or closed. Closing the console closes the connection.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796100109461-94h8w0kuu6n-websocket-try-it-framed.png?fm=auto&auto=compress%2Cformat" width="2888" height="1350" alt="The Try it console connected to wss://ws.postman-echo.com/raw: a Ping message box, and a log showing the connection opening, the message sent and the same message coming back" caption="Try it connected to an echo server, with a message sent and echoed back." />
+
+The reader's browser connects straight to your server, not through Documentation.AI. Your server must accept WebSocket connections from your docs site.
+
+<Callout kind="alert" collapsed="false">
+  Browsers can't add headers or cookies to a WebSocket. Try it can send a key only when your API takes it in the address (an `httpApiKey` scheme with `in: query`). For a key in a header or a cookie, Try it shows that it can't send it, and the page's Authentication section still documents it.
+</Callout>
+
+If the connection fails, the log says so: "Could not connect to wss://… The address may be wrong, the key missing or rejected, or the server down." Browsers don't report the reason. When your server closes an open connection, its close code and reason are shown.
+
+## Limits
+
+- AsyncAPI 3.0 only.
+- Try it works for `ws` and `wss` servers. Channels on other protocols, such as Kafka, MQTT or AMQP, get pages without Try it.
+- A channel can't be connected to a page you wrote yourself, as OpenAPI's page-level `openapi` does.
+- An invalid spec, or a hosted spec that can't be fetched, fails the deployment with the spec's name in the message. A spec file missing from the repository is skipped with a warning, as for OpenAPI.

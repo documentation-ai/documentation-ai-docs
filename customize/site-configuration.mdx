@@ -1045,6 +1045,30 @@ Groups organize related pages into collapsible sections within your sidebar navi
   Each entry must use the exact format `"METHOD /path"` with uppercase method (e.g., `"DELETE /users/{id}"`).
 </ParamField>
 
+<ParamField path="asyncapi" param-type="string" required="false" deprecated="false" show-location="true">
+  Path to an AsyncAPI 3.0 spec (`.json`, `.yaml` or `.yml`), or the http(s) URL of a hosted one. Each channel gets a page. See [AsyncAPI and WebSocket](/api-documentation-and-playground/asyncapi-websocket).
+</ParamField>
+
+<ParamField path="hidden-channels" param-type="array" required="false" deprecated="false" show-location="true">
+  Ids of channels to leave out when using `asyncapi`, as the keys under `channels` in the spec (e.g., `"internalStatus"`).
+</ParamField>
+
+<ParamField path="asyncapi-output" param-type="string" required="false" deprecated="false" show-location="true">
+  Folder for the pages of a hosted AsyncAPI spec. Default: `asyncapi-reference`.
+</ParamField>
+
+<ParamField path="graphql" param-type="string" required="false" deprecated="false" show-location="true">
+  Path to a GraphQL schema file (`.graphql`, `.graphqls` or `.gql`), or the http(s) URL of a hosted one. Each query, mutation, subscription and type gets a page. See [GraphQL](/api-documentation-and-playground/graphql-support).
+</ParamField>
+
+<ParamField path="graphql-endpoint" param-type="string" required="false" deprecated="false" show-location="true">
+  Your GraphQL API's address, used by Try it and the cURL examples when using `graphql`. Without it there is no Try it.
+</ParamField>
+
+<ParamField path="graphql-output" param-type="string" required="false" deprecated="false" show-location="true">
+  Folder for the pages of a hosted GraphQL schema. Default: `graphql-reference`.
+</ParamField>
+
 <ParamField path="pages" param-type="array" required="true" deprecated="false" show-location="true">
   Array of pages and nested groups. Pages arrays can contain both individual
   page items AND nested group items mixed together.
@@ -1402,7 +1426,7 @@ Hide an endpoint from automatic generation and create a custom page for it:
 ### OpenAPI File Requirements
 
 <Callout kind="info" collapsed="false">
-  All OpenAPI specification files must be placed in the `api-reference` folder within your documentation project. When you add OpenAPI specs via the dashboard (Editor > OpenAPI Specs tab or Navigation section), this folder structure is created automatically.
+  All OpenAPI specification files must be placed in the `api-reference` folder within your documentation project. When you add a spec in the dashboard (the editor's API Reference tab or a group's + menu in the Navigation tab), this folder is created automatically.
 </Callout>
 
 ```typescript
@@ -1425,14 +1449,34 @@ You can view and manage your OpenAPI specifications from the Documentation.AI da
     Navigate to your project in the Documentation.AI dashboard and open the **Editor** section.
   </Step>
 
-  <Step title="Access OpenAPI Specs tab" icon="file-code" title-type="p">
-    Click on the **OpenAPI Specs** tab to view all available OpenAPI files detected in your `api-reference` folder.
+  <Step title="Open the API Reference tab" icon="file-code" title-type="p">
+    Click the **API Reference** tab to see the specs in your project, in a section for each kind: OpenAPI, AsyncAPI and GraphQL.
   </Step>
 
   <Step title="Review and configure" icon="settings" title-type="p">
     From this view, you can see which specs are connected to groups in your navigation and manage your API documentation configuration.
   </Step>
 </Steps>
+
+## AsyncAPI and GraphQL
+
+Generate reference pages from an AsyncAPI 3.0 spec or a GraphQL schema the way they are generated from OpenAPI: add `asyncapi` or `graphql` to a group.
+
+```json
+{
+  "group": "API Reference",
+  "openapi": "api-reference/openapi.yaml",
+  "asyncapi": "api-reference/asyncapi.yaml",
+  "graphql": "api-reference/schema.graphql",
+  "graphql-endpoint": "https://api.example.com/graphql",
+  "pages": []
+}
+```
+
+A group holds at most one spec of each kind. Their pages follow the group's own pages: OpenAPI's first, then AsyncAPI's, then GraphQL's.
+
+- [AsyncAPI and WebSocket](/api-documentation-and-playground/asyncapi-websocket): a page per channel, with a WebSocket Try it for channels on `ws` and `wss` servers.
+- [GraphQL](/api-documentation-and-playground/graphql-support): a page per query, mutation, subscription and type, with Try it when `graphql-endpoint` is set.
 
 ## Integrations
 

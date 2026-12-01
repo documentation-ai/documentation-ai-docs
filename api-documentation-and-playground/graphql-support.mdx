@@ -1,8 +1,134 @@
 ---
-title: GraphQL Support
-description: "Document and explore your API: GraphQL Support in the API docs and playground."
+title: GraphQL
+description: >-
+  Generate reference pages for every query, mutation, subscription and type in
+  a GraphQL schema, with Try it for queries and mutations.
 ---
+## Overview
 
-# GraphQL Support
+Add a GraphQL schema to a navigation group, and every deployment generates a page for each query, mutation and subscription in it, and one for each type. Operation pages show the arguments, the return type, an example query with its variables and cURL, and an example response. Set your API's endpoint, and queries and mutations also get **Try it**.
 
-[Reference] This guide shows how to use GraphQL Support to build clear, testable API documentation and a great developer experience.
+<Callout kind="alert" collapsed="false">
+  The schema must be in GraphQL's schema language (SDL), in one file. Documentation.AI doesn't introspect a live endpoint. Federation subgraphs and schemas split over several files aren't supported: point `graphql` at your composed API schema.
+</Callout>
+
+## Add a schema in the dashboard
+
+<Steps>
+  <Step title="Open the group's + menu" icon="plus" title-type="p">
+    In the editor's **Navigation** tab, hover the group that should hold the pages, click **+**, then **Add GraphQL schema**.
+  </Step>
+
+  <Step title="Choose the schema" icon="file-up" title-type="p">
+    Pick one of four ways to provide it:
+
+    - **Upload**: a `.graphql`, `.graphqls` or `.gql` file, up to 5 MB.
+    - **Paste**: the schema's text, then a file name.
+    - **From URL**: the address of a schema file hosted elsewhere. See [Connect a hosted schema](#connect-a-hosted-schema).
+    - **Existing**: a schema already open in the editor.
+
+    The dialog checks the schema and shows how many operations and types it has. A spec of another kind is refused, and the message names the menu item that takes it.
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796100093449-sn3hqt8ldh-graphql-dialog-valid-framed.png?fm=auto&auto=compress%2Cformat" width="1224" height="1842" alt="The Add GraphQL schema dialog on the Paste tab, with a countries schema pasted, the check reading Valid GraphQL schema, 6 operations, 9 types, the file name countries.graphql and the API endpoint https://countries.trevorblades.com/" caption="The dialog checks the schema and takes the API endpoint." style="width: 612px; height: auto; margin: 0 auto;" />
+  </Step>
+
+  <Step title="Add the API endpoint" icon="link" title-type="p">
+    Optionally, enter your GraphQL API's address in **API endpoint**, such as `https://api.example.com/graphql`. Try it and the cURL examples send queries there. Without it, the examples show a placeholder address and there is no Try it.
+  </Step>
+
+  <Step title="Add it" icon="check" title-type="p">
+    Click **Add schema**. The schema is saved in the `api-reference` folder and connected to the group.
+  </Step>
+</Steps>
+
+The editor's **API Reference** tab lists every spec in your project, in a section per kind. Click a GraphQL schema there to open its file.
+
+## Configure in documentation.json
+
+Add the `graphql` property to a group:
+
+```json
+{
+  "navigation": {
+    "groups": [
+      {
+        "group": "GraphQL API",
+        "icon": "share-2",
+        "graphql": "api-reference/schema.graphql",
+        "graphql-endpoint": "https://api.example.com/graphql",
+        "pages": []
+      }
+    ]
+  }
+}
+```
+
+**Group-level GraphQL properties:**
+
+<ParamField path="graphql" param-type="string" required="true" deprecated="false">
+  Path to your schema file in the repository (`.graphql`, `.graphqls` or `.gql`), or the http(s) URL of a hosted schema file.
+</ParamField>
+
+<ParamField path="graphql-endpoint" param-type="string" required="false" deprecated="false">
+  Your GraphQL API's address. Try it and the cURL examples send queries here. Without it, the examples show `https://api.example.com/graphql` and there is no Try it.
+</ParamField>
+
+<ParamField path="graphql-output" param-type="string" required="false" deprecated="false">
+  Folder for the pages of a hosted schema. Default: `graphql-reference`. Ignored for a schema in the repository.
+</ParamField>
+
+A group holds at most one spec of each kind: one OpenAPI spec, one [AsyncAPI spec](/api-documentation-and-playground/asyncapi-websocket) and one GraphQL schema. Their pages follow the group's own pages in that order.
+
+### Connect a hosted schema
+
+Set `graphql` to the URL of the schema file, or use the **From URL** tab in the dashboard. The URL must be public and return the schema's SDL text, not a live GraphQL endpoint. The schema is fetched again on every deployment, so a change at the source appears on your site after the next one.
+
+No file is added to your repository, so the pages go in the folder named by `graphql-output`.
+
+### Where the pages go
+
+The pages of a schema in your repository go in a folder beside it, named after the file. Inside it, each operation has a page in `queries/`, `mutations/` or `subscriptions/`, and each type a page in `types/`: `api-reference/schema.graphql` makes pages such as `api-reference/schema/queries/country` and `api-reference/schema/types/Country`.
+
+In the sidebar, after the group's own pages:
+
+- **Queries**, **Mutations** and **Subscriptions**, with a **QUERY**, **MUTATION** or **SUBSCRIPTION** badge on each page.
+- **Types**, split into Objects, Inputs, Enums, Interfaces, Unions and Scalars. Built-in scalars and introspection types are left out.
+
+<Callout kind="info" collapsed="false">
+  If two specs would make the same page, or a page with that path is already in your repository, the deployment stops and names both.
+</Callout>
+
+## What an operation page shows
+
+- The field's description, and its deprecation reason when it is deprecated.
+- **Arguments**: each argument's name, type as written (`ID!`), whether it is required, and its description.
+- **Returns**: the return type, linked to its type page, with that type's fields.
+- An example **Query**, its **Variables** and a **cURL** command, and an example response.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796100097276-kj63bqopj2-graphql-query-page-framed.png?fm=auto&auto=compress%2Cformat" width="3044" height="2094" alt="The country query page: a QUERY badge and the endpoint beside Try it, the code argument, the Country return type with its fields, and the example query and response on the right. The sidebar lists the Countries API queries, each with a QUERY badge" caption="An operation page, with the example query and response beside it." />
+
+The example query selects the return type's fields two levels deep, uses `... on Type` for unions and interfaces, and turns required arguments into variables with sample values.
+
+## What a type page shows
+
+The type's kind and description, its fields with their arguments, enum values, union members, the interfaces it implements, and its definition in SDL.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796100105191-awzlx9de7v9-graphql-type-page-framed.png?fm=auto&auto=compress%2Cformat" width="2356" height="2002" alt="The Country type page: Object type, then its fields with their types, including the name field's lang argument. The sidebar shows Types split into Objects and Inputs" caption="A type page. Types are grouped by kind in the sidebar." />
+
+## Try it
+
+When `graphql-endpoint` is set, query and mutation pages have **Try it**. The query and variables are filled with the page's example. Add headers, such as an `Authorization` token, then click **Send**.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796100100938-pyxmlfsfdfj-graphql-try-it-framed.png?fm=auto&auto=compress%2Cformat" width="2888" height="2166" alt="Try it for the country query: the endpoint and Send, an Authorization header row, the query, and the variables with code JP. On the right, a cURL request preview and a 200 response with Japan's data" caption="Try it sends the query to your endpoint and shows the response." />
+
+Requests go through Documentation.AI by default, or straight from the reader's browser if you turn that off. See [Interactive Playground Setup](/api-documentation-and-playground/interactive-playground-setup).
+
+A response with an `errors` field shows as failed, even when its status is 200, as GraphQL reports errors that way.
+
+Subscriptions have no Try it.
+
+## Limits
+
+- One schema file in SDL. No introspection, Federation subgraphs or schemas split over several files.
+- Every operation and type gets a page; there is no list of operations to hide.
+- An invalid schema, or a hosted schema that can't be fetched, fails the deployment with the schema's name in the message. A schema file missing from the repository is skipped with a warning, as for OpenAPI.

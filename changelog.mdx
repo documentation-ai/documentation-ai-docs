@@ -2,6 +2,71 @@
 title: Release Notes
 description: 'Changes, fixes, and improvements across versions'
 ---
+<Update label="2026-11-30" description="Advanced roles and permissions, monorepos, migration and file import, LaTeX math, PDF export templates, comments and MCP tools, and platform improvements" tags={["feature","improvement","fix"]}>
+  ## Advanced roles and permissions
+
+  Organizations now have owner and member roles, with roles and a Members pane for each documentation project. Resend pending invitations and manage access across the dashboard, editor, comments, connectors, and Agent according to each member's permissions. See [Team management](/account-and-billing/team-management).
+
+  ## Monorepo
+
+  Set a documentation root when your docs live in a repository subfolder. Turn on Monorepo and enter the folder when connecting a GitHub or GitLab repository, or later in **Settings → Git Settings**. The folder holds `documentation.json`, and page, image, and OpenAPI paths are relative to it.
+
+  Publish several documentation projects from one repository, each from its own non-overlapping folder. The projects share one deployment branch, and a push deploys only the projects whose folders it changed. Changing the documentation root discards unpublished edits and redeploys the site. See [Monorepo](/integrations/monorepo).
+
+  ## Migrate existing documentation
+
+  Migrate documentation from Mintlify, GitBook, ReadMe, Document360, Confluence, Docusaurus, Nextra, or Fern, or start from a live documentation site or an uploaded file. Migration shows live progress and a report, and sends an email when it finishes. Each project can run one migration at a time.
+
+  Images and logos are hosted in the media library, and light and dark favicons are carried over as a pair. See [Migration](/migrations/overview) and the [migration checklist](/migrations/migration-checklist).
+
+  ## Import files as pages
+
+  Import Markdown, Word (`.docx`), or PDF files as pages from the editor's + menus. Word and PDF files can be up to 10 MB each. HTML images are imported as images and moved out of the page, components from other platforms are mapped by name, and supported quote blocks become Callouts. See [Web editor](/write-and-publish/web-editor).
+
+  ## LaTeX math
+
+  Enable LaTeX math for a site to write inline and block equations in the editor and render them on published pages. Math is supported by agents and deployment checks, while dollar-sign prices remain as typed. See [Math](/components/math).
+
+  ## PDF export templates
+
+  PDF exports now support page size, scale, page numbers, a custom file name, and selection by product, version, language, and page. Templates let you configure the cover, header, footer, margins, watermark, text styles, heading size, and an optional export date. See [PDF export](/api-reference/overview#pdf-exports).
+
+  ## Comments and MCP tools
+
+  AI tools and API keys can read comment threads, comment on quoted text, reply, resolve, and reopen comments. Comments identify their author, and threads load a page at a time. See [Real-time collaboration](/write-and-publish/collaboration).
+
+  The Reader MCP Server can accept reports of incorrect or out-of-date pages through `submit_feedback`. The Authoring MCP Server adds tools to create organizations and documentation, update site access, and check deployment status and analytics. Its panel has tabs for Claude, ChatGPT, and other AI tools, with connector or plugin links and the server URL to paste into a client. Reader MCP clients also continue working after a server restart. See [Reader MCP Server](/ai/reader-mcp-server) and [Authoring MCP Server](/ai/authoring-mcp-server).
+
+  ## Improvements
+
+  - **API reference badges**: Add endpoint badges from OpenAPI `x-badges` and place parameter and response badges before or after names in the editor. The `api.params.badges` site setting has been removed; use `x-badges` for endpoint badges. See [Organize API reference](/api-documentation-and-playground/organize-api-reference).
+  - **Tooltips and code blocks**: Add tooltips to text in the editor and published site; tooltip text also appears in PDFs. Code blocks support titles, icons, expandable content, hidden copy buttons, and diff lines. See [Code blocks and groups](/components/code-blocks-and-groups).
+  - **Fonts and branding**: Choose heading, body, and code fonts from fixed lists; Source Sans 3 replaces Lato. Configure a background color and decoration, light and dark favicons, and the header logo's link address. See [Colors and typography](/customize/colors-and-typography) and [Branding](/customize/branding).
+  - **AI Assistant entry points**: Readers can ask questions from a bar at the bottom of documentation pages. When enabled, the bar replaces the floating button. Configure the bar, its width, and the Ask AI button in AI Assistant settings. See [AI Assistant](/ai/ai-assistant).
+  - **Page indexing controls**: Use `noindex` frontmatter to hide a page from search engines, the sitemap, and llms.txt. See [Page configuration](/customize/page-configuration).
+  - **Wildcard redirects**: Configure wildcard and partial-wildcard redirects with syntax checks in settings and deployment validation. See [Redirects and rewrites](/customize/redirects-and-rewrites).
+  - **Search indexing**: View indexing status for each deployment, see missed pages, retry indexing, and reindex a live deployment after a failure. Interrupted indexing can resume where it stopped. Search chunks now include component text, separate tabs and prose expandables, and repeat headers across split tables.
+  - **Assistant API**: Create Assistant API keys for requests to `api.documentation.ai`. See [Assistant API](/ai/assistant-api).
+  - **API playground request settings**: Choose whether API playground requests use the Documentation.AI proxy or go directly from the browser. Direct browser requests can also include credentials. See [Interactive playground setup](/api-documentation-and-playground/interactive-playground-setup).
+  - **Reader access**: Signed-in readers can sign out. Email verification supports an email-domain rule and branded reader emails, and OAuth and JWT sign-in read reader names and email addresses from claims. Restyle sign-in screens with custom CSS. See [Email verification](/customize/access-control/email-verification) and [Custom CSS](/customize/custom-css).
+  - **Feedback and analytics**: Reader feedback can include an optional email, with signed-in readers' emails recorded automatically. Feedback includes a From column and AI Agent label; CSV exports include comments and prevent text cells from running as spreadsheet formulas. Embedded questions and ratings are counted separately in analytics. See [Analytics overview](/analytics/overview).
+  - **Editor navigation**: A collapsible page tree and full-height sidebar make navigation and Site Config accessible alongside a page header with an icon and description. New pages open immediately while creation finishes in the background. The editor refuses to save or publish navigation the site cannot lay out. See [Web editor](/write-and-publish/web-editor).
+  - **Publishing and domains**: Republish an unpublished site and verify custom domains when their certificates are issued. Webhooks now serve every documentation project in a repository. See [Custom domain](/customize/custom-domain) and [Deployment webhooks](/integrations/deployment-webhooks).
+  - **Inactive workspaces**: Workspaces inactive for a year receive 90 days' notice before deletion and can be recovered for a window afterward. See [Data export and account deletion](/account-and-billing/data-export-and-account-deletion).
+
+  ## Fixes
+
+  - **HTML blocks**: Preserved text and Markdown content when loading and saving.
+  - **Code groups and blocks**: Stopped saving empty tab lists and preserved code block icons, expandable settings, and hidden copy buttons.
+  - **Tables**: Component attributes containing a pipe or line break no longer break their table.
+  - **Page addresses**: Pages and redirects with spaces or accented characters now open correctly, and sitemap and canonical URLs are percent-encoded.
+  - **Table of contents**: Removed HTML and component tags from heading labels.
+  - **Branch changes**: Changes no longer shows saves from another branch.
+  - **Feedback paths**: Feedback for a page with multiple slugs now records the address requested by the caller.
+  - **Oversized favicons**: Favicons larger than 2048 pixels are resized so Firefox displays them.
+  - **llms.txt page addresses**: Page addresses are percent-encoded so links with spaces or accented characters work.
+</Update>
+
 <Update label="2026-10-29" description="Announcement banners, multilingual footers, expanded agent context, Reader MCP tools, checkout referrals, embed sizing, and platform fixes" tags={["feature","improvement","fix"]}>
   ## Announcement banners
 
@@ -687,16 +752,7 @@ description: 'Changes, fixes, and improvements across versions'
   - All AI-generated content should be reviewed and edited before publishing
 </Update>
 
-<Update label="2025-12-02" description="MCP server for your docs" tags={["feature"]}>
-  ## MCP Server for Your Docs
 
-  You can now expose your own documentation/knowledge as a Model Context Protocol server. This makes your published docs directly accessible to your end users, internal teams, and LLM‑powered tools.
 
-  **Key capabilities**
 
-  - MCP server for your docs is available by default when you publish your documentation
-  - Let end users, IDE agents, and chat assistants query your docs through an MCP endpoint you control
-  - Use structured page and API metadata to give agents more grounded and context‑aware responses
-  - Help product teams deliver LLM‑native support and troubleshooting experiences directly inside their apps
-</Update>
 

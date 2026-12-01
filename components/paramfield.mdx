@@ -125,6 +125,29 @@ The colors are `red`, `orange`, `green`, `blue` and `grey`, or a hex value such 
 
 On pages generated from an OpenAPI spec, parameter badges come from the spec. See [API reference badges](/api-documentation-and-playground/openapi-import#api-reference-badges).
 
+### Variants
+
+A parameter or body field that takes one of several shapes holds the Variants component: a picker titled **One of** or **Any of**, with a tab for each variant. Each `Variant` holds that variant's fields:
+
+```mdx
+<ParamField body="payment_method" param-type="object" required="true">
+  How the customer pays.
+
+  <Variants kind="one-of">
+    <Variant title="card">
+      <ParamField body="number" param-type="string" required="true">The card number.</ParamField>
+    </Variant>
+    <Variant title="us_bank_account">
+      <ParamField body="account_number" param-type="string" required="true">The bank account number.</ParamField>
+    </Variant>
+  </Variants>
+</ParamField>
+```
+
+`kind` is `one-of`, the default, when exactly one variant applies, or `any-of` when one or more can. Each `Variant` needs a `title`, the name readers pick it by.
+
+On pages generated from an OpenAPI spec, the variants come from `oneOf` and `anyOf`. See [Variants](/api-documentation-and-playground/openapi-import#variants).
+
 ## Advanced options
 
 ### Attributes

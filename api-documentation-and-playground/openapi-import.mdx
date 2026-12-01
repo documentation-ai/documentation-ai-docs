@@ -518,6 +518,62 @@ Parameter badges show after **Required** and **Deprecated**.
   Whether the badge sits before or after the title or name. Defaults to `after`.
 </ParamField>
 
+## Variants
+
+A request body, a parameter or a field can take one of several shapes, such as a payment method that is either a card or a bank account. Your spec writes this with `oneOf` (exactly one shape applies) or `anyOf` (one or more apply). The API reference shows these variants as a picker titled **One of** or **Any of**, with a tab for each variant and the fields of the one picked. Past three variants, the picker is a dropdown.
+
+```yaml
+requestBody:
+  content:
+    application/json:
+      schema:
+        oneOf:
+          - $ref: '#/components/schemas/Card'
+          - $ref: '#/components/schemas/BankAccount'
+        discriminator:
+          propertyName: type
+          mapping:
+            card: '#/components/schemas/Card'
+            us_bank_account: '#/components/schemas/BankAccount'
+```
+
+Variants work in request bodies, in path, query and header parameters, in response fields, and in fields nested inside any of them. A response made of variants also gets an example tab for each variant.
+
+### How variants are named
+
+Each tab takes the first of these that the variant has:
+
+1. Its `title`.
+2. Its discriminator value: the key in `discriminator.mapping` that points at it, or the one value it allows for the property that tells the variants apart.
+3. Its schema name, such as `BankAccount`.
+4. Its type and position, such as `object (variant 2)`.
+
+Give each variant a `title` for the clearest names. The playground and the code samples use the same names as the page.
+
+### Discriminator
+
+With a `discriminator`, each variant's discriminator property is fixed to its value in the mapping. The page shows it as the field's allowed value, and the playground and the code samples fill it in, so a request is valid as it is sent.
+
+### Null, primitives and allOf
+
+- A variant that is only `null`, or a primitive such as a string, is not a tab of its own. It is added to the field's type: a field that is an object or `null` shows as `object | null`, with the object's fields. An empty string that clears a field shows the same way, as `object | string`.
+- A field whose variants are all primitives shows every type, such as `string | integer`.
+- `allOf` is merged into one set of fields. The field's own description and properties are kept.
+
+### Variants inside variants
+
+Variants nested inside other variants are shown down to a fixed depth. Deeper ones are named in a sentence, such as "One of: Shelter, Pole. Variants nested this deep are listed by name only." Their fields are in your spec.
+
+### In the playground
+
+The playground's request body has the same picker. It starts on the variant the spec's example is written for, or on the first variant when the body has no example. Picking another variant starts the body again from that variant's example, so nothing typed for the previous variant is sent with the new one. A field made of variants has a picker of its own, which fills the field with the picked variant's example as JSON to edit.
+
+### Rules the API reference does not show
+
+A few schema rules have no place on an API page: `not`, `if`/`then`/`else`, `dependentRequired`, `dependentSchemas`, `dependencies`, `patternProperties` and `prefixItems`. Describe them in the field's description instead.
+
+When you add a spec in the editor, **Add OpenAPI spec** lists where the spec uses them, under the spec's version and endpoint count. Every deployment lists them too, under **API reference** in its logs on **Activity**.
+
 ## Common Patterns
 
 ### API Versioning

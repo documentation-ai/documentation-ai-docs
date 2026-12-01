@@ -1,9 +1,9 @@
 ---
 title: Redirects
 description: >-
-  Send visitors from old or moved addresses to new ones: automatic redirects for
-  pages you rename or move, rules you add or import from a CSV, and dynamic
-  redirects for whole sections.
+  Send visitors from old or moved addresses to new ones: redirects for pages you
+  rename or move, rules you add or import from a CSV, and dynamic redirects for
+  whole sections.
 ---
 Redirects send visitors from one address on your documentation site to another. Use them when you rename or move pages, so old links, bookmarks and search results keep working. A dynamic redirect moves many addresses with one rule, such as a whole section after a migration or a version change.
 
@@ -23,35 +23,41 @@ Common use cases for redirects include:
 
 - **Platform migrations**: Send every address of your old documentation site to its new place with a few [dynamic redirects](#dynamic-redirects)
 
-## Automatic redirects
+## Redirects for moved pages
 
-When you rename or move a published page, publishing adds a redirect from its old address to its new one. You don't need to add it yourself. This works however the page moved:
+When you rename or move a published page in the Editor, its old address stops working. Right after the move, the Editor asks **Keep the old link working?** and shows each old address beside its new one:
+
+- **Add redirect** adds a redirect from the old address to the new one. Moving a folder asks once for all its published pages, and the button says how many redirects it adds.
+
+- **Don't redirect** adds nothing. Visitors who open the old address get a page not found.
+
+The Editor asks however you move the page:
 
 - Renaming a page or a folder in the **Files** tab, or dragging it into another folder
 
 - Giving a page a new **Page path** in its settings
 
-- An AI agent or an MCP client moving the page
+Each redirect is an exact redirect with the default status code, `308`. It's an unpublished change like any other, so it goes live when you publish, and you find it under **Site config** > **Redirects**, where you can edit or remove it.
 
-Each automatic redirect is an exact redirect with the default status code, `308`. Moving a folder adds one for every published page in it. After publishing, a notice says how many were added, and you find them under **Site config** > **Redirects** like any other redirect. You can edit or remove one there, and it isn't added again.
+The Editor only asks about addresses people may already have:
 
-Publishing looks at where each page ended up, so:
+- A page that was never published isn't asked about, since nobody has its address yet.
 
-- A page renamed twice before you publish gets one redirect, from its published address to its final one.
+- A page you move again before publishing isn't asked about a second time. A redirect you added the first time follows it.
 
-- A page renamed and then renamed back gets none.
+Redirects follow the pages they point at:
 
-- A redirect that already pointed at the old address now points at the new one, so visitors never take two hops.
+- A redirect to a page's old address points to its new one after the move, so visitors never take two hops or land on a missing page.
 
-- When a moved page later moves back, its old redirect is removed, so it never hides the page.
+- A redirect from the address a page moves to is removed. Redirects run before pages, so it would hide the page. Moving a page back to its old address removes the redirect you added for it.
+
+An AI agent or an MCP client that moves a published page adds the redirect itself, without asking.
 
 Once the move is published, search and the AI Assistant use the page's new address.
 
-Publishing doesn't add a redirect for:
+No redirect is offered for:
 
 - A page you delete or only take out of the navigation. It has no new address, so [add a redirect](#add-a-redirect-from-the-editor) to the page that replaces it.
-
-- A page that was never published, since nobody has its address yet.
 
 - A page renamed in your Git repository and pushed there directly. Add the redirect to `documentation.json` in the same commit.
 

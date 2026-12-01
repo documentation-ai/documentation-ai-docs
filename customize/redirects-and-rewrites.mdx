@@ -25,11 +25,11 @@ Common use cases for redirects include:
 
 ## Redirects for moved pages
 
-When you rename or move a published page in the Editor, its old address stops working. Right after the move, the Editor asks **Keep the old link working?** and shows each old address beside its new one:
+When you rename or move a published page in the Editor, its old address stops working. Right after the move, the Editor asks **Add a redirect?** and names the page's old and new address:
 
-- **Add redirect** adds a redirect from the old address to the new one. Moving a folder asks once for all its published pages, and the button says how many redirects it adds.
+- **Add redirect** adds a redirect from the old address to the new one. Moving a folder asks once for all its published pages (**Add redirects?**): the button says how many redirects it adds, and **Show 3 addresses** (for three pages) lists each old address with the new one under it.
 
-- **Don't redirect** adds nothing. Visitors who open the old address get a page not found.
+- **Skip** adds nothing. Visitors who open the old address get a page not found.
 
 The Editor asks however you move the page:
 
@@ -52,8 +52,6 @@ Redirects follow the pages they point at:
 - A redirect from the address a page moves to is removed. Redirects run before pages, so it would hide the page. Moving a page back to its old address removes the redirect you added for it.
 
 An AI agent or an MCP client that moves a published page adds the redirect itself, without asking.
-
-Once the move is published, search and the AI Assistant use the page's new address.
 
 No redirect is offered for:
 

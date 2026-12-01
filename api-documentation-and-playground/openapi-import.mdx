@@ -537,7 +537,7 @@ requestBody:
             us_bank_account: '#/components/schemas/BankAccount'
 ```
 
-Variants work in request bodies, in path, query and header parameters, in response fields, and in fields nested inside any of them. A response made of variants also gets an example tab for each variant.
+Variants show as tabs in request bodies, in path, query and header parameters, and in fields nested inside any of them. A response lists each of its variants in an expandable, and gets an example tab for each variant.
 
 ### How variants are named
 
@@ -566,7 +566,7 @@ Variants nested inside other variants are shown down to a fixed depth. Deeper on
 
 ### In the playground
 
-The playground's request body has a picker for its variants. It starts on the variant the spec's example is written for, or on the first variant when the body has no example. Picking another variant starts the body again from that variant's example, so nothing typed for the previous variant is sent with the new one. A field made of variants has a picker of its own, which fills the field with the picked variant's example as JSON to edit.
+The playground's request body has a picker for its variants. It starts on the variant the spec's example is written for, or on the first variant when the body has no example. The form lists the fields of the variant picked, and always sends its discriminator. Picking another variant starts the body again, so nothing typed for the previous variant is sent with the new one. A field made of variants is written as JSON, and shows its first variant's example as a guide.
 
 ### Rules the API reference does not show
 

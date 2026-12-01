@@ -101,6 +101,63 @@ To add new content to your documentation:
 
 For more detail on how dimensions, views, groups, and pages behave across your project (including slugs, paths, and metadata), see the [organize overview](/organize/overview) and the focused guides on [dimensions](/organize/dimensions), [views](/organize/views), [groups](/organize/groups), and [pages](/organize/pages).
 
+To start from a Word, Markdown or PDF file you already have, see [Import a page from a file](#import-a-page-from-a-file).
+
+## Import a page from a file
+
+Turn a Word (`.docx`), Markdown (`.md`) or PDF file into a page, instead of copying its content in by hand. One file becomes one page, added where you open the menu.
+
+1. In the sidebar, click the <kbd>+</kbd> next to the group or page group where the page should go.
+
+2. Choose **Import from PDF**, **Import from Word** or **Import from Markdown**. All three open the same **Import from file** dialog.
+
+3. Click **Click to choose a file**, or drag the file onto it. The file is read in a few seconds.
+
+4. Check the **Name** and **Page path**. The Name comes from the file's title or first heading, or from the file name when it has neither, and the page path from the Name. You can change both. If the page path is already taken, the dialog suggests the next free one, such as `webhooks-guide-2`.
+
+5. Click **Import page**. The page opens in the editor as an unpublished change. Review it, then publish when it's ready.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796101745710-kdm4bmbibv-import-from-file-menu.png?fm=auto&auto=compress%2Cformat" width="1160" height="1116" alt="The + menu next to the Getting Started group, with Import from PDF, Import from Word and Import from Markdown in their own section" caption="Import from PDF, Word or Markdown in a group's + menu" />
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796101741947-isxzkx2y6pp-import-from-file-dialog.png?fm=auto&auto=compress%2Cformat" width="1132" height="950" alt="The Import from file dialog with payment-webhooks.docx read, the Name set to Payment webhooks and the Page path to payment-webhooks" caption="A Word file read, ready to import" />
+
+### What carries over
+
+- **Word**: headings, lists, tables, bold and italic text, links, quotes, footnotes, and pictures with their alt text. Text set in a monospace font becomes code. A table of contents is left out, and the headings it pointed to stay.
+
+- **Markdown**: headings, lists, tables, code blocks and images. The frontmatter title and description are kept, and GitHub-style alerts such as `> [!NOTE]` become [Callouts](/components/callout).
+
+- **PDF**: headings, paragraphs, lists, links, code blocks and pictures. PDFs don't store structure, so lists, tables and layout may need fixing after import.
+
+Pictures in the file are added to your [media library](/write-and-publish/media-library) and placed in the page where they were in the file.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796101749652-atmj8wmn92q-import-from-file-page.png?fm=auto&auto=compress%2Cformat" width="2742" height="2204" alt="The Payment webhooks page imported from a Word file, open in the editor under Getting Started, with its headings, lists, code and diagram" caption="The imported page, ready to review" />
+
+### Limits
+
+The limits are the same on every plan.
+
+| File | Largest file |
+| --- | --- |
+| Word (`.docx`) | 10 MB |
+| PDF | 10 MB, up to 300 pages |
+| Markdown (`.md`) | 1 MB |
+
+Older Word files (`.doc`) and MDX files can't be imported. Save a `.doc` file as `.docx` in Word first.
+
+### When a file can't be imported
+
+The dialog shows the reason under the file, and no page is added.
+
+| Message | What to do |
+| --- | --- |
+| This PDF is password-protected. | Remove the password and import it again. |
+| This Word file is password-protected. | Remove the password and import it again. |
+| No selectable text was found in this PDF. | Scanned PDFs aren't supported. Import a PDF with selectable text, such as one saved from Word or Google Docs. |
+| This is an older Word file (.doc). | Save it as `.docx` in Word and import it again. |
+| This file is too long to import. | Split it into smaller files and import each one. |
+| This file has a picture we can't store. | Replace the picture with a PNG or JPEG, such as a chart pasted as a drawing, and import it again. |
+
 ## Organizing structure in the web editor
 
 Use the web editor to make safe, incremental changes to your documentation structure while keeping it consistent with your overall organization model.

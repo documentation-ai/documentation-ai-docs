@@ -1046,7 +1046,7 @@ Groups organize related pages into collapsible sections within your sidebar navi
 </ParamField>
 
 <ParamField path="asyncapi" param-type="string" required="false" deprecated="false" show-location="true">
-  Path to an AsyncAPI 3.0 spec (`.json`, `.yaml` or `.yml`), or the http(s) URL of a hosted one. Each channel gets a page. See [AsyncAPI and WebSocket](/api-documentation-and-playground/asyncapi-websocket).
+  Path to an AsyncAPI 3.0 spec (`.json`, `.yaml` or `.yml`), or the http(s) URL of a hosted one. Each channel gets a page. See [AsyncAPI](/api-documentation-and-playground/asyncapi).
 </ParamField>
 
 <ParamField path="hidden-channels" param-type="array" required="false" deprecated="false" show-location="true">
@@ -1058,7 +1058,7 @@ Groups organize related pages into collapsible sections within your sidebar navi
 </ParamField>
 
 <ParamField path="graphql" param-type="string" required="false" deprecated="false" show-location="true">
-  Path to a GraphQL schema file (`.graphql`, `.graphqls` or `.gql`), or the http(s) URL of a hosted one. Each query, mutation, subscription and type gets a page. See [GraphQL](/api-documentation-and-playground/graphql-support).
+  Path to a GraphQL schema file (`.graphql`, `.graphqls` or `.gql`), or the http(s) URL of a hosted one. Each query, mutation, subscription and type gets a page. See [GraphQL](/api-documentation-and-playground/graphql).
 </ParamField>
 
 <ParamField path="graphql-endpoint" param-type="string" required="false" deprecated="false" show-location="true">
@@ -1475,8 +1475,8 @@ Generate reference pages from an AsyncAPI 3.0 spec or a GraphQL schema the way t
 
 A group holds at most one spec of each kind. Their pages follow the group's own pages: OpenAPI's first, then AsyncAPI's, then GraphQL's.
 
-- [AsyncAPI and WebSocket](/api-documentation-and-playground/asyncapi-websocket): a page per channel, with a WebSocket Try it for channels on `ws` and `wss` servers.
-- [GraphQL](/api-documentation-and-playground/graphql-support): a page per query, mutation, subscription and type, with Try it when `graphql-endpoint` is set.
+- [AsyncAPI](/api-documentation-and-playground/asyncapi): a page per channel, with a WebSocket Try it for channels on `ws` and `wss` servers.
+- [GraphQL](/api-documentation-and-playground/graphql): a page per query, mutation, subscription and type, with Try it when `graphql-endpoint` is set.
 
 ## Integrations
 

@@ -507,13 +507,13 @@
                 "icon": "file-code"
               },
               {
-                "title": "AsyncAPI and WebSocket",
-                "path": "api-documentation-and-playground/asyncapi-websocket",
+                "title": "AsyncAPI",
+                "path": "api-documentation-and-playground/asyncapi",
                 "icon": "radio"
               },
               {
                 "title": "GraphQL",
-                "path": "api-documentation-and-playground/graphql-support",
+                "path": "api-documentation-and-playground/graphql",
                 "icon": "share-2"
               },
               {
@@ -1207,6 +1207,10 @@
     {
       "source": "/customize/access-control/documentation-ai",
       "destination": "/customize/access-control/documentation-ai-auth"
+    },
+    {
+      "source": "/api-documentation-and-playground/graphql-support",
+      "destination": "/api-documentation-and-playground/graphql"
     }
   ]
 }

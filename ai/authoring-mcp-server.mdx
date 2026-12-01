@@ -383,7 +383,7 @@ Most tools also accept `organizationId` and `documentationId` to work on a speci
 </Expandable>
 
 <Expandable title="move_page" default-open="false">
-  Moves or renames a file and updates its navigation entries. Add a redirect to keep links to the old URL working.
+  Moves or renames a file and updates its navigation entries. When the page was already published, the move also adds a [redirect](/customize/redirects-and-rewrites#redirects-for-moved-pages) from its old address, so don't add one yourself.
 
   <ParamField body="path" param-type="string" required="true" deprecated="false" show-location="false">
     Current file path including the extension

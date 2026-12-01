@@ -1,8 +1,9 @@
 ---
 title: Redirects
 description: >-
-  Send visitors from old or moved addresses to new ones, one page at a time or a
-  whole section with one rule, from the Editor or in documentation.json.
+  Send visitors from old or moved addresses to new ones: redirects for pages you
+  rename or move, rules you add or import from a CSV, and dynamic redirects for
+  whole sections.
 ---
 Redirects send visitors from one address on your documentation site to another. Use them when you rename or move pages, so old links, bookmarks and search results keep working. A dynamic redirect moves many addresses with one rule, such as a whole section after a migration or a version change.
 
@@ -21,6 +22,42 @@ Common use cases for redirects include:
 - **Version migrations**: Redirect users from deprecated API versions to current ones
 
 - **Platform migrations**: Send every address of your old documentation site to its new place with a few [dynamic redirects](#dynamic-redirects)
+
+## Redirects for moved pages
+
+When you rename or move a published page in the Editor, its old address stops working. Right after the move, the Editor asks **Add a redirect?** and names the page's old and new address:
+
+- **Add redirect** adds a redirect from the old address to the new one. Moving a folder asks once for all its published pages (**Add redirects?**): the button says how many redirects it adds, and **Show 3 addresses** (for three pages) lists each old address with the new one under it.
+
+- **Skip** adds nothing. Visitors who open the old address get a page not found.
+
+The Editor asks however you move the page:
+
+- Renaming a page or a folder in the **Files** tab, or dragging it into another folder
+
+- Giving a page a new **Page path** in its settings
+
+Each redirect is an exact redirect with the default status code, `308`. It's an unpublished change like any other, so it goes live when you publish, and you find it under **Site config** > **Redirects**, where you can edit or remove it.
+
+The Editor only asks about addresses people may already have:
+
+- A page that was never published isn't asked about, since nobody has its address yet.
+
+- A page you move again before publishing isn't asked about a second time. A redirect you added the first time follows it.
+
+Redirects follow the pages they point at:
+
+- A redirect to a page's old address points to its new one after the move, so visitors never take two hops or land on a missing page.
+
+- A redirect from the address a page moves to is removed. Redirects run before pages, so it would hide the page. Moving a page back to its old address removes the redirect you added for it.
+
+An AI agent or an MCP client that moves a published page adds the redirect itself, without asking.
+
+No redirect is offered for:
+
+- A page you delete or only take out of the navigation. It has no new address, so [add a redirect](#add-a-redirect-from-the-editor) to the page that replaces it.
+
+- A page renamed in your Git repository and pushed there directly. Add the redirect to `documentation.json` in the same commit.
 
 ## Add a redirect from the Editor
 
@@ -54,6 +91,52 @@ Common use cases for redirects include:
 <Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016445957-nyd808312sb-redirects-source-pattern-help.png?fm=auto&auto=compress%2Cformat" width="1586" height="880" alt="The pattern help shown when hovering the info icon next to Source" caption="The pattern help next to Source." style="width: 793px; height: auto; margin: 0 auto;" />
 
 Hover the info icon next to **Source** for a reminder of the pattern syntax. The form refuses a rule written in a way the site can't use: a source with two `*`, a `?` or `#` in a source, or a destination that uses a parameter its source doesn't have. It doesn't check where a rule sends visitors, so watch for [redirect loops](#avoid-redirect-loops) and [patterns that match existing pages](#patterns-and-existing-pages).
+
+## Import redirects from a CSV
+
+To add many redirects at once, such as the old addresses of a site you moved from, import them from a CSV file.
+
+<Steps>
+  <Step title="Open the import" icon="upload">
+
+  Under **Site config** > **Redirects**, click **Import CSV**.
+
+  </Step>
+  <Step title="Choose the file" icon="file">
+
+  Click the **Click to choose a file** area, or drop the file on it. The file is read in your browser.
+
+  </Step>
+  <Step title="Review and import" icon="list-checks">
+
+  The dialog shows how many redirects it will add, how many replace a redirect with the same source, and how many are already in the list. Rows it leaves out are listed with their row number and the reason. To fix them, correct the file and click **Replace file**. Then click the button that names how many it imports, such as **Import 14 redirects**.
+
+  </Step>
+  <Step title="Publish" icon="rocket">
+
+  Click **Publish**. The imported redirects work on your live site once it deploys.
+
+  </Step>
+</Steps>
+
+The file needs a first row naming its columns. The names are the keys of a redirect in `documentation.json`, in any order and any case:
+
+| Column        | Required | Value                                                                       |
+| ------------- | -------- | --------------------------------------------------------------------------- |
+| `source`      | Yes      | The old address, starting with `/`. Can be a [dynamic redirect](#dynamic-redirects). |
+| `destination` | Yes      | The new address, starting with `/`.                                          |
+| `statusCode`  | No       | `301`, `302`, `307` or `308`. A blank cell means `308`.                      |
+
+```csv
+source,destination,statusCode
+/getting-started,/docs/quickstart,
+/api-docs,/api-reference,301
+/beta/:slug*,/v2/:slug*,
+```
+
+Each row gets the same checks as the **Add Redirect** form. A row that fails them, has a status code not in this list, or repeats a source from an earlier row is left out. A redirect whose source is already in your list replaces it where it stands, and new ones go at the end. One file can hold up to 1,000 redirects and 1 MB. Split a longer list into several files.
+
+To get your list as a file, click **Export CSV**. It downloads `redirects.csv` in the same columns, so you can edit it in a spreadsheet and import it back.
 
 ## Add redirects in documentation.json
 
@@ -486,6 +569,24 @@ When merging multiple pages into one:
   ]
 }
 ```
+
+### An old site to a new address
+
+When your documentation moves to a new address, such as a new custom domain or a new site, publish this on the old site. It sends every address there to the same page on the new one:
+
+```json
+{
+  "redirects": [
+    {
+      "source": "/:slug*",
+      "destination": "https://docs.example.com/:slug*",
+      "statusCode": 301
+    }
+  ]
+}
+```
+
+The **Add Redirect** form takes destinations on your own site only, so add this rule in `documentation.json`.
 
 ### Temporary maintenance redirect
 

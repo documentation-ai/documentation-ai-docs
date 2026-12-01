@@ -326,6 +326,10 @@ Cards, steps, tabs, callouts, boards and navigation items each take an icon. Cli
 
 To learn more, see [Icons](/customize/icons) and [Icon](/components/icon).
 
+### Math
+
+Type `/` and choose **Inline math** for math inside a sentence, or **Block math** for math on its own line. Both show in the slash menu once **Render math** is on under **Site Config** → **Brand & Theme**. See [Math Components](/components/math).
+
 ## Organizing and reviewing content
 
 As this page becomes the main entry point for the web editor, you will often use it alongside the project organization features.
@@ -356,7 +360,7 @@ The web editor supports real-time collaboration so multiple teammates can edit t
 
 - A notification bell in the sidebar tracks unread mentions, replies, and thread status changes.
 
-- Role-based access controls who can edit: Admins and Editors can write and publish, while Viewers can read and comment but cannot edit.
+- Your role on the documentation controls what you can do: Admins and Editors write and publish, Commenters read and comment, and Viewers read only. See [Team Management & Roles](/account-and-billing/team-management).
 
 For the full collaboration workflow including comments, mentions, notifications, and publishing from collaboration mode, see [Real-Time Collaboration](/write-and-publish/collaboration).
 
@@ -435,6 +439,8 @@ From Site Config you can manage:
 
 - **Custom Scripts**: third-party JavaScript injection ([learn more](/customize/custom-scripts))
 
+- **Linting**: the Linting configuration that deployments check your pages with ([learn more](/write-and-publish/linting))
+
 - **Page Actions**: quick actions in each page's table of contents sidebar, such as copying the page for AI tools ([learn more](/ai/page-actions))
 
 - **Feedback**: page-level reactions and follow-up surveys
@@ -447,13 +453,13 @@ Changes you make in Site Config appear in the **Changes** panel just like conten
 
 ## Unpublish your documentation
 
-If you need to take your documentation site offline, you can unpublish it from the dashboard Settings page (this action is in the dashboard, not in the Editor's Site Config panel).
+If you need to take your documentation site offline, you can unpublish it from the dashboard Settings page (this action is in the dashboard, not in the Editor's Site Config panel). Only [Admins](/account-and-billing/team-management#documentation-roles) can unpublish.
 
 <Steps>
 
   <Step title="Open documentation settings" icon="settings" title-type="p">
 
-    Navigate to **Settings** → **Documentation Settings** → **Advanced** → **Danger Zone**.
+    Navigate to **Settings** → **Advanced** → **Danger Zone**.
 
 
 
@@ -472,17 +478,29 @@ When you unpublish:
 
 - Your live documentation site becomes inaccessible to readers.
 
-- Custom domain connections are removed.
+- Your custom domain goes offline too, and works again once you [republish](#republish-your-documentation).
 
 - Search engine indexes will eventually drop your pages.
 
 - Your content and configuration in the Editor are **preserved**: nothing is deleted.
 
-To bring your site back online, open the Editor and click **Publish** again. Your documentation will redeploy with all content and settings intact.
+- The **Activity** page shows **No active documentation** as your site's status.
 
-<Callout kind="info" collapsed="false">
+### Republish your documentation
 
-  Unpublishing removes public access but does not delete content or configuration. You can republish at any time.
+Admins and Editors can republish. Documentation.AI rebuilds your site from the latest commit on your [live branch](/write-and-publish/branches-and-previews#key-terms), with your current settings. Follow the publish on the **Activity** page.
+
+You can republish from two places:
+
+- **Danger Zone** (Admins): while your site is unpublished, **Republish Documentation** takes the place of **Unpublish Documentation**. Click it and confirm in the dialog.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1795506151259-zp53n3sr2e-republish-danger-zone-framed.png?fm=auto&auto=compress%2Cformat" width="1848" height="984" alt="The Danger Zone in the dashboard settings of an unpublished site, with a Republish Documentation button above Delete Documentation." caption="Republish Documentation in the Danger Zone" />
+
+- **Editor** (Admins and Editors): on the live branch, click **Publish** when you have no unpublished changes. Your site is rebuilt as it is.
+
+<Callout kind="alert" collapsed="false">
+
+  Publishing changes also brings your site back online, but not your custom domain. This includes publishing from the Editor, pushing to or merging into your live branch, and publishing through the [API](/api-reference/overview) or the [Authoring MCP Server](/ai/authoring-mcp-server). If you use a custom domain, republish before you publish changes. If your site is already back without it, unpublish and republish.
 
 
 

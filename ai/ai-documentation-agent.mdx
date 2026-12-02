@@ -24,43 +24,36 @@ The Agent focuses on practical, page-level actions that accelerate your writing 
 
 You can ask the Agent to create structured content aligned to your component patterns. Useful prompt styles include:
 
-- *Draft a high-level overview of authentication options using clear sections and a Callout.*
-
-- *Create a conceptual introduction to our API docs with Tabs for language variations.*
-
-- *Turn these raw notes into a well‑structured guide with Columns and Cards.*
-
-- *Generate a clean MDX draft for a new page that follows existing heading patterns.*
+- _Draft a high-level overview of authentication options using clear sections and a Callout._
+- _Create a conceptual introduction to our API docs with Tabs for language variations._
+- _Turn these raw notes into a well‑structured guide with Columns and Cards._
+- _Generate a clean MDX draft for a new page that follows existing heading patterns._
 
 ### Rewrite and edit existing content
 
 The Agent can revise the current page while preserving structure, improving clarity, or applying components more consistently.
 
-- *Rewrite this section for clarity and shorten sentences without changing the technical meaning.*
-
-- *Refactor this page so that it begins with context, then prerequisites, then a Steps section.*
-
-- *Improve the flow of this page while keeping all technical details intact.*
+- _Rewrite this section for clarity and shorten sentences without changing the technical meaning._
+- _Refactor this page so that it begins with context, then prerequisites, then a Steps section._
+- _Improve the flow of this page while keeping all technical details intact._
 
 ### Apply Documentation.AI components
 
 You can ask the Agent to add Cards, Columns, Steps, Mermaid diagrams, Tabs, Callouts, Expandables, Boards, and more.
 
 <Callout kind="tip" collapsed="false">
-  Ask for component-aware edits like *Convert this unordered list into a Steps sequence* or *Wrap these three links in a Columns layout using Cards.*
+  Ask for component-aware edits like _Convert this unordered list into a Steps sequence_ or _Wrap these three links in a Columns layout using Cards._
 </Callout>
 
 ### Generate API documentation and code samples
 
 The Agent can help you write request and response examples, create structured ParamField or ResponseField sections, or draft introductions for endpoints already imported via OpenAPI.
 
-- *Generate a client-side fetch sample for this POST endpoint.*
+- _Generate a client-side fetch sample for this POST endpoint._
+- _Write a Python example for the same request._
+- _Add ParamField and ResponseField examples for this endpoint._
 
-- *Write a Python example for the same request.*
-
-- *Add ParamField and ResponseField examples for this endpoint.*
-
-<CodeGroup show-lines="true" tabs={[]}>
+<CodeGroup show-lines="true">
   ```ts
   const res = await fetch("/v1/payments", {
     method: "POST"
@@ -81,11 +74,9 @@ Point the Agent at the relevant change by sharing a commit URL, PR link, or comm
 
 Example prompts:
 
-- *Refer the new commit adds a new&#x20;*\`\`*&#x20;endpoint in our context repo. Draft a new reference page that matches the style of our existing team endpoints.*
-
-- *Use the latest commit to update parameter descriptions for&#x20;*`*&#x20;and call out the new&#x20;*`*&#x20;field in a Callout.*
-
-- *Review this PR that changes how rate limits work and suggest updates to the rate limits and error codes documentation.*
+- _Refer the new commit adds a new&#x20;_\`\`_&#x20;endpoint in our context repo. Draft a new reference page that matches the style of our existing team endpoints._
+- _Use the latest commit to update parameter descriptions for&#x20;_`*&#x20;and call out the new&#x20;*`_&#x20;field in a Callout._
+- _Review this PR that changes how rate limits work and suggest updates to the rate limits and error codes documentation._
 
 <Callout kind="info" collapsed="false">
   The Agent reads from the specific context repositories linked to your documentation project. It does not browse all of your GitHub data, and it treats those repositories as read-only context while it plans and edits documentation.
@@ -97,11 +88,9 @@ When you connect Jira as a context source, the Agent can search issues using JQL
 
 Example prompts:
 
-- *Search Jira for issues with fixVersion "2.1.0" and write release notes.*
-
-- *Read the details of DOCS-456 and create a feature documentation page based on the issue.*
-
-- *Find all closed issues in the last sprint and create a changelog entry.*
+- _Search Jira for issues with fixVersion "2.1.0" and write release notes._
+- _Read the details of DOCS-456 and create a feature documentation page based on the issue._
+- _Find all closed issues in the last sprint and create a changelog entry._
 
 <Callout kind="info" collapsed="false">
   To enable Jira as a context source, see the [Jira connector guide](/connectors/jira).
@@ -113,11 +102,9 @@ When you connect Confluence as a context source, the Agent can search pages usin
 
 Example prompts:
 
-- *Search Confluence for pages about our authentication API and update the auth guide.*
-
-- *Find the Confluence page with our incident response runbook and create a documentation page from it.*
-
-- *Search the ENG space for architecture decisions and add a summary to our engineering docs.*
+- _Search Confluence for pages about our authentication API and update the auth guide._
+- _Find the Confluence page with our incident response runbook and create a documentation page from it._
+- _Search the ENG space for architecture decisions and add a summary to our engineering docs._
 
 <Callout kind="info" collapsed="false">
   To enable Confluence as a context source, see the [Confluence connector guide](/connectors/confluence).
@@ -129,9 +116,8 @@ When you connect Linear as a context source, the Agent can search and list issue
 
 Example prompts:
 
-- *Read the Linear issues completed in the current cycle for the Platform team and write release notes.*
-
-- *Read ENG-482 and its comments, then document the new rate limit behavior.*
+- _Read the Linear issues completed in the current cycle for the Platform team and write release notes._
+- _Read ENG-482 and its comments, then document the new rate limit behavior._
 
 <Callout kind="info" collapsed="false">
   To enable Linear as a context source, see the [Linear connector guide](/connectors/linear).
@@ -143,9 +129,8 @@ When you connect Notion as a context source, the Agent can search, read, and que
 
 Example prompts:
 
-- *Read the "Billing v2" spec in Notion and draft a feature guide from it.*
-
-- *List the rows in the Release Tracker database marked Done this month and write release notes.*
+- _Read the "Billing v2" spec in Notion and draft a feature guide from it._
+- _List the rows in the Release Tracker database marked Done this month and write release notes._
 
 <Callout kind="info" collapsed="false">
   To enable Notion as a context source, see the [Notion connector guide](/connectors/notion).
@@ -157,9 +142,8 @@ When you connect HubSpot as a context source, the Agent can search support ticke
 
 Example prompts:
 
-- *Search HubSpot tickets from the last 30 days about SSO and list the questions our docs do not answer.*
-
-- *Read the closed HubSpot tickets about webhooks and add a troubleshooting section to the webhooks guide.*
+- _Search HubSpot tickets from the last 30 days about SSO and list the questions our docs do not answer._
+- _Read the closed HubSpot tickets about webhooks and add a troubleshooting section to the webhooks guide._
 
 <Callout kind="info" collapsed="false">
   To enable HubSpot as a context source, see the [HubSpot connector guide](/connectors/hubspot).
@@ -171,9 +155,8 @@ When you connect Plain as a context source, the Agent can search and read suppor
 
 Example prompts:
 
-- *Search Plain threads from the last 30 days about API keys and list the questions our docs do not answer.*
-
-- *Compare our Plain help center articles with our docs and list topics that only the help center covers.*
+- _Search Plain threads from the last 30 days about API keys and list the questions our docs do not answer._
+- _Compare our Plain help center articles with our docs and list topics that only the help center covers._
 
 <Callout kind="info" collapsed="false">
   To enable Plain as a context source, see the [Plain connector guide](/connectors/plain).
@@ -185,9 +168,8 @@ When you connect Intercom as a context source, the Agent can search and read con
 
 Example prompts:
 
-- *Search Intercom conversations from the last 30 days about SSO and list the questions our docs do not answer.*
-
-- *Compare our Intercom Help Center articles with our docs and list topics that only the Help Center covers.*
+- _Search Intercom conversations from the last 30 days about SSO and list the questions our docs do not answer._
+- _Compare our Intercom Help Center articles with our docs and list topics that only the Help Center covers._
 
 <Callout kind="info" collapsed="false">
   To enable Intercom as a context source, see the [Intercom Connector guide](/connectors/intercom).
@@ -199,9 +181,8 @@ When you turn on the User & Agent Feedback connector, the Agent can read page ra
 
 Example prompts:
 
-- *Review the last 30 days of feedback and list the five pages readers struggle with most, with their comments.*
-
-- *Find the questions the AI Assistant answered with low confidence this week and tell me which ones our docs do not cover.*
+- _Review the last 30 days of feedback and list the five pages readers struggle with most, with their comments._
+- _Find the questions the AI Assistant answered with low confidence this week and tell me which ones our docs do not cover._
 
 <Callout kind="info" collapsed="false">
   To turn on reader feedback as a context source, see the [User & Agent Feedback connector guide](/connectors/user-feedback).
@@ -227,7 +208,6 @@ To attach a file, click the <kbd>📎</kbd> icon next to the message input, sele
 #### Limits
 
 - Up to **20 files** per conversation.
-
 - Attachments are kept for **30 days**, then removed automatically.
 
 <Callout kind="tip" collapsed="false">
@@ -239,19 +219,14 @@ To attach a file, click the <kbd>📎</kbd> icon next to the message input, sele
 If a page has grown too long or disorganized, ask the Agent to propose a more readable flow. It can:
 
 - Identify sections to split.
-
 - Suggest consistent heading hierarchy.
-
 - Highlight missing prerequisite or context sections.
-
 - Apply component-based layouts to replace long text blocks.
 
 <Expandable title="Prompt templates for restructuring" default-open="false">
-  * *Review this entire page and propose a clearer structure.*
-
-  * *Rewrite this page following overview → key concepts → steps → examples → next steps.*
-
-  * *Suggest how to break this page into smaller, focused pages.*
+  * _Review this entire page and propose a clearer structure._
+  * _Rewrite this page following overview → key concepts → steps → examples → next steps._
+  * _Suggest how to break this page into smaller, focused pages._
 </Expandable>
 
 ### Review AI agent suggested changes
@@ -261,9 +236,7 @@ When the Agent proposes updates, you can review them before they become real edi
 Use the review flow to:
 
 - Accept or reject suggested changes one file at a time.
-
 - Accept all or reject all suggestions in one action.
-
 - Review suggested file operations such as create, delete, rename, and move, not only content edits.
 
 For content pages, suggested edits can be reviewed in a visual diff. Other file types use a code diff.
@@ -276,11 +249,9 @@ For content pages, suggested edits can be reviewed in a visual diff. Other file 
 
 Below are practical prompts tailored for Web Editor flows.
 
-- *Here are my raw notes. Turn them into a clean conceptual page using Callout and Columns components.*
-
-- *Check this page for component errors and rewrite with valid MDX.*
-
-- *Summarize this section and keep only essential details.*
+- _Here are my raw notes. Turn them into a clean conceptual page using Callout and Columns components._
+- _Check this page for component errors and rewrite with valid MDX._
+- _Summarize this section and keep only essential details._
 
 ## Limitations to keep in mind
 
@@ -299,20 +270,14 @@ please see the [AI Credits](/ai/ai-credits) page for details
 Use the Agent when:
 
 - You want a first draft quickly.
-
 - You need structural help or component rewrites.
-
 - You want examples, API sections, or improved clarity.
-
 - You are refactoring a page and want suggestions.
-
 - You want to align docs with recent code changes from connected context repositories.
 
 Edit manually when:
 
 - You are making small fixes or micro-adjustments.
-
 - You need pixel-perfect formatting or subtle wording changes.
-
 - The page contains project-specific details the Agent is not aware of.
 

@@ -2,8 +2,8 @@
 title: Reader MCP Server
 description: >-
   Give AI agents MCP access to read your published documentation, including
-  private and gated sites, so readers can search, browse, and read your docs from
-  ChatGPT, Claude, Cursor, and other MCP clients.
+  private and gated sites, so readers can search, browse, and read your docs
+  from ChatGPT, Claude, Cursor, and other MCP clients.
 ---
 ## Serve your documentation to AI agents
 
@@ -189,13 +189,13 @@ For Claude Desktop, add the configuration to `claude_desktop_config.json`. For C
 
 The server provides read-only tools, plus `submit_feedback`, which lets an agent tell your team that a page has a problem. Your MCP client discovers them and their parameters when it connects, so you don't need to configure anything beyond the endpoint.
 
-| Tool | What it does |
-| --- | --- |
-| `search_documentation` | Finds the sections that answer a question |
-| `read_pages` | Returns full pages, several in one call |
-| `get_navigation` | Shows how pages are grouped in your site's navigation |
-| `list_pages` | Lists the pages the connection can read, by folder. Offered only when your site's navigation can't be loaded, in place of `get_navigation` |
-| `submit_feedback` | Reports a problem with a page, which shows up in your [Feedback analytics](/analytics/overview#agent-feedback). Offered alongside `get_navigation` |
+| Tool                   | What it does                                                                                                                                       |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search_documentation` | Finds the sections that answer a question                                                                                                          |
+| `read_pages`           | Returns full pages, several in one call                                                                                                            |
+| `get_navigation`       | Shows how pages are grouped in your site's navigation                                                                                              |
+| `list_pages`           | Lists the pages the connection can read, by folder. Offered only when your site's navigation can't be loaded, in place of `get_navigation`         |
+| `submit_feedback`      | Reports a problem with a page, which shows up in your [Feedback analytics](/analytics/overview#agent-feedback). Offered alongside `get_navigation` |
 
 Agents usually search first, then read the full pages behind the results, then open a result's navigation group to find related pages. For example, asked how to rotate an API key, an agent searches for "rotate API key", reads `/guides/api-keys.mdx`, and opens that page's group to check the pages beside it.
 
@@ -327,14 +327,14 @@ If you want searches to stay inside the requested version, language, or product,
 
 ### Limits
 
-| Limit | Value |
-| --- | --- |
-| Reply size | 30 KB per call |
-| Pages per `list_pages` call | 200 |
-| Pages per `read_pages` call | 20 |
-| Matches per `get_navigation` search | 50 |
-| Search results | 10 by default, at most 20 |
-| Agent feedback from one MCP client | 10 per hour for your site |
+| Limit                               | Value                      |
+| ----------------------------------- | -------------------------- |
+| Reply size                          | 30 KB per call             |
+| Pages per `list_pages` call         | 200                        |
+| Pages per `read_pages` call         | 20                         |
+| Matches per `get_navigation` search | 50                         |
+| Search results                      | 10 by default, at most 20  |
+| Agent feedback from one MCP client  | 10 per hour for your site  |
 | Agent feedback from all MCP clients | 200 per hour for your site |
 
 When a `read_pages` call asks for several very long pages, it can return fewer than 20. The reply names the pages to read next.
@@ -384,3 +384,4 @@ Choose the Reader MCP Server when the goal is documentation retrieval, not docum
     Setup, supported tools, and the full read and write tool reference.
   </Card>
 </Columns>
+

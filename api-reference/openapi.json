@@ -1036,7 +1036,7 @@
       "post": {
         "operationId": "requestPdfExport",
         "summary": "Export the site as a PDF",
-        "description": "Exports the live site as a single PDF, rendering every page in navigation order. The export runs in the background: a new export returns `202`, then poll `GET /exports/pdf` until `downloadUrl` is set.\n\nIf the latest completed export was built from the deployment that is live now, it is returned with `200`, already carrying its `downloadUrl`, and nothing is rendered. Pass `force` to render again anyway.\n\nOne export runs per documentation at a time. Exports started through the API are limited to one every 5 minutes and 10 per 24 hours for each documentation; a request answered with an existing export does not count. Pages that cannot be rendered are left out of the PDF.\n\nRequires admin role, on the Professional or Enterprise plan.",
+        "description": "Exports the live site as a single PDF, rendering its pages in navigation order. By default every page is printed with the site's default PDF template; the body picks another template or narrows the export to a list of pages. The export runs in the background: a new export returns `202`, then poll `GET /exports/pdf` until `downloadUrl` is set.\n\nIf the latest completed export was built from the deployment that is live now with the same template and pages, and the template has not changed since, it is returned with `200`, already carrying its `downloadUrl`, and nothing is rendered. Pass `force` to render again anyway.\n\nOne export runs per documentation at a time. Exports started through the API are limited to one every 5 minutes and 10 per 24 hours for each documentation; a request answered with an existing export does not count. Pages that cannot be rendered are left out of the PDF.\n\nRequires an admin key, on the Professional or Enterprise plan.",
         "tags": ["PDF Export"],
         "requestBody": {
           "required": false,
@@ -1046,7 +1046,9 @@
                 "type": "object",
                 "additionalProperties": false,
                 "properties": {
-                  "force": { "type": "boolean", "description": "Render again even when an export of the current live deployment already exists. The cooldown and daily quota still apply.", "example": false }
+                  "force": { "type": "boolean", "description": "Render again even when an export of the current live deployment with the same template and pages already exists. The cooldown and daily quota still apply.", "example": false },
+                  "template": { "type": "string", "format": "uuid", "description": "Print with this PDF template, by its id from `GET /exports/pdf/templates`. Leave out for the site's default template.", "example": "9d2e6a70-3c1b-4f58-a7e4-6b5c4d3e2f1a" },
+                  "pages": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 2048 }, "minItems": 1, "maxItems": 8000, "description": "Export only these pages, by navigation path. They print in navigation order, whatever order they are listed in. Leave out for every page of the live site.", "example": ["guides/overview", "guides/installation"] }
                 }
               }
             }
@@ -1054,12 +1056,16 @@
         },
         "responses": {
           "200": {
-            "description": "An export of the current live deployment already exists. Nothing was queued; this is that export.",
+            "description": "An export of the current live deployment with the same template and pages already exists. Nothing was queued; this is that export.",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PdfExport" } } }
           },
           "202": {
             "description": "Export queued. Poll `GET /exports/pdf` until `status` is `completed`, `failed` or `cancelled`.",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PdfExport" } } }
+          },
+          "400": {
+            "description": "The body is not valid, `template` is not one of the site's PDF templates, or a path in `pages` is not on the live site. The error names the template or the paths.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
           },
           "401": { "$ref": "#/components/responses/Unauthorized" },
           "403": {
@@ -1075,7 +1081,7 @@
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
           },
           "422": {
-            "description": "The live site has no pages to export, or more than 8,000.",
+            "description": "The live site has no pages to export, or the export would hold more than 8,000.",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
           },
           "429": {
@@ -1101,6 +1107,45 @@
           "401": { "$ref": "#/components/responses/Unauthorized" },
           "404": {
             "description": "This documentation has never been exported.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          },
+          "429": { "$ref": "#/components/responses/TooManyRequests" }
+        }
+      }
+    },
+    "/exports/pdf/templates": {
+      "get": {
+        "operationId": "listPdfTemplates",
+        "summary": "List PDF templates",
+        "description": "Returns the PDF templates an export can print with, the default first. Pass a template's `id` as `template` to `POST /exports/pdf`. A template sets the PDF's paper, cover page, header image, page numbers, footer text, watermark, fonts and colours. Templates are designed in the dashboard, in the export dialog under Settings, Exports; they cannot be created or changed through the API.\n\nListing templates needs an admin key, on the Professional or Enterprise plan.",
+        "tags": ["PDF Export"],
+        "responses": {
+          "200": {
+            "description": "The templates, default first",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "templates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string", "format": "uuid", "description": "Pass as `template` to `POST /exports/pdf`", "example": "9d2e6a70-3c1b-4f58-a7e4-6b5c4d3e2f1a" },
+                          "name": { "type": "string", "example": "Customer handover" },
+                          "isDefault": { "type": "boolean", "description": "The template an export prints with when the request names none", "example": false }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": {
+            "description": "The plan does not include PDF export.",
             "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
           },
           "429": { "$ref": "#/components/responses/TooManyRequests" }
@@ -1963,6 +2008,21 @@
           "downloadUrl": { "type": "string", "nullable": true, "description": "Temporary link for downloading the PDF directly from storage, with no API key. Null while the export runs, after it fails, and once a newer export replaces the file.", "example": "https://exports.r2.cloudflarestorage.com/exports/org-.../documentation-export.pdf?X-Amz-Signature=..." },
           "downloadUrlExpiresAt": { "type": "string", "format": "date-time", "nullable": true, "description": "When `downloadUrl` stops working. Read the export again for a fresh link.", "example": "2026-09-17T14:06:15.000Z" },
           "deploymentId": { "type": "string", "format": "uuid", "nullable": true, "description": "The live deployment this export rendered", "example": "64e41663-5ac8-422e-a941-00aff79963ed" },
+          "options": {
+            "type": "object",
+            "description": "The PDF template the export was printed with and the pages it holds. `pages` appears only when the export was narrowed to some.",
+            "properties": {
+              "template": {
+                "type": "object",
+                "description": "The PDF template the export was printed with",
+                "properties": {
+                  "id": { "type": "string", "format": "uuid", "nullable": true, "description": "Null for an export made before PDF templates existed", "example": "0b7c4f1e-52a9-4d3b-8e6f-1a2b3c4d5e6f" },
+                  "name": { "type": "string", "example": "Standard" }
+                }
+              },
+              "pages": { "type": "array", "items": { "type": "string" }, "example": ["guides/overview"] }
+            }
+          },
           "source": { "type": "string", "enum": ["dashboard", "api"], "description": "Where the export was started", "example": "api" },
           "errorMessage": { "type": "string", "nullable": true, "description": "Why the export failed. Null unless `status` is `failed`." },
           "createdAt": { "type": "string", "format": "date-time", "example": "2026-09-17T13:04:12.000Z" },

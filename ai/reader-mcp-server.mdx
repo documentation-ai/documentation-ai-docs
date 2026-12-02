@@ -334,10 +334,14 @@ If you want searches to stay inside the requested version, language, or product,
 | Pages per `read_pages` call | 20 |
 | Matches per `get_navigation` search | 50 |
 | Search results | 10 by default, at most 20 |
+| Tool calls from one IP address | 5,000 per hour for your site |
+| Tool calls from all MCP clients | 10,000 per hour for your site |
 | Agent feedback from one MCP client | 10 per hour for your site |
 | Agent feedback from all MCP clients | 200 per hour for your site |
 
 When a `read_pages` call asks for several very long pages, it can return fewer than 20. The reply names the pages to read next.
+
+The rate limits count tool calls, such as each search or read. Connecting and listing tools don't count, so an agent past a limit still connects, and its next tool call gets a rate limit error that names the limit and says when to try again. Counts start again at the top of each hour, in UTC. If your site is served through your own proxy, the server may see the proxy's IP address instead of each reader's, so the limit for one IP address can count your readers together.
 
 ## Best-fit use cases
 

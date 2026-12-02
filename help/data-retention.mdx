@@ -11,10 +11,10 @@ Free workspaces that no one has used for 1 year are deleted, so we don't keep yo
 A workspace is deleted only when all of these are true:
 
 - No member has signed in to or used it for 1 year. Using an API key, an MCP token, publishing from Git or editing a page all count as use.
-- It has never paid for a plan.
+- It is on the free plan.
 - It has no custom domain connected.
 
-Workspaces on a paid plan, workspaces with unused purchased credits, and partner (AppSumo) workspaces are never deleted for inactivity.
+A workspace whose paid plan is cancelled moves to the free plan, and from then on it is deleted like any other free workspace. Workspaces on a paid plan, workspaces with unused purchased credits, and partner (AppSumo) workspaces are never deleted for inactivity.
 
 ## Timeline
 
@@ -56,7 +56,7 @@ For the full details, see section 8 of our [Privacy Policy](https://documentatio
 | Reader MCP Server queries and tool calls | Not stored |
 | Agent feedback sent with `submit_feedback` through the Reader MCP Server | 1 year, as usage data |
 | Usage data: page views, session IDs, page paths, referrers, user agents, viewport sizes, feedback and search queries | 1 year |
-| Your account and workspace, after you cancel or close your account | Kept until you ask us to delete them |
+| Your account and workspace, after you cancel a paid plan | Moved to the free plan. Kept until you ask us to delete them, or deleted if no one uses the workspace for 1 year |
 | Your account and workspace, after you ask us to delete them | Deleted within 30 days of your request |
 | A free workspace no one has used for 1 year | Deleted, with 30 days to restore it |
 

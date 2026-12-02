@@ -201,6 +201,8 @@ Agents usually search first, then read the full pages behind the results, then o
 
 Every tool returns only what the connection can read: public content on `/_mcp`, and content allowed by the connection's access roles on `/_mcp/auth`. A page the connection can't read is reported as not found, the same as a page that doesn't exist.
 
+The server doesn't store queries or tool calls. Feedback sent with `submit_feedback` is usage data and is kept for 1 year. See [How long we keep data](/help/data-retention#how-long-we-keep-data).
+
 All tools read your last deployment. Changes that are still on a branch, or not yet deployed, don't appear.
 
 ### Search

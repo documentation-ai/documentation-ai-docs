@@ -2,6 +2,26 @@
 title: Release Notes
 description: 'Changes, fixes, and improvements across versions'
 ---
+<Update label="2026-12-02" description="AsyncAPI and GraphQL reference, theme settings, SEO defaults, local development origins, and fixes" tags={["feature","improvement","fix"]}>
+  ## AsyncAPI and GraphQL reference
+
+  Generate reference pages for AsyncAPI 3.0 channels and GraphQL operations and types. Choose which AsyncAPI channels appear, and run GraphQL queries and mutations or connect to WebSocket channels with Try it. A navigation group can hold one spec of each kind: OpenAPI, AsyncAPI, and GraphQL. See [AsyncAPI support](/api-documentation-and-playground/asyncapi-support), [GraphQL support](/api-documentation-and-playground/graphql-support), and [Organize API reference](/api-documentation-and-playground/organize-api-reference).
+
+  ## Default theme and lock theme
+
+  Choose a system, light, or dark default theme, or lock the site to a light or dark theme and hide the theme toggle. Readers' saved choices return when the lock is removed. Embedded docs follow the host page's theme. See [Branding](/customize/branding).
+
+  ## Improvements
+
+  - **SEO defaults**: Set a default share image for pages without their own image. Pages without a description and site-wide social tags now use the site's description. See [Metadata](/seo-and-geo/metadata).
+  - **Local development origins**: Embed and Assistant API keys now accept HTTP and wildcard origins for local development hosts. See [Keys and origins](/embedded-docs/keys-and-origins).
+
+  ## Fixes
+
+  - **Page rendering**: Pages with a greater-than sign in image alt text or a stray less-than sign now render. Escaped less-than signs and tag attribute values are preserved.
+  - **Secret keys**: One-time secret keys, including the Reader MCP token and Try it key, stay hidden until you click Show.
+</Update>
+
 <Update label="2026-11-30" description="Advanced roles and permissions, monorepos, migration and file import, LaTeX math, PDF export templates, comments and MCP tools, and platform improvements" tags={["feature","improvement","fix"]}>
   ## Advanced roles and permissions
 

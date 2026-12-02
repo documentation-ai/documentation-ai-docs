@@ -29,8 +29,9 @@ Each docs site can have up to 50 keys. Use separate keys for separate products o
 
 An origin is a site's scheme, host and port, with no path, such as `https://app.example.com` or `https://app.example.com:8443`. The embed works only on the origins its key lists.
 
-- Use `https`. Plain `http` works only for `localhost`, `127.0.0.1` and `[::1]`.
-- List each origin in full. Wildcards such as `https://*.example.com` aren't supported.
+- Use `https`, or plain `http` on a local development host: `localhost`, `127.0.0.1`, `[::1]`, or a name ending in `.localhost` or `.local`, such as `http://my-app.local:3000`.
+- On a local development host, a wildcard is allowed as `*.` straight after the scheme and as `:*` for the port: `http://localhost:*` covers every port on your machine, and `http://*.local:*` covers every `.local` name. A wildcard covers no other part of the origin.
+- Anywhere else, list each origin in full. Wildcards on a public host, such as `https://*.example.com`, aren't supported.
 - Add every environment that shows your docs: production, staging and your development server.
 - A key with no origins loads nowhere. Each key can have up to 50 origins.
 

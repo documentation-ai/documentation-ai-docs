@@ -1,0 +1,73 @@
+---
+title: AsyncAPI Support
+description: "Generate channel reference pages from an AsyncAPI 3.0 specification and let readers connect to WebSocket channels."
+---
+
+## AsyncAPI reference pages
+
+Add an AsyncAPI 3.0 specification to a navigation group to generate a reference page for each channel. Each page includes the channel's address, parameters, and messages. The sidebar groups channels by their tags, like OpenAPI endpoints.
+
+Channels on `ws` or `wss` servers also include a WebSocket **Try it** that opens a connection and logs messages sent by the server.
+
+## Add a specification
+
+### In the editor
+
+In the API Reference tab, open a group's **+** menu and select **Add AsyncAPI spec**. The dialog lists the specification's channels so you can choose which ones get a page. The editor labels the specification **AsyncAPI 3**.
+
+### In documentation.json
+
+Add `asyncapi` to a navigation group. To leave channels out, list their channel IDs in `hidden-channels`:
+
+```json
+{
+  "navigation": {
+    "groups": [
+      {
+        "group": "Realtime API",
+        "asyncapi": "api-reference/asyncapi.yaml",
+        "hidden-channels": ["internalStatus"],
+        "pages": []
+      }
+    ]
+  }
+}
+```
+
+<ParamField body="asyncapi" param-type="string" show-location="false">
+
+The path to a `.yaml`, `.yml`, or `.json` specification file, relative to `documentation.json` and without a leading slash, or an HTTP(S) URL.
+
+</ParamField>
+
+<ParamField body="hidden-channels" param-type="array" show-location="false">
+
+Channel IDs to leave out of the generated reference. Use the IDs named in the specification, not channel addresses.
+
+</ParamField>
+
+<ParamField body="asyncapi-output" param-type="string" show-location="false">
+
+The output folder for pages generated from a specification URL. Defaults to `asyncapi-reference`.
+
+</ParamField>
+
+A specification URL is fetched on every deployment. For a specification in the repository, generated pages go in a folder beside the file, named after it. For example, `api-reference/asyncapi.yaml` generates pages under `api-reference/asyncapi/`.
+
+## Connect to WebSocket channels
+
+On a channel page backed by a `ws` or `wss` server, readers can use **Try it** to open a WebSocket connection. The playground logs messages the server sends.
+
+For playground configuration, see [Interactive Playground Setup](/api-documentation-and-playground/interactive-playground-setup).
+
+## Organize the API reference
+
+A group can contain one OpenAPI, one AsyncAPI, and one GraphQL specification. Generated pages follow the group's own pages in this order: OpenAPI, AsyncAPI, then GraphQL.
+
+To show a badge next to a WebSocket channel page in the sidebar, set its `method` field to `WSS`. See [Organize API Reference](/api-documentation-and-playground/organize-api-reference) for group configuration.
+
+For other specification types, see [OpenAPI Import](/api-documentation-and-playground/openapi-import) and [GraphQL Support](/api-documentation-and-playground/graphql-support).
+
+## Specification limitations
+
+AsyncAPI 2.x is not supported. Convert a 2.x document first with `asyncapi convert`.

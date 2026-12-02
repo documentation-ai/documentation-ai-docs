@@ -190,6 +190,37 @@ Set your brand colors for consistent visual identity:
 
 4. Check favicon appearance in browser tabs and on mobile.
 
+## Set the Default Theme and Lock It
+
+Choose the theme readers see before they select one with the theme toggle. In the Editor, open **Site Config > Brand & Theme > Appearance** and set **Default theme** to system, light, or dark. The default is system, which follows the reader's device.
+
+A reader's theme choice is saved in their browser and takes precedence on later visits. To show the same light or dark theme to every reader, enable **Lock theme**. This hides the theme toggle on every page, including on phones. Locking has no effect when the default is system. If you remove the lock, a reader's saved choice returns.
+
+These settings do not apply to embedded docs, which use the host page's theme. Publish your documentation to apply changes to the live site.
+
+To configure a site that is always dark in `documentation.json`:
+
+```json
+{
+  "appearance": {
+    "default": "dark",
+    "strict": true
+  }
+}
+```
+
+<ParamField path="appearance.default" param-type="string" required="false">
+
+  Default theme: `system`, `light`, or `dark`. Defaults to `system`.
+
+</ParamField>
+
+<ParamField path="appearance.strict" param-type="boolean" required="false">
+
+  Locks the theme when `appearance.default` is `light` or `dark`. Defaults to `false`.
+
+</ParamField>
+
 ## Optimize Your Brand Implementation
 
 ### Logo best practices

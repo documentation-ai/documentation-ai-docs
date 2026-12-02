@@ -72,7 +72,7 @@ description: Send authenticated requests to the Acme API using API keys.
 
 Documentation.AI uses the page `description` as the SEO meta description and the description shown in social sharing previews. Set `metaDescription` when you need a search snippet or social preview that differs from the visible page description.
 
-If you omit `metaDescription`, Documentation.AI falls back to `description`. You can set `metaDescription` in **SEO and meta** in the web editor or in MDX frontmatter.
+Documentation.AI selects the first available description in this order: page `metaDescription`, page `description`, site Description, then `seo.defaultDescription` in `documentation.json`. If none is set, no description is output. Set the site Description in **Settings > General > Site Description**. You can set `metaDescription` in **SEO and meta** in the web editor or in MDX frontmatter.
 
 <CodeGroup show-lines="true" tabs={[]}>
 
@@ -149,7 +149,19 @@ To hide the whole site instead, turn indexing off in [Robots.txt](/seo-and-geo/r
 
 ## Open Graph image
 
-When you do not provide a custom image, Documentation.AI generates a 1200 by 630 pixel Open Graph image through its internal image endpoint. The generated image can include:
+Documentation.AI selects the share image from the page's `ogImage`, then `seo.defaultImage` in `documentation.json`, then an automatically generated 1200 by 630 pixel image. The site default also applies to site-wide tags, including the 404 and sign-in pages.
+
+Set `seo.defaultImage` to an absolute HTTP or HTTPS URL:
+
+```json
+{
+  "seo": {
+    "defaultImage": "https://cdn.acme.com/docs/social-default.png"
+  }
+}
+```
+
+Repository paths such as `images/social.png` are ignored because deploys do not upload repository images. When no valid default or page image is set, Documentation.AI uses the generated image, which can include:
 
 - The page title
 - The parent navigation group
@@ -157,7 +169,7 @@ When you do not provide a custom image, Documentation.AI generates a 1200 by 630
 - The page description, when available
 - The site's configured dark logo
 
-Documentation.AI uses the generated image for both Open Graph and Twitter card previews. Set `ogImage` to replace it with a custom image. A 1200 by 630 pixel image is recommended. You can set `ogImage` in **SEO and meta** in the web editor or in MDX frontmatter.
+Documentation.AI uses the selected image for both Open Graph and Twitter card previews. Set `ogImage` to override the site default or generated image for a page. A 1200 by 630 pixel image is recommended. You can set `ogImage` in **SEO and meta** in the web editor or in MDX frontmatter.
 
 <CodeGroup show-lines="true" tabs={[]}>
 
@@ -185,7 +197,7 @@ The generated Open Graph metadata includes:
 - `og:description`
 - `og:url`
 - `og:type` with the value `article`
-- `og:image` with a 1200 by 630 pixel image
+- `og:image` with the selected share image
 
 The generated Twitter metadata includes:
 
@@ -194,7 +206,7 @@ The generated Twitter metadata includes:
 - `twitter:description`
 - `twitter:image`
 
-Published and modified timestamps are included when they are available. Both platforms use the page-level title, description, canonical URL, and selected OG image described above.
+Published and modified timestamps are included when they are available. Both platforms use the title, description, canonical URL, and selected OG image described above.
 
 <Callout kind="info">
 

@@ -3,6 +3,75 @@ title: GraphQL Support
 description: "Document and explore your API: GraphQL Support in the API docs and playground."
 ---
 
-# GraphQL Support
+## GraphQL reference pages
 
-[Reference] This guide shows how to use GraphQL Support to build clear, testable API documentation and a great developer experience.
+Add a GraphQL schema to a navigation group to generate a reference page for each query, mutation, subscription, and type. The sidebar organizes generated pages under **Queries**, **Mutations**, **Subscriptions**, and **Types**.
+
+Each query, mutation, and subscription page includes an example query, its variables, and a cURL example. Configure your API endpoint to let readers run queries and mutations with **Try it**.
+
+## Add a schema
+
+### In the editor
+
+In the API Reference tab, open a group's **+** menu and select **Add GraphQL schema**. The API Reference tab holds OpenAPI, AsyncAPI, and GraphQL specifications together.
+
+### In documentation.json
+
+Add `graphql` and `graphql-endpoint` to a navigation group:
+
+```json
+{
+  "navigation": {
+    "groups": [
+      {
+        "group": "GraphQL API",
+        "graphql": "api-reference/schema.graphql",
+        "graphql-endpoint": "https://api.acme.com/graphql",
+        "pages": []
+      }
+    ]
+  }
+}
+```
+
+<ParamField body="graphql" param-type="string" show-location="false">
+
+The path to a `.graphql` schema file, relative to `documentation.json` and without a leading slash, or an HTTP(S) URL.
+
+</ParamField>
+
+<ParamField body="graphql-endpoint" param-type="string" show-location="false">
+
+The GraphQL API address used by generated cURL examples and **Try it**.
+
+</ParamField>
+
+<ParamField body="graphql-output" param-type="string" show-location="false">
+
+The output folder for pages generated from a schema URL. Defaults to `graphql-reference`.
+
+</ParamField>
+
+A schema URL is fetched on every deployment. For a schema in the repository, generated pages go in a folder beside the schema, named after the file. For example, `api-reference/schema.graphql` generates pages under `api-reference/schema/`.
+
+## Test queries and mutations
+
+With `graphql-endpoint` configured, readers can run queries and mutations from their reference pages using **Try it**. Responses appear in the same response viewer used by the OpenAPI playground.
+
+<Callout kind="info">
+
+Without `graphql-endpoint`, generated examples show a placeholder address and **Try it** is unavailable.
+
+</Callout>
+
+For playground configuration, see [Interactive Playground Setup](/api-documentation-and-playground/interactive-playground-setup).
+
+## Organize the API reference
+
+A group can contain one OpenAPI, one AsyncAPI, and one GraphQL specification. Generated pages follow the group's own pages in this order: OpenAPI, AsyncAPI, then GraphQL.
+
+To show a badge next to a GraphQL page in the sidebar, set its `method` field to `QUERY`, `MUTATION`, or `SUBSCRIPTION`. See [Organize API Reference](/api-documentation-and-playground/organize-api-reference) for group configuration.
+
+## Schema limitations
+
+Federation subgraphs and schemas split across several files are not supported. Point `graphql` at the composed schema instead.

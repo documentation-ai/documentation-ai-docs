@@ -132,6 +132,12 @@ Create nested groups for complex API structures:
   Array containing individual pages and nested groups.
 </ParamField>
 
+### Multiple specs in one group
+
+A group can hold one OpenAPI spec, one AsyncAPI spec, and one GraphQL schema. Generated pages follow the group's own pages in this order: OpenAPI, AsyncAPI, then GraphQL.
+
+In the editor, use the group's + menu to select **Add AsyncAPI spec** or **Add GraphQL schema**. The API Reference tab holds all three spec types together. For configuration and generated page details, see [AsyncAPI Support](/api-documentation-and-playground/asyncapi-support) and [GraphQL Support](/api-documentation-and-playground/graphql-support).
+
 ## Custom Ordering
 
 ### Manual Page Ordering

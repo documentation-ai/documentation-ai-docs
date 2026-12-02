@@ -58,7 +58,7 @@ Set `seo.skill-md:enabled` to `true` or `false` in your `documentation.json` fil
 When you publish to your live site and your documentation has no `skill.md` file of its own, Documentation.AI writes one:
 
 - It starts once you have stopped publishing for an hour, and at the latest a day after a publish, so several publishes in a row make one `skill.md`.
-- It reads only the pages in [`llms-full.txt`](/seo-and-geo/llms-txt#llms-fulltxt), which is written on every publish even while your site does not serve it: your public pages, without pages [hidden from search engines](/seo-and-geo/metadata#hide-from-search-engines) or pages that need sign-in.
+- It reads only the pages in [`llms-full.txt`](/seo-and-geo/llms-txt#llms-fulltxt), which is written on every publish while `skill.md` is on, even when your site does not serve it: your public pages, without pages [hidden from search engines](/seo-and-geo/metadata#hide-from-search-engines) or pages that need sign-in.
 - It chooses the pages that describe your product best, such as overviews, quickstarts and guides, and writes `skill.md` from them. Links in `skill.md` point only to your public pages.
 - When your pages have not changed since the last `skill.md` was written, it is kept as it is.
 

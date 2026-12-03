@@ -111,9 +111,7 @@ Every request needs an API key in the Authorization header...
 
 `llms-full.txt` leaves out the same pages as `llms.txt`: external links, pages [hidden from search engines](/seo-and-geo/metadata#hide-from-search-engines), and pages that need sign-in. Reusable [snippets](/write-and-publish/snippets) appear in place, as on the published page.
 
-`llms-full.txt` is never split. When it is larger than 100,000 characters, it opens with a note that points AI tools to `llms.txt` as an index, because some tools read only the start of a large file.
-
-`llms-full.txt` holds at most 10 million characters, more than any AI model reads at once. On a larger site it holds the first pages in navigation order, and its note says it stops part way through. `llms.txt` still lists every page.
+`llms-full.txt` is never split or cut short: it holds every page, however large your site. When it is larger than 100,000 characters, it opens with a note that points AI tools to `llms.txt` as an index, because some tools read only the start of a large file.
 
 ## llms.txt and access control
 

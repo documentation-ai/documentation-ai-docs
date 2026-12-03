@@ -12,18 +12,18 @@ description: Tell AI agents what your product does and how to use it with a skil
 - `llms.txt` is a directory: it lists your pages so agents know where to find information.
 - `skill.md` is a summary: it tells agents what they can accomplish with your product and what they need to do it.
 
-Documentation.AI writes a `skill.md` from your public pages after you publish, or publishes your own. With it, your site serves an Agent Skills index and an agent card, so agents can find the skill without reading your pages first.
+Documentation.AI writes your `skill.md` from your public pages after you publish and stores it for you, so there is no file to add to your documentation. With it, your site serves an Agent Skills index and an agent card, so agents can find the skill without reading your pages first.
 
 <Callout kind="info" collapsed="false">
   **Before you begin**
 
-  - A `skill.md` written from your pages is part of the Standard plan and above. Your own `skill.md` file is published on every plan.
+  - `skill.md` is part of the Standard plan and above.
   - Only public pages are used. A fully private site serves no `skill.md`.
 </Callout>
 
 ## Enable or disable skill.md
 
-`skill.md` is off by default. Turn it on to serve it. While it is off, your site serves no `skill.md`, Agent Skills index or agent card, including your own `skill.md` file, and none is written.
+`skill.md` is off by default. Turn it on to serve it. While it is off, your site serves no `skill.md`, Agent Skills index or agent card, and none is written.
 
 ### Using the Editor
 
@@ -55,7 +55,7 @@ Set `seo.skill-md:enabled` to `true` or `false` in your `documentation.json` fil
 
 ## How skill.md is written
 
-When you publish to your live site and your documentation has no `skill.md` file of its own, Documentation.AI writes one:
+When you publish to your live site, Documentation.AI writes your `skill.md`:
 
 - It starts once you have stopped publishing for an hour, and at the latest a day after a publish, so several publishes in a row make one `skill.md`.
 - It reads only the pages in [`llms-full.txt`](/seo-and-geo/llms-txt#llms-fulltxt), which is written on every publish while `skill.md` is on, even when your site does not serve it: your public pages, without pages [hidden from search engines](/seo-and-geo/metadata#hide-from-search-engines) or pages that need sign-in.
@@ -83,37 +83,10 @@ Under **Enable skill.md**, Site Config shows where your `skill.md` stands:
 | Being written after your latest publish. It is live within a day. | A publish asked for a new `skill.md`. Until it is written, the previous one stays live. |
 | Being written from your public pages. | It is being written now. |
 | Written from 48 public pages on Dec 01, 2026. | Your `skill.md` is live. |
-| Published from the skill.md file in your docs on Dec 01, 2026. | Your own `skill.md` file is live. |
-| A generated skill.md is available on the Standard plan and higher. | Your plan does not include a written `skill.md`. Add your own file instead. |
+| A generated skill.md is available on the Standard plan and higher. | Your plan does not include `skill.md`. Upgrade to have one written. |
 | skill.md could not be written. The next publish tries again. | Writing it failed. Publish again to retry. |
 | Not published: your site is private. | Your site needs sign-in for every page, so it serves no `skill.md`. |
 | skill.md is written from your public pages, and your site has none. | Every page needs sign-in or is hidden from search engines. Make a page public and publish again. |
-
-## Use your own skill.md
-
-Your own `skill.md` replaces the one Documentation.AI writes. Add a `skill.md` file beside `documentation.json` at the root of your documentation. The name `SKILL.md`, which the Agent Skills specification uses, works too:
-
-```markdown
----
-name: acme-payments
-description: Take card payments and refunds with Acme. Use it when a user wants to charge a customer, refund a payment or look one up.
----
-
-## Getting started
-
-1. Create an API key under Settings, API keys.
-2. Send it in the `Authorization` header of every request.
-
-## Common tasks
-
-1. Charge a customer with `POST /v1/payments`.
-2. Refund a payment with `POST /v1/refunds`.
-```
-
-- The frontmatter needs a `name` of lowercase letters, numbers and hyphens, such as `acme-payments`, and a `description`. Without them, the file is not published and Site Config shows: "Your skill.md needs a name of lowercase letters, numbers and hyphens, and a description, in its frontmatter. Fix them and publish again."
-- `skill.md` is not a page. Do not add it to your navigation.
-- If your docs have a page at `/skill`, `/skill.md` stays that page's Markdown version, and your skill is served at `/.well-known/agent-skills/<name>/SKILL.md`.
-- Publish to apply changes. Delete the file to go back to a `skill.md` written from your pages.
 
 ## Agent Skills index and agent card
 
@@ -126,6 +99,8 @@ Your site serves these files with your `skill.md`, on your docs domain:
 | `/.well-known/agent-skills/<name>/SKILL.md` | The `skill.md` the index lists. |
 | `/.well-known/skills/index.json` | The same index in the earlier format, which some tools still read. |
 | `/.well-known/agent-card.json` | The agent card: an [A2A agent card](https://a2aproject.github.io/A2A/latest/) with your site's name, description and address, listing your skill. |
+
+If your docs have a page at `/skill`, `/skill.md` stays that page's Markdown version, and agents find your `skill.md` through the Agent Skills index, at `/.well-known/agent-skills/<name>/SKILL.md`.
 
 ## skill.md and access control
 

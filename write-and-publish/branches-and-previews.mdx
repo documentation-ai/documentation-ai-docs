@@ -138,6 +138,26 @@ Preview sites are available on every plan.
   If your plan does not include preview sites, the dashboard shows an upgrade prompt instead of a working preview flow.
 </Callout>
 
+### Review changed pages
+
+Every preview site lists the pages its branch changed. Select the **Changed pages** button in the bottom-right corner to open the list; the number on the button is how many pages changed. It compares the branch with the Live branch from the point where the branch was created, as the **Changes** view in the editor does, so pages changed on the Live branch since then are not listed. The list appears only on preview sites, never on your live site, and it works the same whether the branch was saved in the editor or pushed through Git.
+
+- Each page shows how it changed: **Added**, **Modified**, **Renamed** or **Removed**. Hover over **Renamed** to see the page's old path. A page that changed only through a snippet it uses shows **Modified**; hover over the label to see the snippet.
+- Select a page to open it on the preview. A removed page opens on your live site.
+- Files that are not pages, such as `documentation.json`, images and snippets, are listed under **other files changed**.
+
+On a changed page, select **View changes** next to the **Changed pages** button to mark the page's changes. A marker sits in the margin beside each changed paragraph, heading, list item, table or code block, with a line along it:
+
+- **+** marks an added block, a pencil a modified one, and **−** the place where a block was removed.
+- Hover over a marker to see what kind of change it is and to highlight the block.
+- Select a marker on a modified block to see its old and new words: removed words are struck through in red, and added words are highlighted in blue, as in the editor. Select a **−** marker to see the text that was removed.
+
+The markers stay on as you move between pages, until you close the preview tab. Select **View changes** again to hide them. The page itself never changes, so it always reads as your readers will see it.
+
+<Callout kind="info" collapsed="false">
+  Changes to a page's title or description, text that a snippet or variable fills in, and API reference pages generated from an OpenAPI spec are listed but not marked. Pages added to or removed from the navigation without their file changing show as a `documentation.json` change.
+</Callout>
+
 ## Merge, publish, and pull requests
 
 Once your branch looks correct, choose the action that matches how your team ships changes.

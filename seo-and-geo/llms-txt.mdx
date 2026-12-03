@@ -7,7 +7,7 @@ description: Make your documentation easier for AI models to discover and unders
 
 `llms.txt` is a standardized text file served at `/llms.txt` on your live documentation site. It helps AI models and LLM-powered tools discover and understand your documentation.
 
-When enabled, Documentation.AI generates the file during deployment. Each published page appears with its title, description, and a link to the Markdown version of the page. The file is organized by navigation sections, including tabs, groups, products, versions, and languages.
+When enabled, Documentation.AI generates the file during deployment. Each published page appears with its title, description, and a link to the Markdown version of the page. A page without a `description` in its frontmatter is listed with the start of its text instead, about 150 characters, so agents can still tell what it covers. The file is organized by navigation sections, including tabs, groups, products, versions, and languages.
 
 Documentation.AI can also serve `llms-full.txt` at `/llms-full.txt`: the same pages with their full content as Markdown, in one file, so an AI tool can load all of your documentation in one request. It is off by default and has its own setting. See [llms-full.txt](#llms-fulltxt).
 

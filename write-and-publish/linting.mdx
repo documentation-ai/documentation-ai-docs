@@ -24,29 +24,25 @@ Linting in the editor reads your pages as the editor holds them, so it finds mis
     In the editor, click **More options** (the three dots at the top right), then **Linting**. The Linting panel opens beside the page.
   </Step>
 
-  <Step title="Choose the pages to lint" icon="list-checks" title-type="p">
-    In the **Pages to lint** list, choose one, then click **Lint**:
-
-    - **Unsaved changes**: the pages you changed in the editor and have not saved yet.
-    - **Unsaved and saved changes**: those pages, plus the pages this branch saved that the live branch does not have yet. The live branch does not offer this choice.
-
-    To lint every page in your navigation and your snippets, click **Lint full site**.
+  <Step title="Choose what to lint" icon="list-checks" title-type="p">
+    - **Lint changes**: the pages listed under **Changes**. These are the pages you changed and have not saved yet and, on a branch other than the live branch, the pages it saved that the live branch does not have yet. The button shows while there are changes.
+    - **Lint full site**: every page in your navigation, and your snippets.
   </Step>
 
-  <Step title="Open a finding" icon="mouse-pointer-click" title-type="p">
-    The panel shows how many errors, warnings and suggestions Linting found, then each finding under its page. Pages with errors come first.
+  <Step title="Open a page and a finding" icon="mouse-pointer-click" title-type="p">
+    The panel lists each page with findings, with its number of errors and warnings, pages with errors first. Above the list are the totals for the run.
 
-    Click a finding to open its page with the words selected. Use **Previous finding** and **Next finding**, the arrows above the list, to step through the findings.
+    Click a page to list its findings under it, then click a finding to open the page with the words selected. Use **Previous finding** and **Next finding**, the arrows above the list, to step through the findings page by page.
   </Step>
 
   <Step title="Fix what Linting found" icon="wrench" title-type="p">
-    Fix the text yourself, or click **Fix with AI**. It puts the findings in the AI Documentation Agent's message box, so you can read the request before you send it.
+    Fix the text yourself, or click **Fix with AI**. It sends the findings to the AI Documentation Agent, which starts fixing them. Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not **Linting for the AI Agent** is on.
 
-    If a spelling finding is on a word that is right, such as a product name, click **Accept word** on the finding. See [How to accept or reject words](#how-to-accept-or-reject-words).
+    If a spelling finding is on a word that is right, such as a product name, hover the finding and click **Accept word** (the book icon at its end). See [How to edit the Linting accepted words](#how-to-edit-the-linting-accepted-words).
   </Step>
 
   <Step title="Lint again" icon="refresh-cw" title-type="p">
-    Click **Lint** or **Lint full site** again to check your fixes. The last result stays in the panel until then, and **More options** shows the number of findings.
+    Click **Lint changes** or **Lint full site** again to check your fixes. The last result stays in the panel until then, and **More options** shows the number of findings.
   </Step>
 </Steps>
 
@@ -54,7 +50,9 @@ The panel lists up to 200 findings, the most severe first. When Linting found mo
 
 ### How to lint with the AI Documentation Agent
 
-Ask the AI Documentation Agent to lint, for example "Lint my unsaved changes and fix the errors". The Agent runs the same Linting on the same choice of pages, fixes mistakes, and leaves text that is right as it is. Its edits wait for your review like any other suggestion. See [AI Documentation Agent](/ai/ai-documentation-agent).
+First turn on **Linting for the AI Agent**: open **Connectors** and switch it on. It is off until you turn it on, because each time the Agent lints uses credits. It is separate from turning on Linting for deployments. See [Connectors](/connectors/overview).
+
+Then ask the AI Documentation Agent to lint, for example "Lint my changes and fix the errors". The Agent runs the same Linting on the same choice of pages, fixes mistakes, and leaves text that is right as it is. Its edits wait for your review like any other suggestion. See [AI Documentation Agent](/ai/ai-documentation-agent).
 
 ### How to turn on Linting
 
@@ -109,6 +107,24 @@ The Linting configuration is the `.vale.ini` file at the root of your repository
 
 To go back to the default rules, click **Delete Configuration**.
 
+### How to edit the Linting accepted words
+
+The Linting accepted words are the words Linting never reports as spelling mistakes, such as your product names. **Accept word** in the Linting panel and **Linting Accepted Words** in Site Config change the same list, so a word you accept in the panel shows in Site Config at once.
+
+<Steps>
+  <Step title="Open the Linting section" icon="spell-check" title-type="p">
+    In the editor, click **Site Config**, then **Linting**. **Linting Accepted Words** is below the Linting configuration, and shows the file the words are kept in.
+  </Step>
+
+  <Step title="Add or remove words" icon="pencil" title-type="p">
+    Write one word on each line, then click **Save**. Click **Cancel** to drop your edits. Each line is a regular expression, so escape a dot (`Documentation\.AI`) and other special characters.
+  </Step>
+
+  <Step title="Publish" icon="upload" title-type="p">
+    The Linting panel follows the words at once. Deployments follow them once you publish. The file appears in the **Changes** panel like any other change.
+  </Step>
+</Steps>
+
 ### How to see what Linting found
 
 Click **Activity** in the dashboard and open the deployment. Its logs have one Linting line:
@@ -152,7 +168,7 @@ With any other setting, the configuration is not used. The deployment goes ahead
 
 Put words in `accept.txt` and `reject.txt`, one per line. Accepted words are never reported as spelling mistakes. Rejected words are reported as errors wherever they appear.
 
-In the editor, **Accept word** on a spelling finding adds the word to `accept.txt` for you, and creates the file if you have none. The word's findings leave the list at once. The file appears in the **Changes** panel like any other change, and Linting in the editor follows it even before you save it.
+In the editor, **Accept word** on a spelling finding adds the word to `accept.txt` for you, and creates the file if you have none. The word's findings leave the list at once. **Linting Accepted Words** in Site Config shows and edits the same file. See [How to edit the Linting accepted words](#how-to-edit-the-linting-accepted-words).
 
 - **Without a Linting configuration**, the files go in `.vale/styles/config/vocabularies/DocumentationAI/`. Common technical words, such as MDX, OpenAPI and GraphQL, are accepted already.
 - **With a Linting configuration**, the files go in the `config/vocabularies/DocumentationAI/` folder of your `StylesPath` folder, and the configuration needs `Vocab = DocumentationAI`. Only your own words are accepted. If the configuration has no `Vocab` or no `StylesPath`, findings do not show **Accept word**.
@@ -178,7 +194,7 @@ The package is downloaded each time a deployment lints, so you don't commit it.
 ## What Linting checks
 
 - **Which pages, on a deployment**: the pages in your navigation and the snippets that a deployment changes, written in Markdown or MDX. A deployment that changes no page lints nothing.
-- **Which pages, in the editor**: **Unsaved changes** and **Unsaved and saved changes** lint every changed page written in Markdown or MDX, even one that is not in your navigation yet. **Lint full site** lints the pages in your navigation and your snippets.
+- **Which pages, in the editor**: **Lint changes** lints every changed page written in Markdown or MDX, even one that is not in your navigation yet. **Lint full site** lints the pages in your navigation and your snippets.
 - **Which rules**: the same rules on a deployment and in the editor. In the editor, a Linting configuration you have not saved yet applies too.
 - **Default rules**: a spelling mistake is a warning, a repeated word (such as "the the") is an error, and a word in `reject.txt` is an error.
 - **Errors, warnings and suggestions**: each rule reports at one of these levels. Only errors can block a deployment, and only to the live site.
@@ -194,7 +210,9 @@ Linting never stops a deployment because of its own trouble. The deployment goes
 
 In the editor, the Linting panel shows the same lines, and these:
 
-- **"No unsaved pages to lint"**, **"No changed pages to lint"** or **"No pages to lint"**: your choice of pages holds no page to lint. Nothing is charged.
+- **"Linting found no problems"**: the pages it linted have no findings.
+- **"No changed pages to lint"** or **"No pages to lint"**: the changes, or the full site, hold no page to lint. Nothing is charged.
+- **"Add Vocab and StylesPath to the Linting configuration to keep Linting accepted words."**: shown by **Accept word** and in Site Config. Add `StylesPath = .vale/styles` and `Vocab = DocumentationAI` to the Linting configuration.
 - **"Linting could not run: This branch changes too many files to compare with the live branch. Lint the full site instead."**: click **Lint full site**.
 - **"Linting could not run: something went wrong. Try again."**: lint again.
 
@@ -214,7 +232,7 @@ In the editor, the Linting panel shows the same lines, and these:
   </Expandable>
 
   <Expandable title="Does linting in the editor change my pages?" default-open="false">
-    No. It only lists findings. Your pages change when you fix them, when you accept the AI Documentation Agent's edits, or when **Accept word** adds a word to `accept.txt`.
+    No. It only lists findings. Your pages change when you fix them, when you accept the AI Documentation Agent's edits, or when **Accept word** adds a word to the Linting accepted words.
   </Expandable>
 
   <Expandable title="A blocked deployment was not published. How do I publish it?" default-open="false">

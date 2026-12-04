@@ -161,6 +161,60 @@ Add complementary colors for dark mode that maintain brand consistency:
 
 5. Verify brand colors maintain visual hierarchy
 
+## Set a Background
+
+Give your site its own background color for each theme, and an optional pattern at the top of each page, drawn faintly in your brand color.
+
+### Set the background from the Editor
+
+1. In the Editor, click **Site Config** in the top toolbar, then **Brand & Theme**.
+
+2. In the **Background** section, below **Theme Colors**, set:
+
+   - **Color**: a hex color for the **Light Theme** and one for the **Dark Theme**. Leave a box empty to keep that theme's default background.
+
+   - **Pattern**: **None**, **Gradient**, **Grid** or **Windows**.
+
+3. **Publish** your documentation so the background appears on your live site.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796389420066-39cdyzecgy2-background-section.png?fm=auto&auto=compress%2Cformat" width="874" height="560" alt="The Background section in Brand and Theme, with a light and a dark background color and the Gradient pattern selected among None, Gradient, Grid and Windows" caption="Set a background color for each theme and choose a pattern." />
+
+Changes made here are stored under `background` in `documentation.json` and appear in the **Changes** panel.
+
+### Where the background shows
+
+- **Classic template**: the color fills the whole page, including the navbar, tab bar and sidebar. The pattern spans the full width of the window at the top of the page, behind the navbar and tab bar. While readers are at the top of the page the header is see-through, so the pattern shows behind it. Once they scroll, the header turns solid.
+
+- **Atlas template**: the color fills the content card, and the frame around it keeps its own color. The pattern sits at the top of the card.
+
+The pattern is faint, so your content stays readable on top of it. Text colors are not adjusted for your background, so check that your **Heading** and **Text** colors still read well against it in both themes.
+
+### Set the background in documentation.json
+
+```json
+{
+  "background": {
+    "color": {
+      "light": "#f3eee4",
+      "dark": "#0f1b2d"
+    },
+    "decoration": "grid"
+  }
+}
+```
+
+<ParamField path="background.color.light" param-type="string" required="false" deprecated="false">
+  Page background in the light theme, as a hex color such as `#f3eee4` or `#fff`. When unset, the light theme keeps its default background.
+</ParamField>
+
+<ParamField path="background.color.dark" param-type="string" required="false" deprecated="false">
+  Page background in the dark theme, as a hex color such as `#0f1b2d`. When unset, the dark theme keeps its default background.
+</ParamField>
+
+<ParamField path="background.decoration" param-type="string" required="false" deprecated="false">
+  The pattern at the top of each page: `gradient`, `grid` or `windows`. Leave it out for no pattern.
+</ParamField>
+
 ## Choose Fonts
 
 Your site uses Inter for text and JetBrains Mono for code until you choose other fonts. You can choose fonts for three parts of your site:

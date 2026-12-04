@@ -57,9 +57,11 @@ Scroll down to the **Brand & Theme** section and locate **Documentation Logos**.
   Where clicking the logo in the header takes readers. Search for one of your pages or paste a full URL, such as your company website. Leave it empty to link the logo to your documentation home page.
 
 - **Favicon**\
-  Small square icon used in browser tabs and shortcuts.
+  The icon in the browser tab. Upload a **Light** favicon, and optionally a **Dark** one for readers whose browser is in dark mode. The **Dark** tile opens once the light favicon is set. Without a dark favicon, the light one is used in both modes.
 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1795445182171-nsxmbbqdzb-logo-link-field.png?fm=auto&auto=compress%2Cformat" width="1244" height="708" alt="The Logo link field in Brand and Theme, set to https://northwindtravel.com, under the Light Theme logo" caption="Set where the header logo links in Brand & Theme." />
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796389424006-31qmmgxifmu-favicon-row.png?fm=auto&auto=compress%2Cformat" width="612" height="360" alt="The Favicon row in Brand and Theme with a Light favicon and a Dark favicon, below the Logo link field" caption="Add a light favicon, and a dark one for browsers in dark mode." />
 
 <Callout kind="info" collapsed="false">
 
@@ -115,9 +117,13 @@ Add your logo URLs to `documentation.json`:
 {
   "logo-dark": "https://example.com/logo-dark.svg",
   "logo-light": "https://example.com/logo-light.svg", 
-  "logo-small-dark": "https://example.com/favicon-dark.svg",
-  "logo-small-light": "https://example.com/favicon-light.svg",
-  "logo-href": "https://example.com"
+  "logo-small-dark": "https://example.com/logo-small-dark.svg",
+  "logo-small-light": "https://example.com/logo-small-light.svg",
+  "logo-href": "https://example.com",
+  "favicon": {
+    "light": "https://example.com/favicon.svg",
+    "dark": "https://example.com/favicon-dark.svg"
+  }
 }
 ```
 
@@ -135,19 +141,25 @@ Add your logo URLs to `documentation.json`:
 
 <ParamField path="logo-small-dark" param-type="string" required="false" deprecated="false">
 
-  Small logo/favicon for dark theme. Used in browser tabs and mobile view.
+  Small logo for the dark theme, shown in the header on narrow screens. The browser-tab icon is set with `favicon`.
 
 </ParamField>
 
 <ParamField path="logo-small-light" param-type="string" required="false" deprecated="false">
 
-  Small logo/favicon for light theme. Used in browser tabs and mobile view.
+  Small logo for the light theme, shown in the header on narrow screens.
 
 </ParamField>
 
 <ParamField path="logo-href" param-type="string" required="false" deprecated="false">
 
   Where clicking the header logo takes readers: a full URL such as `https://example.com`, or a page path in your docs such as `/quickstart`. The link opens in the same tab. When unset, the logo links to your documentation home page.
+
+</ParamField>
+
+<ParamField path="favicon" param-type="string | object" required="false" deprecated="false">
+
+  The icon in the browser tab: one image URL, or a `light` and a `dark` image URL so browsers in dark mode show their own icon. The object form needs both. Chrome switches to the dark favicon when the reader's system is in dark mode; Firefox always shows the light one.
 
 </ParamField>
 
@@ -241,8 +253,12 @@ If you are on an Enterprise plan and want to remove the footer branding, contact
   "name": "Documentation.AI",
   "logo-dark": "https://cdn.example.com/logo-dark.svg",
   "logo-light": "https://cdn.example.com/logo-light.svg", 
-  "logo-small-dark": "https://cdn.example.com/favicon-dark.png",
-  "logo-small-light": "https://cdn.example.com/favicon-light.png",
+  "logo-small-dark": "https://cdn.example.com/logo-small-dark.png",
+  "logo-small-light": "https://cdn.example.com/logo-small-light.png",
+  "favicon": {
+    "light": "https://cdn.example.com/favicon.png",
+    "dark": "https://cdn.example.com/favicon-dark.png"
+  },
   "colors": {
     "light": {
       "brand": "#3143e3",
@@ -254,13 +270,24 @@ If you are on an Enterprise plan and want to remove the footer branding, contact
       "heading": "#f2f2f2",
       "text": "#c1c1c1"
     }
+  },
+  "background": {
+    "color": {
+      "light": "#f3eee4",
+      "dark": "#0f1b2d"
+    },
+    "decoration": "grid"
   }
 }
 ```
 
+For the background color and pattern, see [Set a Background](colors-and-typography#set-a-background).
+
 ## Troubleshooting Branding Issues
 
 **Logo or favicon not displaying**: Check URL accessibility and file format support (PNG, SVG, or WEBP)
+
+**Dark favicon not showing**: Chrome shows it only when the reader's system is in dark mode, and Firefox always shows the light favicon
 
 **Colors not applying**: Verify hex format and proper JSON syntax
 

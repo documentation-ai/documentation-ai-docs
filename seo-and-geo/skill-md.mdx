@@ -1,0 +1,124 @@
+---
+title: skill.md
+description: Tell AI agents what your product does and how to use it with a skill.md, an Agent Skills index and an agent card.
+---
+
+## Overview
+
+`skill.md` is a file served at `/skill.md` on your live documentation site. It tells AI agents what your product does, what they can do with it for their users, and how: its capabilities, setup, common tasks and limits. It follows the [Agent Skills specification](https://agentskills.io/specification).
+
+`skill.md` and [`llms.txt`](/seo-and-geo/llms-txt) help agents in different ways:
+
+- `llms.txt` is a directory: it lists your pages so agents know where to find information.
+- `skill.md` is a summary: it tells agents what they can accomplish with your product and what they need to do it.
+
+Documentation.AI writes your `skill.md` from your public pages after you publish and stores it for you, so there is no file to add to your documentation. With it, your site serves an Agent Skills index and an agent card, so agents can find the skill without reading your pages first.
+
+<Callout kind="info" collapsed="false">
+  **Before you begin**
+
+  - `skill.md` is part of the Standard plan and above.
+  - Only public pages are used. A fully private site serves no `skill.md`.
+</Callout>
+
+## Enable or disable skill.md
+
+`skill.md` is off by default. Turn it on to serve it. While it is off, your site serves no `skill.md`, Agent Skills index or agent card, and none is written.
+
+### Using the Editor
+
+<Steps>
+  <Step title="Open Site Config" icon="settings" title-type="p">
+    In the Editor, click **Site Config** in the top toolbar, then select **SEO**.
+  </Step>
+
+  <Step title="Turn skill.md on or off" icon="toggle-right" title-type="p">
+    Under **skill.md**, switch **Enable skill.md** on or off. The line under the switch shows where your `skill.md` stands, with a **View skill.md** link while it is live.
+  </Step>
+
+  <Step title="Publish" icon="check-circle" title-type="p">
+    The change appears in the **Changes** panel. Publish your documentation to apply it to your live site.
+  </Step>
+</Steps>
+
+### Using documentation.json
+
+Set `seo.skill-md:enabled` to `true` or `false` in your `documentation.json` file.
+
+```json
+{
+  "seo": {
+    "skill-md:enabled": true
+  }
+}
+```
+
+## How skill.md is written
+
+When you publish to your live site, Documentation.AI writes your `skill.md`:
+
+- It starts once you have stopped publishing for an hour, and at the latest a day after a publish, so several publishes in a row make one `skill.md`.
+- It reads only the pages in [`llms-full.txt`](/seo-and-geo/llms-txt#llms-fulltxt), which is written on every publish while `skill.md` is on, even when your site does not serve it: your public pages, without pages [hidden from search engines](/seo-and-geo/metadata#hide-from-search-engines) or pages that need sign-in.
+- It chooses the pages that describe your product best, such as overviews, quickstarts and guides, as many as it needs, and writes `skill.md` from them. Links in `skill.md` point only to your public pages.
+- When your pages have not changed since the last `skill.md` was written, it is kept as it is.
+- When a few pages changed, it is updated from those pages, and the rest of it stays as it was. When many pages changed, when your site's name, description or `llms.txt` setting changed, or when Documentation.AI improves how `skill.md` is written, it is written again from your pages, as the first one was.
+
+A written `skill.md` has these sections, in this order, each only when your pages cover it:
+
+- **Product summary**: what your product is and how it is used.
+- **When to use**: the requests and tasks the skill covers.
+- **Quick reference**: tables of the essential commands, API calls, settings, authentication and limits, with short code examples from your pages.
+- **Decision guidance**: which option to choose in each situation, and why.
+- **Workflow**: the main tasks as numbered steps.
+- **Common gotchas**: mistakes to avoid and what to do instead.
+- **Verification checklist**: what an agent checks before it finishes a task.
+- **Resources**: your `llms.txt`, then your most useful pages, each with a line on when to read it.
+
+It is kept short enough for an agent to read whole, and while `llms.txt` is on, it ends with a line that points agents to it for every other page.
+
+Under **Enable skill.md**, Site Config shows where your `skill.md` stands:
+
+| Status | Meaning |
+| --- | --- |
+| Written within a day of your next publish. | No `skill.md` yet. It is written from your public pages within a day of a publish to your live site, so a site with no public pages gets none. If writing it fails, the next publish tries again. |
+| Written from 48 public pages on Dec 01, 2026. | Your `skill.md` is live. A later publish that changes your pages updates it within a day, and this one stays live until then. |
+| A generated skill.md is available on the Standard plan and higher. | Your plan does not include `skill.md`. Upgrade to have one written. |
+| Not published: your site is private. | Your site needs sign-in for every page, so it serves no `skill.md`. |
+
+## Agent Skills index and agent card
+
+Your site serves these files with your `skill.md`, on your docs domain:
+
+| URL | What it returns |
+| --- | --- |
+| `/skill.md` | Your `skill.md`. |
+| `/.well-known/agent-skills/index.json` | The Agent Skills index: your skill's name, description, URL and a `sha256` digest of the file, in the [Agent Skills discovery format](https://schemas.agentskills.io/discovery/0.2.0/schema.json). |
+| `/.well-known/agent-skills/<name>/SKILL.md` | The `skill.md` the index lists. |
+| `/.well-known/skills/index.json` | The same index in the earlier format, which some tools still read. |
+| `/.well-known/agent-card.json` | The agent card: an [A2A agent card](https://a2aproject.github.io/A2A/latest/) with your site's name, description and address, listing your skill. |
+
+If your docs have a page at `/skill`, `/skill.md` stays that page's Markdown version, and agents find your `skill.md` through the Agent Skills index, at `/.well-known/agent-skills/<name>/SKILL.md`.
+
+## skill.md and access control
+
+- **Public sites**: `skill.md`, the Agent Skills index and the agent card are served.
+- **Partial auth sites**: they are served, and a written `skill.md` uses only your public pages.
+- **Private sites**: none of them are served, and no `skill.md` is written.
+
+## Access and verify skill.md
+
+<Steps>
+  <Step title="Open your live docs site" icon="monitor" title-type="p">
+    Use your live domain rather than an Editor preview or a preview deployment.
+  </Step>
+
+  <Step title="Open skill.md and the agent card" icon="file-text" title-type="p">
+    Append `/skill.md` to your documentation site's domain, then `/.well-known/agent-card.json`. Both return HTTP 200 once your `skill.md` is live.
+  </Step>
+</Steps>
+
+<Callout kind="info" collapsed="false">
+
+Subpath deployments serve these files under the subpath, for example `https://example.com/docs/skill.md` and `https://example.com/docs/.well-known/agent-card.json`. If your reverse proxy forwards only some paths, forward `/skill.md` and `/.well-known/*` under your subpath too.
+
+</Callout>

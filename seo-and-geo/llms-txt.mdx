@@ -1,13 +1,15 @@
 ---
 title: llms.txt
-description: Make your documentation easier for AI models to discover and understand with an automatically generated llms.txt file.
+description: Make your documentation easier for AI models to discover and understand with automatically generated llms.txt and llms-full.txt files.
 ---
 
 ## Overview
 
 `llms.txt` is a standardized text file served at `/llms.txt` on your live documentation site. It helps AI models and LLM-powered tools discover and understand your documentation.
 
-When enabled, Documentation.AI generates the file during deployment. Each published page appears with its title, description, and a link to the Markdown version of the page. The file is organized by navigation sections, including tabs, groups, products, versions, and languages.
+When enabled, Documentation.AI generates the file during deployment. Each published page appears with its title, description, and a link to the Markdown version of the page. A page without a `description` in its frontmatter is listed with the start of its text instead, about 150 characters, so agents can still tell what it covers. The file is organized by navigation sections, including tabs, groups, products, versions, and languages.
+
+Documentation.AI can also serve `llms-full.txt` at `/llms-full.txt`: the same pages with their full content as Markdown, in one file, so an AI tool can load all of your documentation in one request. It is off by default and has its own setting. See [llms-full.txt](#llms-fulltxt).
 
 Toggle generation from the **SEO** section in Site Config or configure it in `documentation.json`. See [Site-level SEO configuration](/customize/site-configuration#seo-configuration) for related settings.
 
@@ -19,7 +21,7 @@ Toggle generation from the **SEO** section in Site Config or configure it in `do
 
 ## Enable or disable llms.txt
 
-Turn `llms.txt` on or off for your documentation. When enabled, Documentation.AI generates and serves the file. When disabled, the file is not served.
+Turn `llms.txt` on or off for your documentation. When enabled, Documentation.AI generates and serves the file. When disabled, the file is not served, and neither is `llms-full.txt`.
 
 ### Using the Editor
 
@@ -84,13 +86,40 @@ Generation is skipped for preview deployments. Publish your documentation to gen
 
 </Callout>
 
+## llms-full.txt
+
+`llms-full.txt` is off by default. To serve it, keep `llms.txt` on and turn on **Enable llms-full.txt generation** under **llms-full.txt** in Site Config → **SEO**, or set `seo.llms-full-txt:enabled` to `true` in `documentation.json`, then publish:
+
+```json
+{
+  "seo": {
+    "llms-full-txt:enabled": true
+  }
+}
+```
+
+`llms-full.txt` holds every page that `llms.txt` lists, with its full content, in navigation order. It opens with the same title and summary as `llms.txt`. Each page starts with its title, its source URL and its description, followed by its content as Markdown, the same text as the page's Markdown version:
+
+```text
+# Authentication
+Source: https://docs.example.com/guides/authentication.md
+
+Send your API key with every request.
+
+Every request needs an API key in the Authorization header...
+```
+
+`llms-full.txt` leaves out the same pages as `llms.txt`: external links, pages [hidden from search engines](/seo-and-geo/metadata#hide-from-search-engines), and pages that need sign-in. Reusable [snippets](/write-and-publish/snippets) appear in place, as on the published page.
+
+`llms-full.txt` is never split or cut short: it holds every page, however large your site. When it is larger than 100,000 characters, it opens with a note that points AI tools to `llms.txt` as an index, because some tools read only the start of a large file.
+
 ## llms.txt and access control
 
-Access control determines which pages Documentation.AI includes in `llms.txt`.
+Access control determines which pages Documentation.AI includes in `llms.txt` and `llms-full.txt`.
 
 - **Public sites**: All published pages are included.
 - **Partial auth sites**: Only public pages are included. Pages gated behind authentication are excluded so private content is not exposed to AI crawlers.
-- **Private sites**: `llms.txt` generation is skipped entirely.
+- **Private sites**: `llms.txt` and `llms-full.txt` generation is skipped entirely.
 
 The same access logic applies to your [sitemap](/seo-and-geo/sitemap). For related crawler behavior, see [robots.txt](/seo-and-geo/robots-txt). Configure public, partial, and private access modes in [Access Control](/customize/access-control/overview).
 
@@ -110,10 +139,14 @@ Verify the published file from your live documentation site after you publish a 
     - When `llms.txt` is disabled, confirm that the file is no longer served after you republish the documentation.
 
   </Step>
+
+  <Step title="Open the llms-full.txt file" icon="file-text" title-type="p">
+    When `llms-full.txt` is turned on, append `/llms-full.txt` to your documentation site's domain and confirm that it returns your pages in full with an HTTP 200 response.
+  </Step>
 </Steps>
 
 <Callout kind="info" collapsed="false">
 
-Custom domains and subpath deployments use the same relative path. Open `/llms.txt` from the live documentation domain, regardless of whether your site uses a custom domain or a deployment subpath.
+Custom domains and subpath deployments use the same relative paths. Open `/llms.txt` and `/llms-full.txt` from the live documentation domain, regardless of whether your site uses a custom domain or a deployment subpath.
 
 </Callout>

@@ -397,6 +397,11 @@
                     "icon": "bot"
                   },
                   {
+                    "title": "skill.md",
+                    "path": "seo-and-geo/skill-md",
+                    "icon": "sparkles"
+                  },
+                  {
                     "title": "Sitemap",
                     "path": "seo-and-geo/sitemap",
                     "icon": "map"

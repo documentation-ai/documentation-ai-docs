@@ -1,6 +1,6 @@
 ---
 title: Audit Log
-description: See who requested, approved and published changes to a documentation, who changed approval settings and roles, and which attempts were refused. Filter it and export it as CSV.
+description: See who requested, approved and published changes to a documentation, who turned the review & approval workflow on or off, who changed roles, and which attempts were refused. Filter it and export it as CSV.
 ---
 The audit log records who asked for, approved and published changes to a documentation, and when. Use it to answer "who put this live, and who approved it?" or to keep a record for compliance.
 
@@ -38,7 +38,7 @@ Each row shows:
 | **Discarded** | A request ends because its branch went away |
 | **Branch deleted** | A branch is deleted |
 | **Made an Approver** or **No longer an Approver** | Someone's role changes to or from Approver |
-| **Approval turned on or off** | An Admin changes [Approval to publish](/write-and-publish/publish-approvals#turn-on-approval-to-publish) |
+| **Review & approval workflow turned on or off** | An Admin [turns the workflow](/write-and-publish/review-and-approval-workflow#turn-on-the-workflow) on or off |
 
 Refused attempts are recorded too: for example, an API key with the Editor role that tries to publish straight to the live branch.
 
@@ -57,6 +57,6 @@ Click **Export** to download what the log shows, with your filters applied, as a
 
 ## Related topics
 
-- [Publish Approvals](/write-and-publish/publish-approvals)
+- [Review & Approval Workflow](/write-and-publish/review-and-approval-workflow)
 - [Team Management & Roles](/account-and-billing/team-management)
 - [REST API](/api-reference/overview)

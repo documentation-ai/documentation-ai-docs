@@ -35,7 +35,7 @@ The Assistant API lets the tools your team already uses ask your docs assistant.
   <Step title="Leave Allowed origins empty for server tools" icon="globe" title-type="p">
     Leave **Allowed origins** empty for Intercom, Zendesk, Zapier or your server. Add a site only if its pages call the API directly. See [Use the API from a website](#use-the-api-from-a-website).
 
-    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1794395158125-u8lvowcdnsb-assistant-api-create-dialog.png?fm=auto&auto=compress%2Cformat" width="1256" height="1605" alt="The Create Assistant API key dialog with the name Support inbox, Connected to set to Intercom, no allowed origins, the note This key answers from every published page, and Expires set to 1 year" caption="A key for an Intercom inbox on a public site. With no allowed origins, it works only from servers and tools." style="width: 628px; height: auto; margin: 0 auto;" />
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1794395158125-u8lvowcdnsb-assistant-api-create-dialog.png?fm=auto&auto=compress%2Cformat" width="1256" height="1653" alt="The Create Assistant API key dialog with the name Support inbox, Connected to set to Intercom, no allowed origins and the hint for local development under the field, the note This key answers from every published page, and Expires set to 1 year" caption="A key for an Intercom inbox on a public site. With no allowed origins, it works only from servers and tools." style="width: 628px; height: auto; margin: 0 auto;" />
   </Step>
 
   <Step title="Create the key and copy the secret key" icon="key-round" title-type="p">
@@ -173,7 +173,7 @@ Send the answer's `id` to `POST /api/v1/assistant/feedback` with `"rating": "up"
 
 ## Use the API from a website
 
-If your own website or product calls the API from its pages, add the site under **Allowed origins**, for example `https://app.acme.com`. Origins are exact: scheme, host and port, with no path and no wildcards.
+If your own website or product calls the API from its pages, add the site under **Allowed origins**, for example `https://app.acme.com`. Public origins are exact: scheme, host and port, with no path and no wildcards. On [local development](/embedded-docs/keys-and-origins#local-development) hosts, an origin can also use plain `http` and wildcards, such as `http://localhost:*` or `http://*.local:*`.
 
 - Pages on an allowed origin use the key's **Publishable key**, shown when you create the key. It answers from public pages only.
 - For answers from protected pages, your server creates a short-lived reader credential for each visitor with `POST /api/v1/assistant/reader-credentials`, and the page uses it instead of the publishable key. A credential works only from the origin it was created for, never reads more than its key, and cannot create more credentials.

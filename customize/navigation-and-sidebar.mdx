@@ -144,7 +144,7 @@ For multiple product areas or distinct sections:
 
 ### Step 6: Configure expandable groups
 
-Control which sections can collapse:
+Top-level groups are fixed section headings by default. Add `expandable: true` to let readers collapse one. It starts expanded:
 
 ```json
 {
@@ -154,7 +154,9 @@ Control which sections can collapse:
 }
 ```
 
-Set `expandable: false` for sections you want always visible.
+Nested groups can be collapsed by default, and start collapsed unless they hold the page being read. Set `expandable: false` on a nested group to keep its pages always visible.
+
+You can also set this with the **Expandable** switch in a group's settings in the Web Editor. See [Expandable groups](/organize/groups#expandable-groups).
 
 ### Step 7: Add external links
 

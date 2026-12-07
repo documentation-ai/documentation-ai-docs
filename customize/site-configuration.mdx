@@ -1024,7 +1024,7 @@ For straightforward documentation without version or product variants, start dir
 
 ### Groups Configuration
 
-Groups organize related pages into collapsible sections within your sidebar navigation.
+Groups organize related pages into sections within your sidebar navigation.
 
 ```json
 {
@@ -1071,7 +1071,12 @@ Groups organize related pages into collapsible sections within your sidebar navi
 </ParamField>
 
 <ParamField path="expandable" param-type="boolean" required="false" deprecated="false" show-location="true">
-  Whether users can collapse/expand this group. Default: `true`.
+  Whether readers can collapse and expand this group. The default depends on the group's level:
+
+  - **Top-level group**: default `false`, a fixed section heading with its pages always shown. With `true` it gets an arrow and starts expanded.
+  - **Nested group**: default `true`. It starts collapsed unless it holds the page being read. With `false` its pages are always shown.
+
+  You can also set this with the **Expandable** switch in the group's settings in the Web Editor. See [Expandable groups](/organize/groups#expandable-groups).
 </ParamField>
 
 <ParamField path="public" param-type="boolean" required="false" deprecated="false" show-location="true">

@@ -269,6 +269,29 @@ Choose fonts for headings, body text and code on your published site, each from 
 
 A name that isn't on its list is ignored, and that part of your site keeps its default font. Also set under **Site Config** → **Brand & Theme** → **Fonts**. See [Colors and Typography](/customize/colors-and-typography#choose-fonts) for details.
 
+### Appearance Configuration
+
+Choose the theme your site opens in, and whether readers can change it with the theme toggle.
+
+```json
+{
+  "appearance": {
+    "default": "dark",
+    "strict": true
+  }
+}
+```
+
+<ParamField path="default" param-type="string" required="false" deprecated="false" show-location="true">
+  Default theme: the theme a reader sees until they choose one with the theme toggle. One of `system`, `light` or `dark`; `system` follows the reader's device. Default: `system`.
+</ParamField>
+
+<ParamField path="strict" param-type="boolean" required="false" deprecated="false" show-location="true">
+  Lock theme: when `true` and `default` is `light` or `dark`, every reader sees that theme and the theme toggle is hidden. It has no effect when `default` is `system`. Default: `false`.
+</ParamField>
+
+Also set under **Site Config** → **Brand & Theme** → **Appearance**. See [Colors and Typography](/customize/colors-and-typography#choose-a-default-theme) for details.
+
 ### Navbar Configuration
 
 Configure the top navigation bar with action buttons and links.

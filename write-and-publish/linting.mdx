@@ -38,7 +38,7 @@ Linting in the editor reads your pages as the editor holds them, so it finds mis
 
     Click a page to open it and list its findings under it. On the page, the words of each finding are marked in red. Hover a mark to see what Linting found and, on a spelling finding, **Accept word**. The marks show while the Linting panel is open and are never saved with the page.
 
-    Click a finding to open the page with its words selected.
+    Click a finding to open the page at its words, with what Linting found shown under them, as when you hover the mark. With **Source mode** on, the words are selected.
   </Step>
 
   <Step title="Fix what Linting found" icon="wrench" title-type="p">
@@ -65,14 +65,14 @@ Ask the AI Documentation Agent to lint, for example "Lint my changes and fix the
 Turn on Linting for deployments to lint the pages each deployment changes.
 
 <Steps>
-  <Step title="Open Deployment Settings" icon="settings" title-type="p">
-    In the dashboard, go to **Settings** → **Deployment Settings**.
+  <Step title="Open Publishing" icon="settings" title-type="p">
+    In the dashboard, go to **Settings** → **Publishing**.
   </Step>
 
   <Step title="Turn on Linting" icon="toggle-right" title-type="p">
     Under **Linting**, turn on **Lint the pages each deployment changes**. Linting uses the default rules until you add a Linting configuration.
 
-    <Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016434069-vtqmav4eqb-linting-deployment-settings.png?fm=auto&auto=compress%2Cformat" width="2147" height="1060" alt="Deployment Settings with Linting turned on, When Linting finds an error set to Show a warning, and the Linting Configuration section" caption="Deployment Settings with Linting turned on." style="width: 1073px; height: auto; margin: 0 auto;" />
+    <Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016434069-vtqmav4eqb-linting-deployment-settings.png?fm=auto&auto=compress%2Cformat" width="2147" height="1060" alt="Settings → Publishing with Linting turned on, When Linting finds an error set to Show a warning, and the Linting Configuration section" caption="Settings → Publishing with Linting turned on." style="width: 1073px; height: auto; margin: 0 auto;" />
   </Step>
 
   <Step title="Choose what an error does" icon="shield-alert" title-type="p">
@@ -234,7 +234,7 @@ In the editor, the Linting panel shows the same lines, and these:
   </Expandable>
 
   <Expandable title="Do I need to turn on Linting to lint in the editor?" default-open="false">
-    No. The Linting panel works on the Standard plan and higher, whether or not Linting is turned on in **Deployment Settings**. The AI Documentation Agent lints only while it is on.
+    No. The Linting panel works on the Standard plan and higher, whether or not Linting is turned on in **Settings** → **Publishing**. The AI Documentation Agent lints only while it is on.
   </Expandable>
 
   <Expandable title="Does linting in the editor change my pages?" default-open="false">
@@ -242,7 +242,7 @@ In the editor, the Linting panel shows the same lines, and these:
   </Expandable>
 
   <Expandable title="A blocked deployment was not published. How do I publish it?" default-open="false">
-    Fix the errors listed on the deployment and publish again, or set Linting to **Show a warning** in **Deployment Settings** and publish again.
+    Fix the errors listed on the deployment and publish again, or set Linting to **Show a warning** in **Settings** → **Publishing** and publish again.
   </Expandable>
 </ExpandableGroup>
 

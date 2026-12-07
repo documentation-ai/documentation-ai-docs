@@ -54,11 +54,22 @@ Comment marks appear as yellow highlights in the editor. Click a highlight to op
   </Step>
 
   <Step title="Browse all threads in the Comments panel" icon="folder" title-type="p">
-    Open the Comments panel in the side panel to review every open and resolved thread on the current branch. Use the panel when you want to work through feedback in one place instead of clicking highlights one by one.
-
-    The panel reflects the current branch, so you only see discussions tied to that branch session.
+    Open the Comments panel to work through every thread on the current branch in one place. See [The Comments panel](#the-comments-panel).
   </Step>
 </Steps>
+
+## The Comments panel
+
+The Comments panel lists every thread on the current branch, grouped under the page it is on, with each page's count.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796636864212-m66lkxfagz-comments-panel.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="The Comments panel beside a page. Threads are grouped by page, Webhooks with two and Quickstart with one, each quoting the words it is on. The first thread is under the pointer, linked to its highlighted words on the page." />
+
+- **Each thread quotes the words it is on**, with who wrote it, when, and how many replied.
+- **Click a thread** to jump to those words, on whichever page they are, and open the thread there. If the words have since been edited away, the editor tells you.
+- **Open and Resolved** tabs at the top switch between threads still open and those done, with a count on each. Resolve a thread from its card on hover.
+- **Resize** the panel by dragging its left edge.
+
+The panel shows the current branch only, so a review on a branch keeps its discussion apart from live.
 
 ## Mentions
 
@@ -88,7 +99,8 @@ Each collaborator also appears directly in the editor with their own cursor and 
 
 Permissions in collaboration mode follow your role on the documentation:
 
-- **Admin** and **Editor** can edit content, comment, and publish changes.
+- **Admin**, **Approver** and **Editor** can edit content, comment, and publish changes.
+- **Approver** and **Admin** also approve changes when [Approval to publish](/write-and-publish/publish-approvals) is on. Editors request approval instead of publishing to live.
 - **Commenter** can read content and comment, but cannot edit or publish.
 - **Viewer** can read content and comments, but cannot comment, edit or publish.
 
@@ -120,6 +132,10 @@ When your branch is ready, publish directly from the editor navbar. Save actions
 
 <Callout kind="warning" collapsed="false">
   Publishing operations are serialized per branch to prevent conflicts between simultaneous editors.
+</Callout>
+
+<Callout kind="info" collapsed="false">
+  When [Approval to publish](/write-and-publish/publish-approvals) is on, Editors see **Request approval** in place of merging to live. An Approver or Admin reviews the branch, comments on the changes, and approves it.
 </Callout>
 
 ## What's next

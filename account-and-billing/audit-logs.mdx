@@ -1,8 +1,62 @@
 ---
-title: Audit Logs
-description: "Manage account, teams, and billing: Audit Logs."
+title: Audit Log
+description: See who requested, approved and published changes to a documentation, who changed approval settings and roles, and which attempts were refused. Filter it and export it as CSV.
 ---
+The audit log records who asked for, approved and published changes to a documentation, and when. Use it to answer "who put this live, and who approved it?" or to keep a record for compliance.
 
-# Audit Logs
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796636707113-jo55eas8gu-audit-log.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="Settings, Audit log: a table of time, actor, event, branch and details. Approval requested, Changes requested, Approved and Published on update-webhooks, a refused publish to main by the CI deploy API key in red, and Arjun Rao making Maya Chen an Approver. The Filter menu is open on Time, Event, Branch and Actor." priority="true" />
 
-[Reference] Manage Audit Logs to keep your organization secure, compliant, and cost‑effective.
+<Callout kind="info" collapsed="false">
+  The audit log comes with the Professional and Enterprise plans. Only Admins of the documentation can open it.
+</Callout>
+
+## Open the audit log
+
+Go to **Settings > Documentation Settings > Audit log**. The newest events are at the top. Click **Load more** at the bottom for older ones.
+
+Each row shows:
+
+| Column | What it holds |
+| --- | --- |
+| **Time** | When it happened |
+| **Actor** | Who did it: a person, an API key by its name, or Documentation.AI for what your Git host reported. Work done through the agent or an AI client says so, such as *via Claude*. |
+| **Event** | What happened. A refused attempt is the only row in red, marked **(refused)**. |
+| **Branch** | The branch it happened on |
+| **Details** | The rest: the note, who was notified, the pages changed |
+
+## What is recorded
+
+| Event | When |
+| --- | --- |
+| **Approval requested** | An Editor requests approval |
+| **Changes requested** | An approver asks for changes |
+| **Approved** | An approver approves |
+| **Reopened** | A request is asked again, for example after edits since approval |
+| **Withdrawn** or **Declined** | The person who asked withdraws, or an approver declines |
+| **Waiting on Git host** | A merge waits on a pull request's reviews or checks |
+| **Published** | Approved changes reach the live site, including a merge made on GitHub or GitLab directly |
+| **Discarded** | A request ends because its branch went away |
+| **Branch deleted** | A branch is deleted |
+| **Made an Approver** or **No longer an Approver** | Someone's role changes to or from Approver |
+| **Approval turned on or off** | An Admin changes [Approval to publish](/write-and-publish/publish-approvals#turn-on-approval-to-publish) |
+
+Refused attempts are recorded too: for example, an API key with the Editor role that tries to publish straight to the live branch.
+
+## Filter the log
+
+Click **Filter** and choose what to narrow by. Each filter you set shows as a chip; remove it to widen the log again.
+
+- **Time**: Today, Last 7 days, Last 30 days, Last 90 days or Last year
+- **Event**: any event in the table above
+- **Branch**: search for a branch
+- **Actor**: search for a person or API key
+
+## Export
+
+Click **Export** to download what the log shows, with your filters applied, as a CSV file. Each row holds the time, actor, how they acted, the event, what it applied to, whether it was allowed or refused, and its details.
+
+## Related topics
+
+- [Publish Approvals](/write-and-publish/publish-approvals)
+- [Team Management & Roles](/account-and-billing/team-management)
+- [REST API](/api-reference/overview)

@@ -267,6 +267,16 @@
                 "icon": "git-branch"
               },
               {
+                "title": "Publish Approvals",
+                "path": "write-and-publish/publish-approvals",
+                "icon": "badge-check"
+              },
+              {
+                "title": "Audit Log",
+                "path": "account-and-billing/audit-logs",
+                "icon": "scroll-text"
+              },
+              {
                 "title": "Linting",
                 "path": "write-and-publish/linting",
                 "icon": "spell-check"

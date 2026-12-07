@@ -1,0 +1,148 @@
+---
+title: Publish Approvals
+description: Require an Approver or Admin to approve changes before they reach your live site. Editors request approval, approvers review and approve, and every step is recorded.
+---
+With **Approval to publish** on, changes reach your live site only after an Approver or Admin approves them. Editors keep working on branches as usual. When a branch is ready, they request approval instead of publishing.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796636692844-x1jw7st7ay-approvals-flow.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="Four steps from a change to the live site. An Editor requests approval, an Approver reviews the changes and approves them, and the Editor merges to live. Request changes sends the request back to the Editor." priority="true" />
+
+<Callout kind="info" collapsed="false">
+  Approval to publish comes with the Professional and Enterprise plans.
+</Callout>
+
+## Who does what
+
+| Role | In the approval workflow |
+| --- | --- |
+| **Admin** | Turns approval on or off. Approves, requests changes, declines and publishes directly. Reads the [audit log](/account-and-billing/audit-logs). |
+| **Approver** | An Editor who also approves. Reviews requests, approves, requests changes or declines, and publishes directly. |
+| **Editor** | Edits on branches and requests approval. Merges to live once approved. |
+| **Commenter** | Comments on the changes under review. Can't edit, approve or publish. |
+| **Viewer** | Reads pages and comments. |
+
+Give someone the Approver role in **Settings > Documentation Settings > Members**. See [Team Management & Roles](/account-and-billing/team-management).
+
+## Turn on approval to publish
+
+<Steps>
+  <Step title="Open Publishing" icon="settings" title-type="p">
+    Go to **Settings > Documentation Settings > Publishing**. Only Admins can change it.
+  </Step>
+
+  <Step title="Switch on Approval to publish" icon="toggle-right" title-type="p">
+    From now on, changes to the live site wait for an Approver or Admin. Editors still save to other branches freely.
+  </Step>
+</Steps>
+
+Turning it off withdraws any requests still waiting, and everyone who can publish goes live directly again.
+
+<Callout kind="tip" collapsed="false">
+  If your live branch needs pull requests on GitHub or GitLab, merges go through a pull request, and your Git host's own reviews and checks apply too. To make approval in Documentation.AI the only gate, add the Documentation.AI app to the branch's bypass list on your Git host.
+</Callout>
+
+## Request approval
+
+Editors request approval from a branch. On the live branch, **Edit on a new branch** starts one.
+
+<Steps>
+  <Step title="Click Request approval" icon="send" title-type="p">
+    In the editor navbar, on your branch, click **Request approval**. It's held until the branch has changes.
+  </Step>
+
+  <Step title="Choose who to notify" icon="users" title-type="p">
+    Tick the Approvers and Admins who should review. Each gets an email and an in-app notification. Any Approver or Admin can approve, not only those you tick.
+  </Step>
+
+  <Step title="Add a note" icon="message-square" title-type="p">
+    Optional. Say what changed and what to check.
+  </Step>
+</Steps>
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796636697167-k4ttnnws6r-approvals-request.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="The editor on the update-webhooks branch with Request approval in its navbar. The Request approval dialog lists who to notify, Maya Chen (Approver) and Arjun Rao (Admin) ticked, and a note for them." />
+
+The button now reads **Waiting for approval**. Open its menu to see the request, or to **Withdraw request**.
+
+## Review a request
+
+Approvers open a request from its email, from the notification, or from **Review request** in the editor navbar. A dot on the button means the request named you.
+
+<Steps>
+  <Step title="Read the changes" icon="eye" title-type="p">
+    The review opens on the branch with every change marked: added words in blue, removed words in red and struck through. **Changes** lists each changed page.
+  </Step>
+
+  <Step title="Comment on the text" icon="message-circle" title-type="p">
+    Select words and comment, as anywhere in the editor. Commenters on the documentation can join the review the same way.
+  </Step>
+
+  <Step title="Finish the review" icon="check-circle" title-type="p">
+    Click **Approve**. If comments are still unresolved, the button reads **Finish review** and lists the pages that have them. Add a note, then choose **Request changes** or **Approve**.
+  </Step>
+</Steps>
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796636701227-2gitor40kfs-approvals-review.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="An approver reviewing Priya Shah's request: removed words struck through in red, added words in blue, a comment on the text. Finish review is open with two unresolved comments on Webhooks, a note, and Approve beside Request changes." />
+
+| Choice | What happens |
+| --- | --- |
+| **Approve** | The request is approved. The person who asked gets an email with your note and the number of unresolved comments. |
+| **Request changes** | The person who asked is notified, with your note. The request stays open, so you can approve once the changes are made. |
+| **Decline** | The request ends. The branch and its changes stay as they are. |
+| **Exit** | Leaves the review without deciding. |
+
+## After approval
+
+The person who asked sees **Merge to live** with a tick. Merging publishes the approved changes to your live site.
+
+- **Edited after approval?** An approval covers what the approver saw. If the branch changes afterwards, the request shows **Changed since approval** and needs approving again. Request approval again from the same button.
+- **Live branch needs pull requests?** The merge opens a pull request on your Git host. The request shows **Waiting on GitHub: reviews or checks** until it merges.
+- **Merged on GitHub or GitLab directly?** The request is marked published.
+
+## Follow a request
+
+Open the request from the navbar button to see its activity: who asked, who commented, who requested changes, and who approved, each with their note. Click a comment count to open those comments.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796636703140-yoc47latn3a-approvals-activity.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="A request's activity: Priya Shah asked for approval, Arjun Rao left 2 comments, Maya Chen requested changes with a note, Priya asked again, and Maya approved. Beside it, the email Priya got when changes were requested." />
+
+| Event | Who is told |
+| --- | --- |
+| Approval requested | The Approvers and Admins you ticked, by email and in the app |
+| Changes requested | The person who asked, with the note and the number of unresolved comments |
+| Approved | The person who asked, with the note and the number of unresolved comments |
+
+Every step is also recorded in the [audit log](/account-and-billing/audit-logs).
+
+## The AI agent, MCP and API keys
+
+The agent, the [Authoring MCP Server](/ai/authoring-mcp-server) and [API keys](/api-reference/overview#roles-and-permissions) act with a role, and follow the same rule:
+
+- **With Approver or Admin**, they publish as before.
+- **With Editor**, they can't publish to the live branch. A push to the live branch is refused with *Publishing to main needs approval*. Push to another branch and merge it instead.
+- **Merging into the live branch** with an Editor role merges nothing. It requests approval from the documentation's Approvers and Admins instead.
+
+Refused attempts are recorded in the audit log, marked **(refused)**.
+
+## Troubleshooting
+
+**Request approval is greyed out.** The branch has no changes yet ("Nothing here to approve yet"), or `documentation.json` has errors to fix first.
+
+**I don't see Approve.** Only Approvers and Admins approve. Ask an Admin for the Approver role.
+
+**Merge to live is held.** The live branch is locked on your Git host. Lift the lock there.
+
+**The request says Changed since approval.** Someone edited the branch after it was approved. Request approval again.
+
+## Related topics
+
+<Columns cols="3">
+  <Card title="Team Management & Roles" href="/account-and-billing/team-management" icon="user-cog" cta="Manage roles" horizontal="false">
+
+  </Card>
+
+  <Card title="Audit Log" href="/account-and-billing/audit-logs" icon="scroll-text" cta="See what was done" horizontal="false">
+
+  </Card>
+
+  <Card title="Real-Time Collaboration" href="/write-and-publish/collaboration" icon="users" cta="Comment and review" horizontal="false">
+
+  </Card>
+</Columns>

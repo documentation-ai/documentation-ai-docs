@@ -24,25 +24,31 @@ Linting in the editor reads your pages as the editor holds them, so it finds mis
     In the editor, click **More options** (the three dots at the top right), then **Linting**. The Linting panel opens beside the page.
   </Step>
 
-  <Step title="Choose what to lint" icon="list-checks" title-type="p">
-    - **Lint changes**: the pages listed under **Changes**. These are the pages you changed and have not saved yet and, on a branch other than the live branch, the pages it saved that the live branch does not have yet. The button shows while there are changes.
+  <Step title="Lint your changes" icon="list-checks" title-type="p">
+    Click **Lint changes**. It lints the pages listed under **Changes**: the pages you changed and have not saved yet and, on a branch other than the live branch, the pages it saved that the live branch does not have yet. On a branch with no changes, the button is **Lint full site**.
+
+    After the first run, **Rerun** offers both:
+
+    - **Lint changes**: the pages listed under **Changes**, while there are changes.
     - **Lint full site**: every page in your navigation, and your snippets.
   </Step>
 
   <Step title="Open a page and a finding" icon="mouse-pointer-click" title-type="p">
-    The panel lists each page with findings, with its number of errors and warnings, pages with errors first. Above the list are the totals for the run.
+    The panel lists each page with findings, with its number of errors and warnings, pages with errors first. The totals for the run are at the top, with **Rerun** and **Fix with AI** under them.
 
-    Click a page to list its findings under it, then click a finding to open the page with the words selected.
+    Click a page to open it and list its findings under it. On the page, the words of each finding are marked in red. Hover a mark to see what Linting found and, on a spelling finding, **Accept word**. The marks show while the Linting panel is open and are never saved with the page.
+
+    Click a finding to open the page with its words selected.
   </Step>
 
   <Step title="Fix what Linting found" icon="wrench" title-type="p">
-    Fix the text yourself, or click **Fix with AI**. It sends the findings to the AI Documentation Agent, which starts fixing them. Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not **Linting for the AI Agent** is on.
+    Fix the text yourself, or click **Fix with AI**. It sends the findings to the AI Documentation Agent, which starts fixing them. Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not Linting is turned on for deployments.
 
     If a spelling finding is on a word that is right, such as a product name, hover the finding and click **Accept word** (the book icon at its end). See [How to edit the Linting accepted words](#how-to-edit-the-linting-accepted-words).
   </Step>
 
   <Step title="Lint again" icon="refresh-cw" title-type="p">
-    Click **Lint changes** or **Lint full site** again to check your fixes. The last result stays in the panel until then, and **More options** shows the number of findings.
+    Click **Rerun**, then **Lint changes** or **Lint full site**, to check your fixes. The last result stays in the panel until then, and **More options** shows the number of findings.
   </Step>
 </Steps>
 
@@ -50,9 +56,9 @@ The panel lists up to 5,000 findings, the most severe first, so on most sites ev
 
 ### How to lint with the AI Documentation Agent
 
-First turn on **Linting for the AI Agent**: open **Connectors** and switch it on. It is off until you turn it on, because each time the Agent lints uses credits. It is separate from turning on Linting for deployments. See [Connectors](/connectors/overview).
+The AI Documentation Agent can lint while Linting is turned on for deployments (see [How to turn on Linting](#how-to-turn-on-linting)). Each time it lints uses credits.
 
-Then ask the AI Documentation Agent to lint, for example "Lint my changes and fix the errors". The Agent runs the same Linting on the same choice of pages, fixes mistakes, and leaves text that is right as it is. Its edits wait for your review like any other suggestion. See [AI Documentation Agent](/ai/ai-documentation-agent).
+Ask the AI Documentation Agent to lint, for example "Lint my changes and fix the errors". The Agent runs the same Linting on the same choice of pages, fixes mistakes, and leaves text that is right as it is. Its edits wait for your review like any other suggestion. See [AI Documentation Agent](/ai/ai-documentation-agent).
 
 ### How to turn on Linting
 
@@ -213,7 +219,7 @@ In the editor, the Linting panel shows the same lines, and these:
 - **"Linting found no problems"**: the pages it linted have no findings.
 - **"No changed pages to lint"** or **"No pages to lint"**: the changes, or the full site, hold no page to lint. Nothing is charged.
 - **"Add Vocab and StylesPath to the Linting configuration to keep Linting accepted words."**: shown by **Accept word** and in Site Config. Add `StylesPath = .vale/styles` and `Vocab = DocumentationAI` to the Linting configuration.
-- **"Linting could not run: This branch changes too many files to compare with the live branch. Lint the full site instead."**: click **Lint full site**.
+- **"Linting could not run: This branch changes too many files to compare with the live branch. Lint the full site instead."**: click **Rerun**, then **Lint full site**.
 - **"Linting could not run: something went wrong. Try again."**: lint again.
 
 ## Common questions
@@ -224,11 +230,11 @@ In the editor, the Linting panel shows the same lines, and these:
   </Expandable>
 
   <Expandable title="Does Linting check pages I didn't change?" default-open="false">
-    Not on a deployment. Only the pages and snippets a deployment changes are linted, so older pages are never held to a rule you add later. To check every page, click **Lint full site** in the editor's Linting panel.
+    Not on a deployment. Only the pages and snippets a deployment changes are linted, so older pages are never held to a rule you add later. To check every page, use **Lint full site** in the editor's Linting panel: it is the panel's first button on a branch with no changes, and under **Rerun** after a run.
   </Expandable>
 
   <Expandable title="Do I need to turn on Linting to lint in the editor?" default-open="false">
-    No. The Linting panel works on the Standard plan and higher, whether or not Linting is turned on in **Deployment Settings**.
+    No. The Linting panel works on the Standard plan and higher, whether or not Linting is turned on in **Deployment Settings**. The AI Documentation Agent lints only while it is on.
   </Expandable>
 
   <Expandable title="Does linting in the editor change my pages?" default-open="false">

@@ -272,7 +272,7 @@
                 "icon": "badge-check"
               },
               {
-                "title": "Audit Log",
+                "title": "Audit Logs",
                 "path": "account-and-billing/audit-logs",
                 "icon": "scroll-text"
               },

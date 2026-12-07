@@ -267,8 +267,8 @@
                 "icon": "git-branch"
               },
               {
-                "title": "Publish Approvals",
-                "path": "write-and-publish/publish-approvals",
+                "title": "Review & Approval Workflow",
+                "path": "write-and-publish/review-and-approval-workflow",
                 "icon": "badge-check"
               },
               {
@@ -1222,6 +1222,10 @@
     {
       "source": "/customize/access-control/documentation-ai",
       "destination": "/customize/access-control/documentation-ai-auth"
+    },
+    {
+      "source": "/write-and-publish/publish-approvals",
+      "destination": "/write-and-publish/review-and-approval-workflow"
     }
   ]
 }

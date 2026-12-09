@@ -5,7 +5,7 @@ description: >-
   your own backend or your own website, with the same answers and access rules
   as your docs site.
 ---
-The Assistant API lets the tools your team already uses ask your docs assistant. A support inbox, a Slack bot or a workflow sends a question and gets back the answer, the pages it came from, and whether the assistant could answer at all. Answers follow the same rules as your docs site: a key never reads a page your settings keep from it.
+The Assistant API lets the tools your team already uses ask your docs assistant. A support inbox, a Slack bot or a workflow sends a question and gets back the answer, the pages it came from, and whether the assistant could answer at all.&#x20;
 
 <Callout kind="info" collapsed="false">
   **Before you begin**
@@ -87,10 +87,10 @@ When `answered` is `false`, the assistant found nothing in your docs to answer w
 
 Every request is checked against your site's settings as they are published. Changing **Access Control** applies to keys once you publish, the same as it does for your docs site.
 
-| Your site | Public pages only | All pages, including protected ones |
-| --- | --- | --- |
-| Public (no sign-in) | Every published page | Every published page |
-| Some pages need sign-in | Public pages | Every page, limited by the key's roles |
+| Your site                | Public pages only                      | All pages, including protected ones    |
+| ------------------------ | -------------------------------------- | -------------------------------------- |
+| Public (no sign-in)      | Every published page                   | Every published page                   |
+| Some pages need sign-in  | Public pages                           | Every page, limited by the key's roles |
 | Every page needs sign-in | Refused with `key_access_insufficient` | Every page, limited by the key's roles |
 
 - On a public site, keys answer from every published page and you don't choose. The dialog says **This key answers from every published page.**
@@ -234,18 +234,18 @@ Every refusal has an `error` code and a `message` saying what to do. The [API re
 
 ## Limits
 
-| Limit | Value |
-| --- | --- |
-| Active keys per documentation | 25 |
-| Requests per minute, per key | 60 |
-| Requests running at once, per key | 20 |
-| Messages per minute, per conversation | 6 |
-| Questions per minute, per website visitor (by IP address) | 10 |
-| Message length | 16,000 characters |
-| Messages in a conversation | 50, of which the assistant reads the latest 10 (4 in Lite mode) |
-| Request size | 64 KB |
-| Conversation kept for | 30 days after its last message |
-| Reader credential lifetime | 15 minutes by default, up to 1 hour |
+| Limit                                                     | Value                                                           |
+| --------------------------------------------------------- | --------------------------------------------------------------- |
+| Active keys per documentation                             | 25                                                              |
+| Requests per minute, per key                              | 60                                                              |
+| Requests running at once, per key                         | 20                                                              |
+| Messages per minute, per conversation                     | 6                                                               |
+| Questions per minute, per website visitor (by IP address) | 10                                                              |
+| Message length                                            | 16,000 characters                                               |
+| Messages in a conversation                                | 50, of which the assistant reads the latest 10 (4 in Lite mode) |
+| Request size                                              | 64 KB                                                           |
+| Conversation kept for                                     | 30 days after its last message                                  |
+| Reader credential lifetime                                | 15 minutes by default, up to 1 hour                             |
 
 Every request with a valid key counts towards the per-key limit, and its response, a refusal included, carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` headers. If you need more requests per minute, contact support.
 
@@ -264,3 +264,4 @@ Every request with a valid key counts towards the per-key limit, and its respons
     How answers use credits.
   </Card>
 </Columns>
+

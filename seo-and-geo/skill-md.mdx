@@ -57,9 +57,9 @@ Set `seo.skill-md:enabled` to `true` or `false` in your `documentation.json` fil
 
 When you publish to your live site, Documentation.AI writes your `skill.md`:
 
-- It starts once you have stopped publishing for an hour, and at the latest a day after a publish, so several publishes in a row make one `skill.md`.
+- It starts a few minutes after each publish. When you publish again while it is being written, the next one starts once it is done and updates it from what changed.
 - It reads only your public pages: the pages in your site's navigation, as they are in your repository at the commit you published, with their snippets in place. Pages [hidden from search engines](/seo-and-geo/metadata#hide-from-search-engines) and pages that need sign-in are left out.
-- It chooses the pages that describe your product best, such as overviews, quickstarts and guides, as many as it needs, and writes `skill.md` from them. While writing, it can read or search any of your other public pages. Links in `skill.md` point only to your public pages.
+- It chooses the pages that describe your product best, such as overviews, quickstarts and guides, as many as it needs, and writes `skill.md` from them. It reads every page it chooses in full: on a large site, it reads your pages in several parts, so no page is shortened. While writing, it can read or search any of your other public pages. Links in `skill.md` point only to your public pages.
 - When your pages have not changed since the last `skill.md` was written, it is kept as it is.
 - When a few pages changed, it is updated from those pages, and the rest of it stays as it was. A page counts as changed when it or a snippet it uses changed. When many pages changed, when your site's name, description or `llms.txt` setting changed, or when Documentation.AI improves how `skill.md` is written, it is written again from your pages, as the first one was.
 
@@ -80,8 +80,8 @@ Under **Enable skill.md**, Site Config shows where your `skill.md` stands:
 
 | Status | Meaning |
 | --- | --- |
-| Written within a day of your next publish. | No `skill.md` yet. It is written from your public pages within a day of a publish to your live site, so a site with no public pages gets none. If writing it fails, the next publish tries again. |
-| Written from 48 public pages on Dec 01, 2026. | Your `skill.md` is live. A later publish that changes your pages updates it within a day, and this one stays live until then. |
+| Written a few minutes after your next publish. | No `skill.md` yet. It is written from your public pages a few minutes after a publish to your live site, so a site with no public pages gets none. If writing it fails, the next publish tries again. |
+| Written from 48 public pages on Dec 01, 2026. | Your `skill.md` is live. A later publish that changes your pages updates it a few minutes later, and this one stays live until then. |
 | A generated skill.md is available on the Standard plan and higher. | Your plan does not include `skill.md`. Upgrade to have one written. |
 | Not published: your site is private. | Your site needs sign-in for every page, so it serves no `skill.md`. |
 

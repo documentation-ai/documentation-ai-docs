@@ -96,7 +96,35 @@ Some behavior stays the same whatever the instructions say:
 ### Fallback and protection
 
 - **Fallback to support** – route users to support when the assistant cannot answer confidently. You can configure fallback to a support email address or a support URL.
-- **Invisible CAPTCHA bot protection** – protect the assistant from automated abuse without adding a visible challenge for most users.
+- **Bot protection** – stop scripts from asking questions and using up your AI credits. See [Bot protection](#bot-protection).
+
+### Bot protection
+
+Bot protection stops scripts and bots from asking your assistant questions, so they can't use up your AI credits. Turn it on in the dashboard under **Settings → AI Assistant → Bot Protection** with the **Invisible Captcha** switch. It takes effect at once, without publishing.
+
+While Bot protection is on:
+
+- **Each question passes an invisible captcha check** from Cloudflare Turnstile. Nearly all readers never see it. When Cloudflare is unsure about a reader, it shows a checkbox above the message box to click.
+- **Questions from anywhere else are refused**: scripts, and pages that are neither your docs site nor an allowed origin on one of your embed keys.
+- **It works on every address of your site**, such as `your-docs.documentationai.com` and your custom domain, with no setup.
+- **It covers the assistant on your docs site and in [Embedded Docs](/embedded-docs/overview).** The [AI Assistant API](/api-reference/assistant-api/overview) is protected by its keys and limits instead.
+- **Readers who already have a page open** are asked to refresh it before their next question.
+
+<Callout kind="info" collapsed="false">
+  If you embed the assistant, Bot protection needs the Embed SDK 1.2.0 or later. The CDN script (`v1/embed.js`) updates itself; if you install `@documentation.ai/embed` from npm, update it before you turn Bot protection on. If your site sends a Content Security Policy, also add `https://verify.documentation.ai` to `frame-src`. See [Content Security Policy](/embedded-docs/reference#content-security-policy).
+</Callout>
+
+### Question limits
+
+Every site's assistant has these limits, whether Bot protection is on or off:
+
+| Limit | Value |
+| --- | --- |
+| Questions from one IP address | 10 a minute |
+| Questions to one site | 120 a minute |
+| Questions to one site in a day (UTC) | Up to a quarter of your organization's monthly AI credits, each question counted at the price of an answer |
+
+Past a limit, the reader sees a message that says when to ask again.
 
 ### Strict dimensions
 

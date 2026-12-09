@@ -188,9 +188,11 @@ If your site sends a Content Security Policy, allow:
 
 - `script-src https://embed-cdn.documentation.ai`
 - `connect-src https://assistant-api.documentation.ai` and your docs site's address
-- `frame-src` your docs site's address
+- `frame-src` your docs site's address and `https://verify.documentation.ai`
 
 Your docs site only lets itself be framed by the origins on the key. On any other site, the browser refuses to show embedded docs.
+
+`https://verify.documentation.ai` runs the assistant's [Bot protection](/ai/ai-assistant#bot-protection) in a hidden frame. It is used only while Bot protection is on, and stays on that address when you serve the AI Assistant API from your own domain.
 
 ## Serve the AI Assistant API from your domain
 
@@ -200,7 +202,7 @@ To load the AI Assistant API from your own domain, for a single-domain Content S
 DocumentationAI.init({ publishableKey: 'pk_...', apiHost: 'https://example.com/docs-ai' });
 ```
 
-Your proxy must forward the `Origin`, `Referer` and `X-Forwarded-For` headers. The API checks the origin against the key's allowed origins and rate-limits by the user's IP address.
+Your proxy must forward the `Origin` and `Referer` headers. The API checks the origin against the key's allowed origins. It limits questions by the IP address that connects to it, which is your proxy's, so readers who come through your proxy share one limit of 10 questions a minute.
 
 ## Versions
 

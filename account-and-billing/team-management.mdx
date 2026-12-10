@@ -19,25 +19,32 @@ An organization can have several owners, and always has at least one. Every memb
 
 Each person has one role on each documentation project they're on.
 
-| What you can do                                                       | Viewer | Commenter | Editor | Admin |
-| --------------------------------------------------------------------- | :----: | :-------: | :----: | :---: |
-| Read pages, analytics and settings                                    | ✓      | ✓         | ✓      | ✓     |
-| Use the AI agent, which acts with your role                           | ✓      | ✓         | ✓      | ✓     |
-| Comment, reply and resolve your own threads                           |        | ✓         | ✓      | ✓     |
-| Edit pages, navigation and media, and resolve anyone's comments       |        |           | ✓      | ✓     |
-| Publish, and work with branches and merges                            |        |           | ✓      | ✓     |
-| Manage settings, domains, access control, API keys, connectors and PDF export |   |    |        | ✓     |
-| Unpublish the site                                                    |        |           |        | ✓     |
-| Delete media files and the project                                    |        |           |        | ✓     |
-| Add, invite and remove people, and change their roles                 |        |           |        | ✓     |
+| What you can do                                                       | Viewer | Commenter | Editor | Approver | Admin |
+| --------------------------------------------------------------------- | :----: | :-------: | :----: | :------: | :---: |
+| Read pages, analytics and settings                                    | ✓      | ✓         | ✓      | ✓        | ✓     |
+| Use the AI agent, which acts with your role                           | ✓      | ✓         | ✓      | ✓        | ✓     |
+| Comment, reply and resolve your own threads                           |        | ✓         | ✓      | ✓        | ✓     |
+| Edit pages, navigation and media, and resolve anyone's comments       |        |           | ✓      | ✓        | ✓     |
+| Publish, and work with branches and merges                            |        |           | ✓      | ✓        | ✓     |
+| Request approval to publish                                           |        |           | ✓      | ✓        | ✓     |
+| Approve, request changes or decline, and publish without asking       |        |           |        | ✓        | ✓     |
+| Manage settings, domains, access control, API keys, connectors and PDF export |   |    |        |          | ✓     |
+| Turn the review & approval workflow on or off, and read the audit log |        |           |        |          | ✓     |
+| Unpublish the site                                                    |        |           |        |          | ✓     |
+| Delete media files and the project                                    |        |           |        |          | ✓     |
+| Add people from the organization, remove them, and change their roles |        |           |        |          | ✓     |
+
+When the [review & approval workflow](/write-and-publish/review-and-approval-workflow) is on, Editors request approval instead of publishing to the live site. An **Approver** is an Editor who also approves those requests.
 
 The [Authoring MCP Server](/ai/authoring-mcp-server) follows the same roles, and every [API key](/api-reference/overview#roles-and-permissions) carries a role of its own.
 
 <Callout kind="info" collapsed="false">
-  Editor, Commenter and Viewer come with the Professional plan and above, and AppSumo tier 3 and above. On other plans everyone on a project is Admin. See [Roles and your plan](#roles-and-your-plan).
+  Approver, Editor, Commenter and Viewer come with the Professional plan and above, and AppSumo tier 3 and above. The review & approval workflow itself comes with Professional and Enterprise. On other plans everyone on a project is Admin. See [Roles and your plan](#roles-and-your-plan).
 </Callout>
 
 ## Invite people
+
+Only organization owners invite new people. A project's admins add people who are already in the organization; see [Manage a project's members](#manage-a-projects-members).
 
 <Steps>
   <Step title="Open Members" icon="users" title-type="p">
@@ -59,15 +66,15 @@ The [Authoring MCP Server](/ai/authoring-mcp-server) follows the same roles, and
 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1795413379786-gwvliv2f1fu-roles-invite.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="The Invite members dialog for priya@acme.com as a Member, with Editor on API Reference and Viewer on Acme Docs. Beside it, the invitation she receives, with an Accept invitation button." />
 
-A project's admins can invite people from that project's **Members** page too. Their invitations give access to that project only.
+Owners can also invite from a project's **Members** page.
 
-Until someone accepts, their invitation is listed on the **Pending invitations** tab of **Settings > Organization Settings > Members**. Click **Resend** to send the email again, or **Revoke** to cancel it.
+Until someone accepts, their invitation is listed on the **Pending invitations** tab of **Settings > Organization Settings > Members**. Owners click **Resend** to send the email again, or **Revoke** to cancel it. Anyone else sees only the invitations they sent, and can revoke them.
 
 ## Manage a project's members
 
 Go to **Settings > Documentation Settings > Members** to see everyone on the project you have open. Its admins can:
 
-- **Add members**: give people already in the organization a role on this project. Invite someone new by email from the same dialog.
+- **Add members**: give people already in the organization a role on this project. Owners can also invite someone new by email from the same dialog.
 - **Change a role**: open the role next to a person and pick another.
 - **Remove from documentation**: in the same menu. They stay in the organization and keep their roles on other projects.
 
@@ -92,7 +99,7 @@ The last owner can't be made a member or removed. Make someone else an owner fir
 
 ## Roles and your plan
 
-On Starter, Standard and AppSumo below tier 3, everyone on a project is Admin. Editor, Commenter and Viewer still show in every role picker, greyed out with a **Pro** badge. Click **Upgrade** beside one to see the plans that include them.
+On Starter, Standard and AppSumo below tier 3, everyone on a project is Admin. Approver, Editor, Commenter and Viewer still show in every role picker, greyed out with a **Pro** badge. Click **Upgrade** beside one to see the plans that include them.
 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1795413389773-iyxcv5z0nuh-roles-locked-below-pro.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="On a plan without documentation roles, everyone on the documentation is Admin. In the role menu, Editor, Commenter and Viewer are greyed with a Pro badge, each with its own Upgrade button." />
 
@@ -102,13 +109,17 @@ If you move to a plan without roles, everyone acts as Admin until you upgrade ag
 
 **Someone can't see a project.** Members only see the projects they're on. An admin of that project, or an owner, adds them from its **Members** page.
 
-**Editor, Commenter and Viewer are greyed out.** Your plan doesn't include documentation roles. See [Roles and your plan](#roles-and-your-plan).
+**I can't invite someone new.** Only organization owners invite people. Ask an owner to invite them, then add them to your project once they've joined.
+
+**Approver, Editor, Commenter and Viewer are greyed out.** Your plan doesn't include documentation roles. See [Roles and your plan](#roles-and-your-plan).
 
 **An invitation didn't arrive.** Ask them to check spam or promotions, then click **Resend** on the **Pending invitations** tab.
 
 ## Related topics
 
 - [Real-Time Collaboration](/write-and-publish/collaboration)
+- [Review & Approval Workflow](/write-and-publish/review-and-approval-workflow)
+- [Audit Logs](/account-and-billing/audit-logs)
 - [Documentation.AI Auth](/customize/access-control/documentation-ai-auth)
 - [REST API](/api-reference/overview)
 - [Authoring MCP Server](/ai/authoring-mcp-server)

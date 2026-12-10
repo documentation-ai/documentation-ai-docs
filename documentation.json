@@ -267,6 +267,16 @@
                 "icon": "git-branch"
               },
               {
+                "title": "Review & Approval Workflow",
+                "path": "write-and-publish/review-and-approval-workflow",
+                "icon": "badge-check"
+              },
+              {
+                "title": "Audit Logs",
+                "path": "account-and-billing/audit-logs",
+                "icon": "scroll-text"
+              },
+              {
                 "title": "Linting",
                 "path": "write-and-publish/linting",
                 "icon": "spell-check"
@@ -1212,6 +1222,10 @@
     {
       "source": "/customize/access-control/documentation-ai",
       "destination": "/customize/access-control/documentation-ai-auth"
+    },
+    {
+      "source": "/write-and-publish/publish-approvals",
+      "destination": "/write-and-publish/review-and-approval-workflow"
     }
   ]
 }

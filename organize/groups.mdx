@@ -6,7 +6,7 @@ description: >-
 ---
 ## Overview
 
-Groups are sidebar sections that organize related pages into clear, collapsible chunks like "Getting Started" or "API Documentation".
+Groups are sidebar sections that organize related pages into clear chunks like "Getting Started" or "API Documentation".
 
 At the configuration level, a group is defined with properties such as `group`, `icon`, `expandable`, `openapi`, and `pages`. At the reader level, that same group appears as a labeled section in the left sidebar that can contain pages and nested sections.
 
@@ -14,7 +14,7 @@ Use groups when you want to:
 
 - Collect related pages under a shared heading
 
-- Control whether sections start collapsed or expanded
+- Let readers collapse sections they don't need, with [`expandable`](#expandable-groups)
 
 - Attach API or OpenAPI definitions to a section of the sidebar
 
@@ -82,7 +82,7 @@ In the navigation and site configuration, groups:
 
 - Can have an [`icon`](/customize/icons) next to the label
 
-- Can be `expandable` so readers can collapse or expand them
+- Can be [`expandable`](#expandable-groups) so readers can collapse or expand them
 
 - Contain a `pages` array that holds:
 
@@ -263,9 +263,56 @@ Internally, this keeps a clear parent-child relationship:
 
 - API/OpenAPI-backed groups generate their own deeper structure, but still hang off a single group node in the tree.
 
+## Expandable groups
+
+`expandable` decides whether readers can collapse a group in the sidebar. Top-level groups and nested groups start from different defaults:
+
+| Group | Without `expandable` | `expandable: true` | `expandable: false` |
+| --- | --- | --- | --- |
+| Top-level | A fixed section heading with its pages always shown | An arrow next to the heading. Starts expanded, and readers can collapse it | A fixed section heading |
+| Nested | An arrow next to the label. Starts collapsed unless it holds the page being read | Same as without `expandable` | A fixed label with its pages always shown |
+
+An expandable group expands again when a reader moves to a page inside it. A group with no pages under it shows no arrow, since there is nothing to expand.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796619351157-7f8llor48eo-docs-sidebar-expandable-top-level-group-framed.png?fm=auto&auto=compress%2Cformat" width="812" height="420" alt="Docs sidebar with the top-level group Chat events expanded, an arrow next to its heading and its page listed below" caption="A top-level group with expandable set to true starts expanded, with an arrow next to its heading" />
+
+### Set it in the Web Editor
+
+<Steps>
+  <Step title="Open the group's settings" icon="settings" title-type="p">
+    In the editor sidebar's **Navigation** view, click the **menu icon** (three dots) next to the group and select **Group settings**. For a nested group, select **Page group settings**.
+  </Step>
+
+  <Step title="Turn Expandable on or off" icon="toggle-right" title-type="p">
+    The **Expandable** switch shows how the group behaves now. Turn it on to let readers collapse the group, or off to keep its pages always shown, then click **Save**.
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796619346558-w2hsmtngebp-docs-edit-group-expandable-switch-framed.png?fm=auto&auto=compress%2Cformat" width="1128" height="1028" alt="Edit group dialog in the Web Editor with the Expandable switch turned on" caption="The Expandable switch in a top-level group's settings" />
+  </Step>
+</Steps>
+
+The switch writes `expandable` to `documentation.json`. When the value matches the default for the group's level, the key is left out.
+
+### Set it in configuration
+
+Add `expandable` to the group entry in your `documentation.json`:
+
+```json
+{
+  "group": "Guides",
+  "icon": "book-open",
+  "expandable": true,
+  "pages": [
+    { "title": "Authenticate", "path": "guides/authenticate" },
+    { "title": "Handle errors", "path": "guides/handle-errors" }
+  ]
+}
+```
+
+As a top-level group, "Guides" gets an arrow and starts expanded. Leave `expandable` out to keep it a fixed section heading.
+
 ## Content pages on groups
 
-By default, a group is a structural container with no page of its own. When a reader clicks a group label in the sidebar, it expands or collapses the group; there is nothing to navigate to.
+By default, a group is a structural container with no page of its own. When a reader clicks the label of an expandable group, it expands or collapses the group; there is nothing to navigate to.
 
 You can change this by attaching a **content page** to a group. A content page gives the group its own MDX-backed page with a unique path, so clicking the group label navigates to that page instead of only toggling expansion.
 
@@ -330,7 +377,7 @@ When a group has a content page, you can configure the same display options avai
 When a group has a content page:
 
 - The group label in the sidebar becomes a **clickable link** that navigates to the content page.
-- The group still **expands and collapses** to show child pages.
+- An expandable group still **expands and collapses** to show child pages.
 - The content page appears in **breadcrumb navigation** with a clickable link.
 - The content page is included in **search results** and **AI-powered features** like any other page.
 - **Access control** and **public/private** settings on the group are inherited by the content page.

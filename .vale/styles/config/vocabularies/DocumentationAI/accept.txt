@@ -1,0 +1,2 @@
+# The product name, always written with a capital D and a capital A and I.
+Documentation.AI

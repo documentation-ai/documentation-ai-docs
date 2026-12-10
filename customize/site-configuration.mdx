@@ -98,9 +98,13 @@ Configure logo variants for different themes and sizes. All logo fields are opti
 {
   "logo-dark": "https://example.com/logo-dark.svg",
   "logo-light": "https://example.com/logo-light.svg",
-  "logo-small-dark": "https://example.com/favicon-dark.svg",
-  "logo-small-light": "https://example.com/favicon-light.svg",
-  "logo-href": "https://example.com"
+  "logo-small-dark": "https://example.com/logo-small-dark.svg",
+  "logo-small-light": "https://example.com/logo-small-light.svg",
+  "logo-href": "https://example.com",
+  "favicon": {
+    "light": "https://example.com/favicon.svg",
+    "dark": "https://example.com/favicon-dark.svg"
+  }
 }
 ```
 
@@ -113,15 +117,19 @@ Configure logo variants for different themes and sizes. All logo fields are opti
 </ParamField>
 
 <ParamField path="logo-small-dark" param-type="string" required="false" deprecated="false" show-location="true">
-  Small logo/favicon for dark theme. Used in browser tabs and mobile view.
+  Small logo for the dark theme, shown in the header on narrow screens. The browser-tab icon is `favicon`.
 </ParamField>
 
 <ParamField path="logo-small-light" param-type="string" required="false" deprecated="false" show-location="true">
-  Small logo/favicon for light theme.
+  Small logo for the light theme, shown in the header on narrow screens.
 </ParamField>
 
 <ParamField path="logo-href" param-type="string" required="false" deprecated="false" show-location="true">
   Where clicking the header logo takes readers: a full URL such as `https://example.com`, or a page path in your docs such as `/quickstart`. The link opens in the same tab. When unset, the logo links to your documentation home page.
+</ParamField>
+
+<ParamField path="favicon" param-type="string | object" required="false" deprecated="false" show-location="true">
+  The icon in the browser tab: one image URL, or a `light` and a `dark` image URL so browsers in dark mode show their own icon. The object form needs both. Chrome switches to the dark favicon when the reader's system is in dark mode; Firefox always shows the light one.
 </ParamField>
 
 ### Brand Colors
@@ -181,6 +189,36 @@ Customize your site's color scheme with automatic contrast optimization.
 
     <ParamField path="text" param-type="string" required="false" deprecated="false" show-location="true">
       Body text color for dark mode readability. Default: `#c1c1c1`.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+### Background
+
+Set a page background color for each theme, and an optional pattern drawn faintly in your brand color at the top of each page. See [Set a Background](/customize/colors-and-typography#set-a-background).
+
+```json
+{
+  "background": {
+    "color": {
+      "light": "#f3eee4",
+      "dark": "#0f1b2d"
+    },
+    "decoration": "grid"
+  }
+}
+```
+
+<ParamField path="background" param-type="object" required="false" deprecated="false" show-location="true">
+  Page background color for each theme and an optional pattern. In the Classic template the color fills the whole page; in Atlas it fills the content card.
+
+  <Expandable title="Background Options" default-open="false">
+    <ParamField path="color" param-type="object" required="false" deprecated="false" show-location="true">
+      Hex colors for `light` and `dark`, such as `#f3eee4` or `#fff`. A theme without one keeps its default background.
+    </ParamField>
+
+    <ParamField path="decoration" param-type="string" required="false" deprecated="false" show-location="true">
+      The pattern at the top of each page: `gradient`, `grid` or `windows`. Leave it out for no pattern.
     </ParamField>
   </Expandable>
 </ParamField>
@@ -986,7 +1024,7 @@ For straightforward documentation without version or product variants, start dir
 
 ### Groups Configuration
 
-Groups organize related pages into collapsible sections within your sidebar navigation.
+Groups organize related pages into sections within your sidebar navigation.
 
 ```json
 {
@@ -1033,7 +1071,12 @@ Groups organize related pages into collapsible sections within your sidebar navi
 </ParamField>
 
 <ParamField path="expandable" param-type="boolean" required="false" deprecated="false" show-location="true">
-  Whether users can collapse/expand this group. Default: `true`.
+  Whether readers can collapse and expand this group. The default depends on the group's level:
+
+  - **Top-level group**: default `false`, a fixed section heading with its pages always shown. With `true` it gets an arrow and starts expanded.
+  - **Nested group**: default `true`. It starts collapsed unless it holds the page being read. With `false` its pages are always shown.
+
+  You can also set this with the **Expandable** switch in the group's settings in the Web Editor. See [Expandable groups](/organize/groups#expandable-groups).
 </ParamField>
 
 <ParamField path="public" param-type="boolean" required="false" deprecated="false" show-location="true">

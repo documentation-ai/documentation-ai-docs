@@ -13,6 +13,21 @@ Set up your documentation site's header with action buttons and navigation links
 - URLs for external resources or contact methods
 - Understanding of your user journey and primary conversion goals
 
+## Set Up the Header in the Dashboard
+
+Open **Site config** in the editor sidebar, then **Header & Routing**. Under **Header**:
+
+- **Primary button**: enter a **Title** and a **Link**.
+- **Secondary links**: click **Add Link** for each one, then enter a **Title**, a **Link** and an optional **Icon**. Drag a link by its handle to change the order.
+
+A **Link** can be a website's address or the path of a page of your docs, such as `/changelog`. A page of your docs opens in the same tab; any other address opens in a new tab.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905423413-2cbv7uq2v32-header-links-form.png?fm=auto&auto=compress%2Cformat" width="1768" height="1986" alt="Header settings with a Sign up primary button and three secondary links: Status, Changelog, and GitHub with its icon" caption="The primary button and secondary links under Header" />
+
+Your changes go into `documentation.json` as you type. Publish to put them on your live site.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905415266-yb71p26qhxl-docs-site-header-links.png?fm=auto&auto=compress%2Cformat" width="3112" height="462" alt="Docs site header with Status, Changelog and GitHub links beside the Sign up button" caption="The same links in the header of the docs site" />
+
 ## Set Up Your Header Navigation
 
 Follow these steps to add action buttons and links to your site header.
@@ -73,7 +88,7 @@ Set up your main call-to-action button:
     </ParamField>
     
     <ParamField path="link" param-type="string" required="true" showLocation="false">
-      Destination URL when clicked.
+      Where the button leads: a full URL, or a page path in your docs such as `/quickstart`. A page of your docs opens in the same tab; any other address opens in a new tab.
     </ParamField>
   </Expandable>
 </ParamField>
@@ -106,7 +121,11 @@ Include additional helpful links:
     </ParamField>
     
     <ParamField path="link" param-type="string" required="true" showLocation="false">
-      Target URL. Supports `mailto:` and `tel:` protocols for contact links.
+      Target URL. Supports `mailto:` and `tel:` protocols for contact links, and page paths in your docs such as `/changelog`. A page of your docs opens in the same tab; any other address opens in a new tab.
+    </ParamField>
+
+    <ParamField path="icon" param-type="string" required="false" showLocation="false">
+      Icon shown with the link. See [Icons](/customize/icons) for the forms it takes.
     </ParamField>
   </Expandable>
 </ParamField>
@@ -134,6 +153,7 @@ Include direct contact options using special protocols:
 - **Web URLs**: `https://example.com` 
 - **Email**: `mailto:support@example.com`
 - **Phone**: `tel:+1-555-0123`
+- **A page of your docs**: `/changelog`, which opens in the same tab
 
 ### Step 6: Test your header setup
 
@@ -174,6 +194,15 @@ Include direct contact options using special protocols:
         {
           "title": "Sign In",
           "link": "https://app.example.com/login"
+        },
+        {
+          "title": "GitHub",
+          "link": "https://github.com/example/sdk",
+          "icon": "github"
+        },
+        {
+          "title": "Changelog",
+          "link": "/changelog"
         },
         {
           "title": "Pricing",

@@ -434,6 +434,49 @@ Content pages on views support the same display options as regular pages: `badge
 
 In the Web Editor, open the view settings and click **Detach Content Page**. In configuration, remove the `path` property. The MDX file remains as an unpublished page.
 
+## Views that open a website
+
+A tab or dropdown can open another website instead of holding pages: a **Community** tab that opens your forum, or an **API status** entry among your dropdowns.
+
+### Make a view open a website in the Web Editor
+
+1. Choose **New tab** or **New dropdown** in the <kbd>⋯</kbd> menu of an existing tab or dropdown, or open the settings of the one you want to change.
+2. In **Content page or web URL**, paste the website's address, such as `https://acme.com/blog`. The line under the box confirms that the tab or dropdown is a link to a website.
+3. Click **Create tab** or **Save**.
+
+The same box takes a content page too: pick an unpublished page or enter a new path, and the view keeps its pages and gets a landing page. Only a website's address turns the view into a link.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905438175-3vos9gf4lon-new-tab-website.png?fm=auto&auto=compress%2Cformat" width="1224" height="1080" alt="New tab dialog named Blog with a website address in Content page or web URL and the line This tab is a link to a website" caption="A new tab that opens a website" />
+
+The website opens in a new tab.
+
+A view that already holds pages can open a website too. Saving takes everything inside it out of the navigation, and a warning under the box says how many pages that is before you save. No file is deleted: the pages stay in your project as unpublished pages.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905419173-4t8qwmwnnhe-edit-tab-holds-pages-warning.png?fm=auto&auto=compress%2Cformat" width="1224" height="1070" alt="Edit tab dialog for Guides with a website address and a warning that Guides holds 3 pages" caption="The warning shown before a tab that holds pages becomes a link" />
+
+In the editor's **Navigation** tab, a view that opens a website shows an arrow that marks it as a link. It has no <kbd>+</kbd> menu, since it holds nothing. To make it hold pages again, clear the box in its settings and save.
+
+### Make a view open a website in configuration
+
+Give the tab or dropdown an `href` instead of children:
+
+```json
+{
+  "tab": "Community",
+  "icon": "users",
+  "href": "https://community.example.com"
+}
+```
+
+It opens in a new tab. An `href` can also be the path of a page of your docs, which opens in the same tab:
+
+```json
+{
+  "dropdown": "Changelog",
+  "href": "/changelog"
+}
+```
+
 ## Design guidelines and common patterns
 
 ### When to use tabs vs dropdowns

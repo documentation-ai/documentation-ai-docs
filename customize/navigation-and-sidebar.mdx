@@ -85,7 +85,7 @@ For each page in your navigation, configure:
 </ParamField>
 
 <ParamField path="href" param-type="string" required="false" showLocation="false">
-  External URL for links that open in new tabs. Use instead of `path` for external links.
+  Where a link leads: a website's address, or the path of a page of your docs such as `/changelog`. Use instead of `path`. A website opens in a new tab and a page in the same tab.
 </ParamField>
 
 ### Step 4: Set up groups for larger sites
@@ -158,7 +158,7 @@ Set `expandable: false` for sections you want always visible.
 
 ### Step 7: Add external links
 
-Include links to external resources:
+Include links to external resources. In the Web Editor, choose **New link** in a group's <kbd>+</kbd> menu (see [Pages](/organize/pages#link)). In `documentation.json`, add an entry with `href`:
 
 ```json
 {
@@ -167,6 +167,17 @@ Include links to external resources:
   "icon": "github"
 }
 ```
+
+A website opens in a new tab. A link can also lead to a page of your docs, which opens in the same tab:
+
+```json
+{
+  "title": "Changelog",
+  "href": "/changelog"
+}
+```
+
+Tabs and dropdowns can open a website too; see [Views that open a website](/organize/views#views-that-open-a-website). The Previous and Next buttons under each page skip links.
 
 ## Add API Documentation
 

@@ -271,7 +271,7 @@ Configure the main call-to-action button that appears prominently in your navbar
     </ParamField>
 
     <ParamField path="link" param-type="string" required="true" deprecated="false" show-location="true">
-      Destination URL when clicked.
+      Where the button leads: a full URL such as `https://app.example.com/signup`, or a page path in your docs such as `/quickstart`. A page of your docs opens in the same tab; any other address opens in a new tab.
     </ParamField>
   </Expandable>
 </ParamField>
@@ -289,8 +289,13 @@ Add supplementary text links for additional navigation options.
     </ParamField>
 
     <ParamField path="link" param-type="string" required="true" deprecated="false" show-location="true">
-      Target URL. Supports `mailto:` and `tel:` protocols for contact links.
+      Target URL. Supports `mailto:` and `tel:` protocols for contact links, and page paths in your docs such as `/changelog`. A page of your docs opens in the same tab; any other address opens in a new tab.
     </ParamField>
+
+    <ParamField path="icon" param-type="string" required="false" deprecated="false" show-location="true">
+      Icon shown with the link: a name from your [icon library](#icons-configuration), a name with its library such as `fa-brands:github`, or the address of a file in your media library.
+    </ParamField>
+
   </Expandable>
 </ParamField>
 
@@ -833,8 +838,9 @@ Tabs create horizontal navigation sections that are visible at the top of your d
 </ParamField>
 
 <ParamField path="href" param-type="string" required="false" deprecated="false" show-location="true">
-  External URL for tabs that link outside your documentation. Use instead of
-  nested content.
+  Where the tab leads instead of holding nested content: a website's address, or
+  the path of a page of your docs such as `/changelog`. A website opens in a new
+  tab and a page in the same tab.
 </ParamField>
 
 <ParamField path="public" param-type="boolean" required="false" deprecated="false" show-location="true">
@@ -894,8 +900,9 @@ Dropdowns create collapsible sections in the sidebar for hierarchical navigation
 </ParamField>
 
 <ParamField path="href" param-type="string" required="false" deprecated="false" show-location="true">
-  External URL for dropdowns that link outside your documentation. Use instead
-  of nested content.
+  Where the dropdown leads instead of holding nested content: a website's
+  address, or the path of a page of your docs such as `/changelog`. A website
+  opens in a new tab and a page in the same tab.
 </ParamField>
 
 <ParamField path="public" param-type="boolean" required="false" deprecated="false" show-location="true">
@@ -1124,8 +1131,9 @@ Pages are the individual documentation files that contain your content.
 </ParamField>
 
 <ParamField path="href" param-type="string" required="false" deprecated="false" show-location="true">
-  External URL for links that open in new tabs. Use instead of `path` for
-  external resources.
+  Where a link leads instead of a page of its own: a website's address, or the
+  path of a page of your docs such as `/changelog`. Use instead of `path`. A
+  website opens in a new tab and a page in the same tab.
 </ParamField>
 
 <ParamField path="icon" param-type="string" required="false" deprecated="false" show-location="true">

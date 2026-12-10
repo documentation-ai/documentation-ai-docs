@@ -31,6 +31,8 @@ Linting in the editor reads your pages as the editor holds them, so it finds mis
 
     - **Lint changes**: the pages listed under **Changes**, while there are changes.
     - **Lint full site**: every page in your navigation, and your snippets.
+
+    You can also lint the full site from Site Config: under **Linting**, click **Lint full site** below **Linting Configuration**. The editor goes back to your page with the Linting panel open on the run, so you can check rules you just changed.
   </Step>
 
   <Step title="Open a page and a finding" icon="mouse-pointer-click" title-type="p">
@@ -42,7 +44,7 @@ Linting in the editor reads your pages as the editor holds them, so it finds mis
   </Step>
 
   <Step title="Fix what Linting found" icon="wrench" title-type="p">
-    Fix the text yourself, or click **Fix with AI**. It puts a message for the AI Documentation Agent in its chat box, naming the run and what it found. Send it, and the Agent reads every finding from the run and fixes them, errors first. With many pages it makes a plan of 5 pages a task and works through it; if it stops before the end, it says what is left, and you reply "continue". Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not Linting is turned on for deployments.
+    Fix the text yourself, or click **Fix with AI**. It opens a new chat with the AI Documentation Agent and puts a message in its chat box, naming the run and what it found. Send it, and the Agent reads every finding from the run and fixes them, errors first. With many pages it makes a plan of 5 pages a task and works through it; if it stops before the end, it says what is left, and you reply "continue". Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not Linting is turned on for deployments.
 
     If a spelling finding is on a word that is right, such as a product name, hover the finding and click **Accept word** (the book icon at its end). See [How to edit the Linting accepted words](#how-to-edit-the-linting-accepted-words).
   </Step>
@@ -79,7 +81,7 @@ Turn on Linting for deployments to lint the pages each deployment changes.
     Under **When Linting finds an error**, choose one:
 
     - **Show a warning**: the deployment goes ahead, and the findings are listed on the deployment.
-    - **Block the deployment**: a deployment to the live site stops until the errors are fixed. Preview deployments only show a warning.
+    - **Block the deployment**: publishing, merging and deploying to the live site stop until the errors are fixed, as [What Linting checks when you publish or merge](#what-linting-checks-when-you-publish-or-merge) explains. Preview deployments only show a warning.
 
     Warnings and suggestions never stop a deployment.
 
@@ -141,7 +143,14 @@ Click **Activity** in the dashboard and open the deployment. Its logs have one L
 - **Linting found 1 error, 2 warnings and 0 suggestions**: followed by up to five findings, each as `page:line:column message (rule)`.
 - **Linting skipped**: Linting did not run, with the reason. See [If Linting does not run](#if-linting-does-not-run).
 
-When **Block the deployment** stops a deployment to the live site, the deployment fails with the errors it found. The live site stays as it was.
+### What Linting checks when you publish or merge
+
+While Linting is on, **Publish** on the live branch and merging a branch into it lint your changes first, before anything is saved. Only the changes are linted: the full site is linted only when you choose **Lint full site** in the Linting panel. Each check uses credits, as Linting on a deployment does.
+
+- With **Show a warning**, your changes are published, and the deployment lists what Linting found.
+- With **Block the deployment**, an error holds your changes back: nothing is saved or published, and the Linting panel opens on the errors, with **Fix with AI**. Fix them, then publish or merge again.
+
+Changes that reach the live site another way, such as a push to your repository, are linted when they deploy. When **Block the deployment** stops a deployment to the live site, the deployment fails with the errors it found, and the live site stays as it was. A deployment is only stopped by errors on the pages it changes itself. Pages that an earlier deployment changed but that never went live are linted too, and their findings are listed, but they do not stop it.
 
 ## Code editor (Git)
 
@@ -174,7 +183,7 @@ With any other setting, the configuration is not used. The deployment goes ahead
 
 ### How to accept or reject words
 
-Put words in `accept.txt` and `reject.txt`, one per line. Accepted words are never reported as spelling mistakes. Rejected words are reported as errors wherever they appear.
+Put words in `accept.txt` and `reject.txt`, one per line. Accepted words are never reported by any rule, including a rule that matches only part of a word, such as a spacing rule on the `n.A` in `Documentation.AI`. Rejected words are reported as errors wherever they appear.
 
 In the editor, **Accept word** on a spelling finding adds the word to `accept.txt` for you, and creates the file if you have none. The word's findings leave the list at once. **Linting Accepted Words** in Site Config shows and edits the same file. See [How to edit the Linting accepted words](#how-to-edit-the-linting-accepted-words).
 

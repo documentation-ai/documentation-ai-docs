@@ -160,7 +160,7 @@ Customize your site's color scheme with automatic contrast optimization.
 
   <Expandable title="Light Mode Color Options" default-open="false">
     <ParamField path="brand" param-type="string" required="false" deprecated="false" show-location="true">
-      Primary brand color for buttons, links, and accents. Use hex format (e.g., `#3143e3`).
+      Primary brand color for buttons, links, and accents. Use hex format (for example, `#3143e3`).
     </ParamField>
 
     <ParamField path="heading" param-type="string" required="false" deprecated="false" show-location="true">
@@ -180,7 +180,7 @@ Customize your site's color scheme with automatic contrast optimization.
 
   <Expandable title="Dark Mode Color Options" default-open="false">
     <ParamField path="brand" param-type="string" required="false" deprecated="false" show-location="true">
-      Primary brand color optimized for dark backgrounds. Use hex format (e.g., `#85a1ff`).
+      Primary brand color optimized for dark backgrounds. Use hex format (for example, `#85a1ff`).
     </ParamField>
 
     <ParamField path="heading" param-type="string" required="false" deprecated="false" show-location="true">
@@ -301,7 +301,7 @@ Configure the top navigation bar with action buttons and links.
 Configure the main call-to-action button that appears prominently in your navbar.
 
 <ParamField path="primary" param-type="object" required="false" deprecated="false" show-location="true">
-  Main action button for user engagement (e.g., "Get Started", "Sign Up", "Try Now").
+  Main action button for user engagement (for example, "Get Started", "Sign Up", "Try Now").
 
   <Expandable title="Button Configuration" default-open="false">
     <ParamField path="title" param-type="string" required="true" deprecated="false" show-location="true">
@@ -421,9 +421,9 @@ flowchart TB
 
 **Dimensions → Views → Content**
 
-1. **Dimensions** define _where_ in your documentation the reader currently is (e.g., which product, version, or language)
-2. **Views** define _how_ content is organized and navigated within that context (e.g., tabs or dropdowns)
-3. **Content** defines _what_ the reader sees (e.g., groups and pages of documentation)
+1. **Dimensions** define _where_ in your documentation the reader currently is (for example, which product, version, or language)
+2. **Views** define _how_ content is organized and navigated within that context (for example, tabs or dropdowns)
+3. **Content** defines _what_ the reader sees (for example, groups and pages of documentation)
 
 <Callout kind="note" collapsed="false">
   **Navigation Rule**: Each container must choose exactly ONE child type. For
@@ -473,7 +473,7 @@ Dimensions describe the organizational axes of your documentation. They define c
 ### Dimension Behavior
 
 - **Optional**: Use dimensions only when needed for your documentation structure
-- **Flexible Order**: Dimensions can be nested in any order (e.g., `products → versions → languages` or `versions → languages`)
+- **Flexible Order**: Dimensions can be nested in any order (for example, `products → versions → languages` or `versions → languages`)
 - **Single Root**: Navigation must start with one dimension type at the root level
 - **User Selection**: When users select a dimension value, the system filters content to show only what belongs to that context
 - **UI Display**: Currently rendered as dropdown selectors at the top of your documentation
@@ -1090,7 +1090,7 @@ Groups organize related pages into sections within your sidebar navigation.
 
 <ParamField path="hidden-apis" param-type="array" required="false" deprecated="false" show-location="true">
   Array of endpoint identifiers to exclude from automatic generation when using `openapi`.
-  Each entry must use the exact format `"METHOD /path"` with uppercase method (e.g., `"DELETE /users/{id}"`).
+  Each entry must use the exact format `"METHOD /path"` with uppercase method (for example, `"DELETE /users/{id}"`).
 </ParamField>
 
 <ParamField path="pages" param-type="array" required="true" deprecated="false" show-location="true">
@@ -1143,7 +1143,7 @@ Pages are the individual documentation files that contain your content.
 <Callout kind="note" collapsed="false">
   **MDX File Format Required**: All documentation pages must be in MDX format.
   When referencing files in your configuration, always omit the `.mdx` extension
-  from the path (e.g., use `"getting-started/introduction"` instead of
+  from the path (for example, use `"getting-started/introduction"` instead of
   `"getting-started/introduction.mdx"`).
 </Callout>
 
@@ -1162,7 +1162,7 @@ Pages are the individual documentation files that contain your content.
 </ParamField>
 
 <ParamField path="path" param-type="string" required="false" deprecated="false" show-location="true">
-  Relative path to your MDX file without the `.mdx` extension (e.g.,
+  Relative path to your MDX file without the `.mdx` extension (for example,
   `"getting-started/introduction"`). Required unless using `href`.
 </ParamField>
 
@@ -1176,7 +1176,7 @@ Pages are the individual documentation files that contain your content.
 </ParamField>
 
 <ParamField path="method" param-type="string" required="false" deprecated="false" show-location="true">
-  HTTP method for API endpoint pages (e.g., `"GET"`, `"POST"`, `"DELETE"`). Used
+  HTTP method for API endpoint pages (for example, `"GET"`, `"POST"`, `"DELETE"`). Used
   for visual indicators in API documentation.
 </ParamField>
 
@@ -1206,7 +1206,7 @@ Pages are the individual documentation files that contain your content.
 
 <ParamField path="openapi" param-type="string" required="false" deprecated="false" show-location="true">
   Connects a specific OpenAPI endpoint to this page for content injection.
-  Format: `"filepath METHOD /endpoint"` (e.g., `"api-reference/openapi.yaml GET /users/{id}"`).
+  Format: `"filepath METHOD /endpoint"` (for example, `"api-reference/openapi.yaml GET /users/{id}"`).
   The method must be uppercase.
 </ParamField>
 
@@ -1302,7 +1302,7 @@ Add the `openapi` property to a group to automatically generate documentation pa
 </ParamField>
 
 <ParamField path="hidden-apis" param-type="array" required="false" deprecated="false" show-location="true">
-  Array of endpoint identifiers to exclude from automatic generation. Each entry must use the exact format `"METHOD /path"` with uppercase HTTP method (e.g., `"DELETE /users/{id}"`).
+  Array of endpoint identifiers to exclude from automatic generation. Each entry must use the exact format `"METHOD /path"` with uppercase HTTP method (for example, `"DELETE /users/{id}"`).
 </ParamField>
 
 **Hiding Endpoints**
@@ -1381,7 +1381,7 @@ Add the `openapi` property to a page with the format `"filepath METHOD /endpoint
 **Page-level OpenAPI Properties:**
 
 <ParamField path="openapi" param-type="string" required="false" deprecated="false" show-location="true">
-  Connects a specific OpenAPI endpoint to this page for content injection. Format: `"filepath METHOD /endpoint"` (e.g., `"api-reference/openapi.yaml GET /users/{id}"`). The method must be uppercase.
+  Connects a specific OpenAPI endpoint to this page for content injection. Format: `"filepath METHOD /endpoint"` (for example, `"api-reference/openapi.yaml GET /users/{id}"`). The method must be uppercase.
 </ParamField>
 
 <ParamField path="openapi-mode" param-type="string" required="false" deprecated="false" show-location="true">
@@ -1525,11 +1525,11 @@ Control which integrations and scripts require user consent before loading. Defi
 
   <Expandable title="Category entry properties" default-open="false">
     <ParamField path="key" param-type="string" required="true" deprecated="false" show-location="true">
-      The cookie or localStorage key to check (e.g., `CookieConsent`, `OptanonConsent`).
+      The cookie or localStorage key to check (for example, `CookieConsent`, `OptanonConsent`).
     </ParamField>
 
     <ParamField path="value" param-type="string" required="true" deprecated="false" show-location="true">
-      The substring to match in the stored value (e.g., `statistics:true`, `C0002:1`).
+      The substring to match in the stored value (for example, `statistics:true`, `C0002:1`).
     </ParamField>
   </Expandable>
 </ParamField>

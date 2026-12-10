@@ -1,2 +1,6 @@
 # The product name, always written with a capital D and a capital A and I.
 Documentation.AI
+# An email header, not an adverb with a hyphen.
+(?i)reply-to
+# HTTP status codes, not units.
+404s

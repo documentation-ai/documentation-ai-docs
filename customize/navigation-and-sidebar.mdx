@@ -213,6 +213,56 @@ The `openapi` property accepts:
 - Add icons to improve visual scanning
 - Test navigation on mobile devices
 
+## Sidebar Anchors
+
+Sidebar anchors are links pinned at the top of the sidebar, such as a changelog, a status page or a community chat. They show on every page of your site, in every tab, product, version and language. They sit below any pickers at the top of the sidebar and above the page groups, in both templates and in the sidebar menu on phones.
+
+Each anchor is a row with its icon in a small tile. When a reader hovers over the row, the tile fills with your brand color and the icon turns white.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905443644-ojitz0d89g-docs-site-sidebar-anchors-framed.png?fm=auto&auto=compress%2Cformat" width="808" height="922" alt="A docs site sidebar with two anchors, Get started and Community, above the Start here group" caption="Two anchors at the top of the sidebar, above the page groups" />
+
+### Add an anchor in the Editor
+
+1. In the Editor, open the **Navigation** tab and choose **Add new > New anchor**.
+2. Enter a **Title**, the text shown in the row.
+3. In **Link**, search for a page of your docs, or paste a URL such as `https://discord.gg/your-server` or `mailto:team@example.com`.
+4. Choose an **Icon** (optional). Without one, the row shows an open book.
+5. Leave **Open in a new tab** as it is, or change it. It turns on by itself for a link to another site and stays off for a page of your docs.
+6. Select **Add anchor**, then publish.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905436296-1ftvq2378p4-docs-new-anchor-dialog-framed.png?fm=auto&auto=compress%2Cformat" width="1128" height="998" alt="The New anchor dialog with Title, Link, Icon and Open in a new tab filled in for a Changelog anchor" caption="The New anchor dialog, for a link to another site" />
+
+Anchors appear in their own block at the top of the Navigation tab. Drag a row to change the order, or hover it and open its menu for **Anchor settings** and **Remove**. Anchors stay in that block: an anchor dropped on the page tree goes back to its place.
+
+The same list is also under **Site Config > Header & Routing > Sidebar anchors**, where each anchor is a card you can edit, reorder or delete. A change in one place shows in the other.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905440151-7rg6ic5ab5-docs-site-config-sidebar-anchors-framed.png?fm=auto&auto=compress%2Cformat" width="1600" height="1010" alt="Site Config, Header and Routing, Sidebar anchors: two anchor cards with Title, Link, Icon and Open in a new tab" caption="Sidebar anchors in Site Config" />
+
+### Configure anchors in documentation.json
+
+Anchors are the `anchors` list of the top-level `global` object, next to `navigation`. They show in the order written:
+
+```json
+{
+  "global": {
+    "anchors": [
+      {
+        "title": "Changelog",
+        "href": "/changelog",
+        "icon": "newspaper"
+      },
+      {
+        "title": "Community",
+        "href": "https://discord.gg/your-server",
+        "icon": "fa-brands:discord"
+      }
+    ]
+  }
+}
+```
+
+Links to other sites open in a new tab and pages of your docs in the same tab. Add `"target": "_blank"` or `"target": "_self"` to an anchor to choose for yourself. See the [site configuration reference](/customize/site-configuration#sidebar-anchors) for every field.
+
 ## Long Titles in the Sidebar
 
 By default, a page title or group label too long for the sidebar wraps onto as many lines as it needs, so the full title is always visible. This applies to both templates and to the sidebar menu on phones.
@@ -240,6 +290,8 @@ Omit it, or set it to `true`, to wrap. See the [site configuration reference](/c
 **Navigation too deep**: Reorganize content into broader categories
 
 **Unclear hierarchy**: Use more descriptive group and page names
+
+**Anchor opens in the wrong tab**: Change **Open in a new tab** in its **Anchor settings**, or set `target` on the anchor in `documentation.json`, and publish.
 
 **Titles cut off on one line**: `sidebar.title-wrap` is set to `false`. Turn on **Wrap long titles** under **Site Config > Brand & Theme > Sidebar**, or remove the setting, and publish.
 

@@ -348,6 +348,52 @@ Control how long page titles and group labels fit in the sidebar of your publish
   When `true` or omitted, long page titles and group labels wrap onto as many lines as they need. When `false`, they stay on one line and are cut off with an ellipsis, and hovering an item shows its full title. Default: `true`. See [Navigation and Sidebar](/customize/navigation-and-sidebar#long-titles-in-the-sidebar) for details.
 </ParamField>
 
+### Sidebar Anchors
+
+Pin links at the top of the sidebar on every page, in every tab, product, version and language, below any pickers and above the page groups. `global` is a top-level object, next to `navigation`. Also set under **Site Config** → **Header & Routing** → **Sidebar anchors**. See [Navigation and Sidebar](/customize/navigation-and-sidebar#sidebar-anchors) for how anchors look and how to add them in the Editor.
+
+```json
+{
+  "global": {
+    "anchors": [
+      {
+        "title": "Changelog",
+        "href": "/changelog",
+        "icon": "newspaper"
+      },
+      {
+        "title": "Community",
+        "href": "https://discord.gg/your-server",
+        "icon": "fa-brands:discord",
+        "target": "_blank"
+      }
+    ]
+  }
+}
+```
+
+<ParamField path="anchors" param-type="array" required="false" deprecated="false" show-location="true">
+  Links shown at the top of the sidebar, in the order written.
+
+  <Expandable title="Anchor Configuration" default-open="false">
+    <ParamField path="title" param-type="string" required="true" deprecated="false" show-location="true">
+      Text shown in the anchor's row.
+    </ParamField>
+
+    <ParamField path="href" param-type="string" required="true" deprecated="false" show-location="true">
+      Where the anchor links: a full URL, such as `https://discord.gg/your-server` or `mailto:team@example.com`, or the path of a page of your docs, such as `/changelog`.
+    </ParamField>
+
+    <ParamField path="icon" param-type="string" required="false" deprecated="false" show-location="true">
+      Icon in the anchor's tile, which fills with your brand color on hover. See [Icons](/customize/icons) for the forms it takes. Default: an open book.
+    </ParamField>
+
+    <ParamField path="target" param-type="string" required="false" deprecated="false" show-location="true">
+      `_blank` opens the anchor in a new tab, `_self` in the same tab. When omitted, links to other sites open in a new tab and pages of your docs in the same tab.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
 ### Math Configuration
 
 Render math written in LaTeX between dollar signs on your published site.

@@ -1623,15 +1623,26 @@ Configure search engine optimization and meta tag behavior.
 
 ## Search Configuration
 
-Configure AI assistant retrieval behavior to control how search results are scoped across documentation dimensions.
+Configure the search box on your docs site, and how search results are scoped across documentation dimensions.
 
 ```json
 {
   "search": {
+    "results-per-query": 8,
     "strict-dimensions": true
   }
 }
 ```
+
+<ParamField path="results-per-query" param-type="integer" required="false" deprecated="false" show-location="true">
+  How many results the search box on your docs site shows for each search, from the reader's current product, version, and language. A whole number from `1` to `20`. Default: `5`. On a project with [Dimensions](/organize/dimensions), up to 3 more results from other products, versions, or languages show below them under **Also in**, unless `strict-dimensions` is `true`. Higher values suit sites with broad topic coverage, where readers expect to scan many matches. Lower values keep the list short and point readers to the best match.
+</ParamField>
+
+You can also set it in the Editor: open **Site Config**, choose **Search**, and set **Results per query**. The change goes live when you publish.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796904765116-dlycbcwfbb-site-config-search-results-per-query-framed.png?fm=auto&auto=compress%2Cformat" width="1800" height="704" alt="The Search section of Site Config with Results per query set to 8" caption="Results per query in the Editor's Site Config" />
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796904760674-lqoeun8m7t-search-box-results-per-query-framed.png?fm=auto&auto=compress%2Cformat" width="1712" height="1432" alt="The docs site search box listing results for api, then three more under Also in Cloud Platform, v1, en" caption="The reader's results, then up to 3 from another version under Also in" />
 
 <ParamField path="strict-dimensions" param-type="boolean" required="false" deprecated="false" show-location="true">
   When `true`, the AI assistant only answers from the reader's current product, version, and language. When `false` or omitted, the assistant searches across all dimensions and indicates where the answer came from. The setting also applies to filtered searches through the [Reader MCP Server](/ai/reader-mcp-server#versions-languages-and-products). See [AI Assistant](/ai/ai-assistant#strict-dimensions) for behavioral details.

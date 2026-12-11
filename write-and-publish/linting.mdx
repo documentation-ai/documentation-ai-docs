@@ -1,38 +1,89 @@
 ---
 title: Linting
 description: >-
-  Check the pages each deployment changes for spelling mistakes, repeated words and your own style rules, and choose whether an error shows a warning or blocks the deployment.
+  Check your pages for spelling mistakes, repeated words and your own style rules, in the editor before you publish and on each deployment, and choose whether an error shows a warning or blocks the deployment.
 ---
-Linting checks the pages a deployment changes for spelling mistakes, repeated words and your own style rules. It runs [Vale](https://vale.sh), so you write your rules in Vale's format, in the Linting configuration (`.vale.ini`). You choose whether an error only shows a warning or blocks a deployment to the live site.
+Linting checks pages for spelling mistakes, repeated words and your own style rules. You can lint in the editor at any time, on the pages you changed or on the full site, and each deployment can lint the pages it changes. Linting runs [Vale](https://vale.sh), so you write your rules in Vale's format, in the Linting configuration (`.vale.ini`). On deployments, you choose whether an error only shows a warning or blocks a deployment to the live site.
 
 <Callout kind="info" collapsed="false">
   **Before you begin**
 
   - Linting is available on the Standard plan and higher.
-  - You must be an Admin of the project to turn Linting on or change what an error does. Editors and Admins can edit the Linting configuration.
-  - Each deployment that lints pages uses credits: 1 credit for every 100 pages it lints, and at least 1. See [AI credits](/ai/ai-credits).
+  - You must be an Admin of the project to turn Linting on for deployments or change what an error does. Editors and Admins can lint in the editor and edit the Linting configuration.
+  - Each deployment that lints pages, and each time you lint in the editor, uses credits: 1 credit for every 100 pages linted, and at least 1. See [AI credits](/ai/ai-credits).
 </Callout>
 
 ## Web editor
 
-### How to turn on Linting
+### How to lint pages in the editor
+
+Linting in the editor reads your pages as the editor holds them, so it finds mistakes in changes you have not saved yet. It does not need Linting turned on for deployments, and it never blocks anything.
 
 <Steps>
-  <Step title="Open Deployment Settings" icon="settings" title-type="p">
-    In the dashboard, go to **Settings** → **Deployment Settings**.
+  <Step title="Open the Linting panel" icon="spell-check" title-type="p">
+    In the editor, click **More options** (the three dots at the top right), then **Linting**. The Linting panel opens beside the page.
+  </Step>
+
+  <Step title="Lint your changes" icon="list-checks" title-type="p">
+    Click **Lint changes**. It lints the pages listed under **Changes**: the pages you changed and have not saved yet and, on a branch other than the live branch, the pages it saved that the live branch does not have yet. On a branch with no changes, the button is **Lint full site**.
+
+    After the first run, **Rerun** offers both:
+
+    - **Lint changes**: the pages listed under **Changes**, while there are changes.
+    - **Lint full site**: every page in your navigation, and your snippets.
+
+    You can also lint the full site from Site Config: under **Linting**, click **Lint full site** below **Linting Configuration**. The editor goes back to your page with the Linting panel open on the run, so you can check rules you just changed.
+  </Step>
+
+  <Step title="Open a page and a finding" icon="mouse-pointer-click" title-type="p">
+    The panel lists each page with findings, with its number of errors and warnings, pages with errors first. The totals for the run are at the top, with **Rerun**, **Fix with AI** and **Copy for AI** under them.
+
+    Click a page to open it at its first finding. Click the arrow beside it to list its findings under it, or to hide them. On the page, the words of each finding are marked in red. Hover a mark to see what Linting found and, on a spelling finding, **Accept word** under it. The marks show while the Linting panel is open and are never saved with the page.
+
+    Click a finding to open the page at its words, with what Linting found shown under them, as when you hover the mark. A finding in the page's title or description selects its words there. With **Source mode** on, the words are selected.
+  </Step>
+
+  <Step title="Fix what Linting found" icon="wrench" title-type="p">
+    Fix the text yourself, or click **Fix with AI**. It puts a message in the AI Documentation Agent's open chat box, naming the run and what it found, so the chat keeps what you were working on (start a new chat first for a fresh one). Send it, and the Agent reads every finding from the run and fixes them, errors first. With many pages it makes a plan and works through it, each task sized by its pages' findings: a page with many findings on its own, small pages together. The plan's last task lints the fixed pages again, so the Agent also fixes anything its own edits added. That check uses credits like any Linting run; with Linting off for deployments, the Agent asks you to click **Rerun** instead. A plan of 10 tasks or more carries on by itself, a few tasks at a time; a shorter one that runs out of room says what is left, and you reply "continue". Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not Linting is turned on for deployments.
+
+    To fix the findings with another AI tool, for example when you have no AI credits left, click **Copy for AI**, the copy icon beside **Fix with AI**. It copies a prompt with the findings, page by page, errors first (up to 500 of them), to paste into that tool.
+
+    If a spelling finding is on a word that is right, such as a product name, hover the finding and click **Accept word** (the book icon at its end). See [How to edit the Linting accepted words](#how-to-edit-the-linting-accepted-words).
+  </Step>
+
+  <Step title="Lint again" icon="refresh-cw" title-type="p">
+    Click **Rerun**, then **Lint changes** or **Lint full site**, to check your fixes. The last result stays in the panel until then, and **More options** shows the number of findings.
+  </Step>
+</Steps>
+
+The panel lists up to 5,000 findings, the most severe first, so on most sites every page with findings is there to open. When Linting found more, the list ends with how many are left: fix the ones listed and lint again to see them.
+
+### How to lint with the AI Documentation Agent
+
+The AI Documentation Agent can lint while Linting is turned on for deployments (see [How to turn on Linting](#how-to-turn-on-linting)). Each time it lints uses credits.
+
+Ask the AI Documentation Agent to lint, for example "Lint my changes and fix the errors". The Agent runs the same Linting on the same choice of pages, fixes mistakes, and leaves text that is right as it is. Its edits wait for your review like any other suggestion. See [AI Documentation Agent](/ai/ai-documentation-agent).
+
+### How to turn on Linting
+
+Turn on Linting for deployments to lint the pages each deployment changes.
+
+<Steps>
+  <Step title="Open Publishing" icon="settings" title-type="p">
+    In the dashboard, go to **Settings** → **Publishing**.
   </Step>
 
   <Step title="Turn on Linting" icon="toggle-right" title-type="p">
     Under **Linting**, turn on **Lint the pages each deployment changes**. Linting uses the default rules until you add a Linting configuration.
 
-    <Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016434069-vtqmav4eqb-linting-deployment-settings.png?fm=auto&auto=compress%2Cformat" width="2147" height="1060" alt="Deployment Settings with Linting turned on, When Linting finds an error set to Show a warning, and the Linting Configuration section" caption="Deployment Settings with Linting turned on." style="width: 1073px; height: auto; margin: 0 auto;" />
+    <Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016434069-vtqmav4eqb-linting-deployment-settings.png?fm=auto&auto=compress%2Cformat" width="2147" height="1060" alt="Settings → Publishing with Linting turned on, When Linting finds an error set to Show a warning, and the Linting Configuration section" caption="Settings → Publishing with Linting turned on." style="width: 1073px; height: auto; margin: 0 auto;" />
   </Step>
 
   <Step title="Choose what an error does" icon="shield-alert" title-type="p">
     Under **When Linting finds an error**, choose one:
 
     - **Show a warning**: the deployment goes ahead, and the findings are listed on the deployment.
-    - **Block the deployment**: a deployment to the live site stops until the errors are fixed. Preview deployments only show a warning.
+    - **Block the deployment**: publishing, merging and deploying to the live site stop until the errors are fixed, as [What Linting checks when you publish or merge](#what-linting-checks-when-you-publish-or-merge) explains. Preview deployments only show a warning.
 
     Warnings and suggestions never stop a deployment.
 
@@ -46,7 +97,7 @@ The Linting configuration is the `.vale.ini` file at the root of your repository
 
 <Steps>
   <Step title="Open the Linting section" icon="spell-check" title-type="p">
-    In the editor, click **Site Config**, then **Linting**. If Linting is off, the section shows **Enable Linting**, and you can read the configuration but not change it.
+    In the editor, click **Site Config**, then **Linting**. If Linting is off for deployments, the section shows **Enable Linting for Deployments**. You can still create and change the configuration: **Lint changes** and **Lint full site** in the editor use it either way.
 
     <Image src="https://blob-cdn.documentation.ai/org-4afef969-21f9-40f3-b5b8-b06c8b6cf68f/doc-01b8ce28-db6e-4307-815a-5dc57da57476/1796016441951-9zigww511rh-linting-site-config.png?fm=auto&auto=compress%2Cformat" width="2198" height="1100" alt="Site Config with the Linting section open: no configuration yet, and the Create Configuration button" caption="Site Config › Linting before a Linting configuration exists." style="width: 1099px; height: auto; margin: 0 auto;" />
   </Step>
@@ -66,15 +117,41 @@ The Linting configuration is the `.vale.ini` file at the root of your repository
 
 To go back to the default rules, click **Delete Configuration**.
 
+You can also ask the AI Documentation Agent to change the Linting configuration while Linting is on, for example "Use Google's style for Linting". The Agent changes `.vale.ini`, and the change waits in **Changes** like any other. If the branch has no configuration yet, create it in **Site Config** first.
+
+### How to edit the Linting accepted words
+
+The Linting accepted words are the words Linting never reports as spelling mistakes, such as your product names. **Accept word** in the Linting panel and **Linting Accepted Words** in Site Config change the same list, so a word you accept in the panel shows in Site Config at once.
+
+<Steps>
+  <Step title="Open the Linting section" icon="spell-check" title-type="p">
+    In the editor, click **Site Config**, then **Linting**. **Linting Accepted Words** is below the Linting configuration, and shows the file the words are kept in.
+  </Step>
+
+  <Step title="Add or remove words" icon="pencil" title-type="p">
+    Write one word on each line, then click **Save**. Click **Cancel** to drop your edits. Each line is a regular expression, so escape a dot (`Documentation\.AI`) and other special characters.
+  </Step>
+
+  <Step title="Publish" icon="upload" title-type="p">
+    The Linting panel follows the words at once. Deployments follow them once you publish. The file appears in the **Changes** panel like any other change.
+  </Step>
+</Steps>
+
 ### How to see what Linting found
 
 Click **Activity** in the dashboard and open the deployment. Its logs have one Linting line:
 
 - **Linting passed on 3 pages**: no findings.
-- **Linting found 1 error, 2 warnings and 0 suggestions**: followed by up to five findings, each as `page:line:column message (rule)`.
+- **Linting found 1 error, 2 warnings and 0 suggestions**: followed by up to five findings, each as `page:line:column message`.
 - **Linting skipped**: Linting did not run, with the reason. See [If Linting does not run](#if-linting-does-not-run).
 
-When **Block the deployment** stops a deployment to the live site, the deployment fails with the errors it found. The live site stays as it was.
+### What Linting checks when you publish or merge
+
+With **Block the deployment**, **Publish** on the live branch and merging a branch into it lint your changes first, before anything is saved. Only the changes are linted: the full site is linted only when you choose **Lint full site** in the Linting panel. An error holds your changes back: nothing is saved or published, and the Linting panel opens on the errors, with **Fix with AI**. Fix them, then publish or merge again. Each check uses credits, as Linting on a deployment does.
+
+With **Show a warning**, publishing and merging save your changes at once, without waiting for Linting, and the deployment lists what Linting found.
+
+Changes that reach the live site another way, such as a push to your repository, are linted when they deploy. When **Block the deployment** stops a deployment to the live site, the deployment fails with the errors it found, and the live site stays as it was. A deployment lints only the pages it changes itself: pages that an earlier deployment changed but that never went live are not linted again. To lint every page, use **Lint full site**.
 
 ## Code editor (Git)
 
@@ -107,10 +184,12 @@ With any other setting, the configuration is not used. The deployment goes ahead
 
 ### How to accept or reject words
 
-Put words in `accept.txt` and `reject.txt`, one per line. Accepted words are never reported as spelling mistakes. Rejected words are reported as errors wherever they appear.
+Put words in `accept.txt` and `reject.txt`, one per line. Accepted words are never reported by any rule, including a rule that matches only part of a word, such as a spacing rule on the `n.A` in `Documentation.AI`. Rejected words are reported as errors wherever they appear.
+
+In the editor, **Accept word** on a spelling finding adds the word to `accept.txt` for you, and creates the file if you have none. The word's findings leave the list at once. **Linting Accepted Words** in Site Config shows and edits the same file. See [How to edit the Linting accepted words](#how-to-edit-the-linting-accepted-words).
 
 - **Without a Linting configuration**, the files go in `.vale/styles/config/vocabularies/DocumentationAI/`. Common technical words, such as MDX, OpenAPI and GraphQL, are accepted already.
-- **With a Linting configuration**, the files go in the `config/vocabularies/DocumentationAI/` folder of your `StylesPath` folder, and the configuration needs `Vocab = DocumentationAI`. Only your own words are accepted.
+- **With a Linting configuration**, the files go in the `config/vocabularies/DocumentationAI/` folder of your `StylesPath` folder, and the configuration needs `Vocab = DocumentationAI`. Only your own words are accepted. If the configuration has no `Vocab` or no `StylesPath`, findings do not show **Accept word**.
 
 Each line is a regular expression, so escape a dot (`Documentation\.AI`) and other special characters.
 
@@ -132,7 +211,9 @@ The package is downloaded each time a deployment lints, so you don't commit it.
 
 ## What Linting checks
 
-- **Which pages**: the pages in your navigation and the snippets that a deployment changes, written in Markdown or MDX. A deployment that changes no page lints nothing.
+- **Which pages, on a deployment**: the pages in your navigation and the snippets that a deployment changes, written in Markdown or MDX. A deployment that changes no page lints nothing.
+- **Which pages, in the editor**: **Lint changes** lints every changed page written in Markdown or MDX, even one that is not in your navigation yet. **Lint full site** lints the pages in your navigation and your snippets.
+- **Which rules**: the same rules on a deployment and in the editor. In the editor, a Linting configuration you have not saved yet applies too.
 - **Default rules**: a spelling mistake is a warning, a repeated word (such as "the the") is an error, and a word in `reject.txt` is an error.
 - **Errors, warnings and suggestions**: each rule reports at one of these levels. Only errors can block a deployment, and only to the live site.
 
@@ -145,6 +226,14 @@ Linting never stops a deployment because of its own trouble. The deployment goes
 - **"Linting skipped: this organization has no credits left"**: add credits. See [AI credits](/ai/ai-credits).
 - **"Linting could not run"**, followed by the reason: fix what the reason names, such as a setting the Linting configuration cannot use.
 
+In the editor, the Linting panel shows the same lines, and these:
+
+- **"Linting found no problems"**: the pages it linted have no findings.
+- **"No changed pages to lint"** or **"No pages to lint"**: the changes, or the full site, hold no page to lint. Nothing is charged.
+- **"Add Vocab and StylesPath to the Linting configuration to keep Linting accepted words."**: shown by **Accept word** and in Site Config. Add `StylesPath = .vale/styles` and `Vocab = DocumentationAI` to the Linting configuration.
+- **"Linting could not run: This branch changes too many files to compare with the live branch. Lint the full site instead."**: click **Rerun**, then **Lint full site**.
+- **"Linting could not run: something went wrong. Try again."**: lint again.
+
 ## Common questions
 
 <ExpandableGroup>
@@ -153,11 +242,19 @@ Linting never stops a deployment because of its own trouble. The deployment goes
   </Expandable>
 
   <Expandable title="Does Linting check pages I didn't change?" default-open="false">
-    No. Only the pages and snippets a deployment changes are linted, so older pages are never held to a rule you add later.
+    Not on a deployment. Only the pages and snippets a deployment changes are linted, so older pages are never held to a rule you add later. To check every page, use **Lint full site** in the editor's Linting panel: it is the panel's first button on a branch with no changes, and under **Rerun** after a run.
+  </Expandable>
+
+  <Expandable title="Do I need to turn on Linting to lint in the editor?" default-open="false">
+    No. The Linting panel works on the Standard plan and higher, whether or not Linting is turned on in **Settings** → **Publishing**. The AI Documentation Agent lints only while it is on.
+  </Expandable>
+
+  <Expandable title="Does linting in the editor change my pages?" default-open="false">
+    No. It only lists findings. Your pages change when you fix them, when you accept the AI Documentation Agent's edits, or when **Accept word** adds a word to the Linting accepted words.
   </Expandable>
 
   <Expandable title="A blocked deployment was not published. How do I publish it?" default-open="false">
-    Fix the errors listed on the deployment and publish again, or set Linting to **Show a warning** in **Deployment Settings** and publish again.
+    Fix the errors listed on the deployment and publish again, or set Linting to **Show a warning** in **Settings** → **Publishing** and publish again.
   </Expandable>
 </ExpandableGroup>
 
@@ -170,6 +267,10 @@ Linting never stops a deployment because of its own trouble. The deployment goes
 
   <Card title="Web Editor" href="/write-and-publish/web-editor#site-config" icon="globe" horizontal="false">
     Site Config, where the Linting configuration is edited.
+  </Card>
+
+  <Card title="AI Documentation Agent" href="/ai/ai-documentation-agent" icon="bot" horizontal="false">
+    The Agent that lints and fixes pages when you ask.
   </Card>
 
   <Card title="AI credits" href="/ai/ai-credits" icon="coins" horizontal="false">

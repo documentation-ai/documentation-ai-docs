@@ -73,7 +73,7 @@ Add the `openapi` property to a group in your `documentation.json`:
 </ParamField>
 
 <ParamField path="hidden-apis" param-type="array" required="false" deprecated="false">
-  Array of endpoint identifiers to exclude from automatic generation. Each entry must use the exact format `"METHOD /path"` (e.g., `"DELETE /users/{id}"`). The method must be uppercase.
+  Array of endpoint identifiers to exclude from automatic generation. Each entry must use the exact format `"METHOD /path"` (for example, `"DELETE /users/{id}"`). The method must be uppercase.
 </ParamField>
 
 ### Hiding Specific Endpoints
@@ -323,7 +323,7 @@ Add the `openapi` property to a page with the format `"filepath METHOD /endpoint
 **Page-level OpenAPI Properties:**
 
 <ParamField path="openapi" param-type="string" required="false" deprecated="false">
-  Connects a specific OpenAPI endpoint to this page. Format: `"filepath METHOD /endpoint"` (e.g., `"api-reference/openapi.yaml GET /users/{id}"`). The method must be uppercase.
+  Connects a specific OpenAPI endpoint to this page. Format: `"filepath METHOD /endpoint"` (for example, `"api-reference/openapi.yaml GET /users/{id}"`). The method must be uppercase.
 </ParamField>
 
 <ParamField path="openapi-mode" param-type="string" required="false" deprecated="false">

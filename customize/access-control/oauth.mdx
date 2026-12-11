@@ -26,8 +26,8 @@ Documentation.AI uses the **Authorization Code flow with PKCE** for enhanced sec
   <Step title="Configure provider URLs" icon="link" title-type="p">
     Enter the following from your OAuth provider:
 
-    - **Authorization URL**: The endpoint where users are redirected to sign in (e.g., `https://provider.example.com/authorize`).
-    - **Token URL**: The endpoint used server-side to exchange the authorization code for tokens (e.g., `https://provider.example.com/oauth/token`).
+    - **Authorization URL**: The endpoint where users are redirected to sign in (for example, `https://provider.example.com/authorize`).
+    - **Token URL**: The endpoint used server-side to exchange the authorization code for tokens (for example, `https://provider.example.com/oauth/token`).
   </Step>
 
   <Step title="Configure client credentials" icon="key" title-type="p">
@@ -36,7 +36,7 @@ Documentation.AI uses the **Authorization Code flow with PKCE** for enhanced sec
   </Step>
 
   <Step title="Configure optional settings" icon="settings" title-type="p">
-    - **Scopes**: Space-separated OAuth scopes to request (e.g., `openid profile email groups`). Include scopes that return the user's roles or groups.
+    - **Scopes**: Space-separated OAuth scopes to request (for example, `openid profile email groups`). Include scopes that return the user's roles or groups.
     - **User Info URL**: Optional. Used to fetch user details (roles, name, company) if they are not included in the ID token.
     - **Logout URL**: Optional. After logging out of your docs, users are redirected here to also end their session with the OAuth provider.
     - **Session duration**: How long a user stays authenticated (default: 7 days). If the provider's token includes an `exp` claim, that expiry takes priority.
@@ -78,7 +78,7 @@ Documentation.AI extracts user identity and access roles from the ID token, the 
 | `accessRoles` | No | Array of role strings for [role-based access control](/customize/access-control/overview#role-based-access-control). Omit if not using scoped access. Use `["*"]` for full access. |
 
 <Callout kind="info" collapsed="false">
-  If your provider uses different field names (e.g., `groups` instead of `accessRoles`), configure your provider to emit these exact field names, or use a claims transformation in your provider's settings.
+  If your provider uses different field names (for example, `groups` instead of `accessRoles`), configure your provider to emit these exact field names, or use a claims transformation in your provider's settings.
 </Callout>
 
 ## Authentication flow

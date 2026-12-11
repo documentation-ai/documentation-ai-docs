@@ -55,8 +55,8 @@ Follow these steps in Git Settings to connect your repository and enable syncing
 
 Your GitLab role determines whether Documentation.AI can only publish manually or also enable auto-deploy.
 
-- **Developer**, minimum role `30` — Connects the project and publishes documentation manually, but cannot register a webhook. Auto-deploy does not work at this permission level.
-- **Maintainer**, minimum role `40` — Connects the project, publishes documentation, and registers a webhook for auto-deploy. This is the recommended permission level.
+- **Developer**, minimum role `30`: Connects the project and publishes documentation manually, but cannot register a webhook. Auto-deploy does not work at this permission level.
+- **Maintainer**, minimum role `40`: Connects the project, publishes documentation, and registers a webhook for auto-deploy. This is the recommended permission level.
 
 <Callout kind="tip" collapsed="false">
   GitLab removed non-expiring tokens in v16.0. Rotate tokens on a schedule and update the token in Documentation.AI before it expires to avoid interrupted syncs or failed deploys.

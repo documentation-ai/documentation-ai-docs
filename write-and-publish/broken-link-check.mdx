@@ -1,0 +1,142 @@
+---
+title: Broken Link Check
+description: >-
+  Check a branch's links between pages, headings and redirects each time its preview deploys, see the broken ones in the editor, and choose whether they show a warning or block the merge.
+---
+The Broken Link Check finds broken links on a branch before you merge it. Each time the branch's preview deploys, it checks every link between pages, every link to a heading, and every redirect on the branch. The broken links show in the editor's **Save** menu and on the preview deployment. You choose whether they only show a warning or block the merge into the live branch.
+
+<Callout kind="info" collapsed="false">
+  **Before you begin**
+
+  - The Broken Link Check runs in preview deployments, so it comes with the plans that include them: Starter and higher.
+  - You must be an Admin of the project to turn the Broken Link Check on or change what a broken link does.
+  - It uses no credits.
+</Callout>
+
+## Web editor
+
+### How to turn on the Broken Link Check
+
+<Steps>
+  <Step title="Open Publishing" icon="settings" title-type="p">
+    In the dashboard, go to **Settings** → **Publishing**.
+  </Step>
+
+  <Step title="Turn on the check" icon="toggle-right" title-type="p">
+    Under **Broken Link Check**, turn on **Check each branch's preview for broken links**. The next preview of each branch is checked.
+  </Step>
+
+  <Step title="Choose what a broken link does" icon="shield-alert" title-type="p">
+    Under **When the Broken Link Check finds a broken link**, choose one:
+
+    - **Show a warning**: the branch can be merged. The broken links are listed for you to fix.
+    - **Block the merge**: merges into the live branch stop until the links are fixed. **Save & Merge** and **Publish** on the live branch also check your unsaved changes before saving them.
+
+    The preview deploys either way.
+  </Step>
+</Steps>
+
+### How to see what the Broken Link Check found
+
+Open the branch in the editor and click **Save**. The menu shows the check of the branch's latest preview:
+
+- **Checking links…**: the preview is still deploying, or your unsaved changes are being checked before saving.
+- **No broken links**: every link works.
+- **3 broken links to fix**: a list of the broken links, each with its page and what is wrong, such as "/guides/setup is not a page." Click a link to open its page.
+- **The Broken Link Check could not run**: save to the branch again to check it.
+
+The same results show on the preview deployment: click **Activity** in the dashboard and open the deployment. Its logs have one Broken Link Check line, followed by up to five broken links, each as `page:line` and what is wrong.
+
+### How to fix a broken link
+
+<Steps>
+  <Step title="Open the page" icon="file-text" title-type="p">
+    In the **Save** menu, click the broken link. Its page opens in the editor.
+  </Step>
+
+  <Step title="Fix the link" icon="link" title-type="p">
+    Point the link at a page that exists, or add the heading it links to. If you renamed or moved the page, you can also add a redirect from the old path in **Site Config** → **Redirects**.
+  </Step>
+
+  <Step title="Save to the branch" icon="save" title-type="p">
+    Click **Save** → **Save to branch**. The new preview is checked again.
+  </Step>
+</Steps>
+
+### How to merge with "Block the merge"
+
+Choose **Save** → **Save & Merge** as usual. If the branch has unsaved changes, Save & Merge first checks the branch with them, before anything is saved:
+
+- **Broken links found**: nothing is saved and nothing is merged. A message says how many it found, and the **Save** menu lists them under "Found in your unsaved changes, so nothing was saved." Fix them, then choose **Save & Merge** again.
+- **No broken links**: it saves, waits for the new preview's check, and merges.
+
+While the saved branch has broken links, **Save & Merge** is unavailable and its tooltip says why. The AI agent's Save & Merge waits for the check after it saves, then merges, or tells you which links to fix. Merges from the [Authoring MCP server](/ai/authoring-mcp-server) and the REST API are held while the branch's latest preview has broken links or is still being checked.
+
+### How publishing on the live branch is checked
+
+With **Block the merge**, **Publish** on the live branch checks your unsaved changes before saving them. When it finds broken links, nothing is published, and they are listed under **Publish**. Fix them, then publish again.
+
+## Code editor (Git)
+
+When you push to a branch, its preview deploys and the Broken Link Check runs on it, the same as when you save from the web editor. To see what it found, open the branch in the editor and click **Save**, or open the deployment in **Activity**.
+
+The results are not posted to the pull request on GitHub or the merge request on GitLab. **Block the merge** holds merges made through Documentation.AI, not merges made on GitHub or GitLab directly.
+
+## What the Broken Link Check checks
+
+| Checked | Example of a broken link |
+| --- | --- |
+| Links between pages, in Markdown links and in components such as Card | `[Setup](/guides/setup)` when no page has that path |
+| Links to headings and anchors, on the same page or another | `[Install](/guides/setup#install)` when the page has no Install heading |
+| Redirects a link goes through | a redirect to a page that does not exist, or redirects that loop |
+| Links in `documentation.json` | a navbar button, a navigation link or a redirect destination with no page |
+| Pages in the navigation | a navigation entry whose page file does not exist |
+
+It checks every page in the branch's navigation, not only the pages the branch changed, because renaming or deleting a page breaks links on pages nobody touched.
+
+It does not check external links, images, or links written inside snippets. The [Broken Link Audit](/ai/automations) automation checks the live site, external links included.
+
+## Common questions
+
+<ExpandableGroup>
+  <Expandable title="How is it different from the Broken Link Audit?" default-open="false">
+    The Broken Link Check runs on every preview of a branch, before you merge it, and checks the links inside your documentation. The Broken Link Audit is an automation that checks the published live site, external links included, and uses credits.
+  </Expandable>
+
+  <Expandable title="Why doesn't the Save menu show the check?" default-open="false">
+    Check that the Broken Link Check is on under **Settings** → **Publishing**, and that the branch has a preview: save to the branch, or push a change to your documentation's files, so a preview deploys.
+  </Expandable>
+
+  <Expandable title="Is the live branch checked?" default-open="false">
+    With **Block the merge**, publishing on the live branch from the web editor checks your unsaved changes before they are saved. Changes that reach the live branch another way, such as a Git push or the Authoring MCP server, are not checked. Work on a branch to have every change checked on its preview before it goes live.
+  </Expandable>
+
+  <Expandable title="Are conflicts I resolve checked?" default-open="false">
+    Not on their own. When a merge has conflicts and you resolve them, the merge goes ahead if the branch's latest preview had no broken links. To have the resolved files checked before they go live, save the resolved files to your branch first, then merge again.
+  </Expandable>
+
+  <Expandable title="Does Block the merge stop the preview?" default-open="false">
+    No. The preview always deploys, so you can look at the broken links on it.
+  </Expandable>
+</ExpandableGroup>
+
+## If the Broken Link Check does not run
+
+- **"The Broken Link Check could not run"**: save to the branch, or push to it, again. The preview is checked again.
+- **"The Broken Link Check is still running on your branch. Merge once it finishes."**: wait for the preview to finish deploying, then merge.
+
+## Related
+
+<Columns cols="3">
+  <Card title="Branches & Previews" href="/write-and-publish/branches-and-previews" icon="git-branch" horizontal="false">
+    Work on a branch and check it on its preview site.
+  </Card>
+
+  <Card title="Review & Approval Workflow" href="/write-and-publish/review-and-approval-workflow" icon="badge-check" horizontal="false">
+    Require an approval before changes go live.
+  </Card>
+
+  <Card title="Linting" href="/write-and-publish/linting" icon="spell-check" horizontal="false">
+    Check pages for spelling mistakes and your own style rules.
+  </Card>
+</Columns>

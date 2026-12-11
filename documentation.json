@@ -282,6 +282,11 @@
                 "icon": "spell-check"
               },
               {
+                "title": "Broken Link Check",
+                "path": "write-and-publish/broken-link-check",
+                "icon": "link-2-off"
+              },
+              {
                 "title": "Media Library",
                 "path": "write-and-publish/media-library",
                 "icon": "images"

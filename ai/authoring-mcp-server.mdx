@@ -432,7 +432,7 @@ You can also connect with an API key, sent as a Bearer token, instead of signing
   - `feedback` and `feedback_comments`: thumbs up and down per page, then one page's comments
   - `search` and `search_queries`: searches on your site, and what readers searched for
   - `ai_questions` and `ai_answer_feedback`: what readers asked the AI Assistant, and how they rated the answers
-  - `ai_question_categories`: the [question categories](/analytics/overview#question-categories) the AI Assistant filed questions under, with low-confidence answers and ratings for each, the weakest first
+  - `ai_question_topics`: the [topics](/analytics/overview#topics) the AI Assistant filed questions under, with low-confidence answers and ratings for each, the weakest first
 
   <ParamField body="report" param-type="string" required="true" deprecated="false" show-location="false">
     The report to return, from the list above
@@ -462,8 +462,8 @@ You can also connect with an API key, sent as a Bearer token, instead of signing
     For `ai_questions`, only answers below this confidence, from `0` to `1`
   </ParamField>
 
-  <ParamField body="questionCategory" param-type="string" required="false" deprecated="false" show-location="false">
-    For `ai_questions`, only the questions filed under this question category, by its name from the `ai_question_categories` report
+  <ParamField body="topic" param-type="string" required="false" deprecated="false" show-location="false">
+    For `ai_questions`, only the questions filed under this topic, by its name from the `ai_question_topics` report
   </ParamField>
 
   <ParamField body="limit" param-type="integer" required="false" deprecated="false" show-location="false">

@@ -138,6 +138,28 @@ Preview sites are available on every plan.
   If your plan does not include preview sites, the dashboard shows an upgrade prompt instead of a working preview flow.
 </Callout>
 
+### View changes on a preview
+
+Every preview site lists the pages its branch changed. In the bottom-right corner, select **View changes** to open the list. It compares the branch with the Live branch from the point where the branch was created, as the **Changes** view in the editor does, so pages changed on the Live branch since then are not listed. The list appears only on preview sites, never on your live site, and it works the same whether the branch was saved in the editor or pushed through Git.
+
+- Each page shows how it changed, with an icon and a label: **Added**, **Modified**, **Renamed** or **Removed**. A page shows **Removed** when the branch deleted it or took it out of the navigation. Hover over **Renamed** to see the page's old path. A page that changed only through a snippet it uses shows **Modified**; hover over the label to see the snippet.
+- Select a page to open it on the preview. A removed page opens on your live site.
+- An added or renamed page says so above its breadcrumbs: **Added** or **Renamed**. Hover over **Renamed** to see the page's old path.
+
+On a changed page, a marker sits in the margin beside each changed paragraph, heading, list item, table or code block, with a line along it:
+
+- **+** marks an added block, a pencil a modified one, and **−** the place where a block was removed.
+- Hover over a changed block, or its marker, to see what changed. On a phone, tap the marker. A card opens under the block, or above it when there is no room below:
+  - A modified block's card shows its old and new words: removed words are struck through in red, and added words are highlighted in blue, as in the editor.
+  - A removed block's card shows the text that was removed.
+  - An added block's card says **Added**.
+
+The markers and the **Added** or **Renamed** label show by default. To hide them on every page of the preview, open the list, select **More options** (the three dots) in its header, and turn off **Show changes**. Turn it on again to show them. Your choice stays until you close the preview tab. The page itself never changes, so it always reads as your readers will see it.
+
+<Callout kind="info" collapsed="false">
+  Changes to a page's title or description, and text that a snippet or variable fills in, are listed but not marked. Files that are not pages, such as `documentation.json`, images and OpenAPI specs, are not listed, so a changed spec does not list the API reference pages generated from it, and a page added to the navigation without its file changing is not listed. A branch that changed only such files shows no **View changes** button.
+</Callout>
+
 ## Merge, publish, and pull requests
 
 Once your branch looks correct, choose the action that matches how your team ships changes.

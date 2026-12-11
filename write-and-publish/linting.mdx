@@ -44,9 +44,9 @@ Linting in the editor reads your pages as the editor holds them, so it finds mis
   </Step>
 
   <Step title="Fix what Linting found" icon="wrench" title-type="p">
-    Fix the text yourself, or click **Fix with AI**. It puts a message in the AI Documentation Agent's open chat box, naming the run and what it found, so the chat keeps what you were working on (start a new chat first for a fresh one). Send it, and the Agent reads every finding from the run and fixes them, errors first. With many pages it makes a plan and works through it, each task sized by its pages' findings: a page with many findings on its own, small pages together. If it stops before the end, it says what is left, and you reply "continue". Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not Linting is turned on for deployments.
+    Fix the text yourself, or click **Fix with AI**. It puts a message in the AI Documentation Agent's open chat box, naming the run and what it found, so the chat keeps what you were working on (start a new chat first for a fresh one). Send it, and the Agent reads every finding from the run and fixes them, errors first. With many pages it makes a plan and works through it, each task sized by its pages' findings: a page with many findings on its own, small pages together. The plan's last task lints the fixed pages again, so the Agent also fixes anything its own edits added. That check uses credits like any Linting run; with Linting off for deployments, the Agent asks you to click **Rerun** instead. A plan of 10 tasks or more carries on by itself, a few tasks at a time; a shorter one that runs out of room says what is left, and you reply "continue". Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not Linting is turned on for deployments.
 
-    To fix the findings with another AI tool, for example when you have no AI credits left, click **Copy for AI**. It copies a prompt with the findings, page by page, errors first (up to 500 of them), to paste into that tool.
+    To fix the findings with another AI tool, for example when you have no AI credits left, click **Copy for AI**, the copy icon beside **Fix with AI**. It copies a prompt with the findings, page by page, errors first (up to 500 of them), to paste into that tool.
 
     If a spelling finding is on a word that is right, such as a product name, hover the finding and click **Accept word** (the book icon at its end). See [How to edit the Linting accepted words](#how-to-edit-the-linting-accepted-words).
   </Step>
@@ -142,7 +142,7 @@ The Linting accepted words are the words Linting never reports as spelling mista
 Click **Activity** in the dashboard and open the deployment. Its logs have one Linting line:
 
 - **Linting passed on 3 pages**: no findings.
-- **Linting found 1 error, 2 warnings and 0 suggestions**: followed by up to five findings, each as `page:line:column message (rule)`.
+- **Linting found 1 error, 2 warnings and 0 suggestions**: followed by up to five findings, each as `page:line:column message`.
 - **Linting skipped**: Linting did not run, with the reason. See [If Linting does not run](#if-linting-does-not-run).
 
 ### What Linting checks when you publish or merge

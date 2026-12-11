@@ -145,10 +145,9 @@ Click **Activity** in the dashboard and open the deployment. Its logs have one L
 
 ### What Linting checks when you publish or merge
 
-While Linting is on, **Publish** on the live branch and merging a branch into it lint your changes first, before anything is saved. Only the changes are linted: the full site is linted only when you choose **Lint full site** in the Linting panel. Each check uses credits, as Linting on a deployment does.
+With **Block the deployment**, **Publish** on the live branch and merging a branch into it lint your changes first, before anything is saved. Only the changes are linted: the full site is linted only when you choose **Lint full site** in the Linting panel. An error holds your changes back: nothing is saved or published, and the Linting panel opens on the errors, with **Fix with AI**. Fix them, then publish or merge again. Each check uses credits, as Linting on a deployment does.
 
-- With **Show a warning**, your changes are published, and the deployment lists what Linting found.
-- With **Block the deployment**, an error holds your changes back: nothing is saved or published, and the Linting panel opens on the errors, with **Fix with AI**. Fix them, then publish or merge again.
+With **Show a warning**, publishing and merging save your changes at once, without waiting for Linting, and the deployment lists what Linting found.
 
 Changes that reach the live site another way, such as a push to your repository, are linted when they deploy. When **Block the deployment** stops a deployment to the live site, the deployment fails with the errors it found, and the live site stays as it was. A deployment is only stopped by errors on the pages it changes itself. Pages that an earlier deployment changed but that never went live are linted too, and their findings are listed, but they do not stop it.
 

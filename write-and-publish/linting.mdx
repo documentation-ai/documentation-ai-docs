@@ -36,7 +36,7 @@ Linting in the editor reads your pages as the editor holds them, so it finds mis
   </Step>
 
   <Step title="Open a page and a finding" icon="mouse-pointer-click" title-type="p">
-    The panel lists each page with findings, with its number of errors and warnings, pages with errors first. The totals for the run are at the top, with **Rerun** and **Fix with AI** under them.
+    The panel lists each page with findings, with its number of errors and warnings, pages with errors first. The totals for the run are at the top, with **Rerun**, **Fix with AI** and **Copy for AI** under them.
 
     Click a page to open it at its first finding. Click the arrow beside it to list its findings under it, or to hide them. On the page, the words of each finding are marked in red. Hover a mark to see what Linting found and, on a spelling finding, **Accept word** under it. The marks show while the Linting panel is open and are never saved with the page.
 
@@ -44,7 +44,9 @@ Linting in the editor reads your pages as the editor holds them, so it finds mis
   </Step>
 
   <Step title="Fix what Linting found" icon="wrench" title-type="p">
-    Fix the text yourself, or click **Fix with AI**. It opens a new chat with the AI Documentation Agent and puts a message in its chat box, naming the run and what it found. Send it, and the Agent reads every finding from the run and fixes them, errors first. With many pages it makes a plan of 5 pages a task and works through it; if it stops before the end, it says what is left, and you reply "continue". Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not Linting is turned on for deployments.
+    Fix the text yourself, or click **Fix with AI**. It puts a message in the AI Documentation Agent's open chat box, naming the run and what it found, so the chat keeps what you were working on (start a new chat first for a fresh one). Send it, and the Agent reads every finding from the run and fixes them, errors first. With many pages it makes a plan and works through it, each task sized by its pages' findings: a page with many findings on its own, small pages together. If it stops before the end, it says what is left, and you reply "continue". Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not Linting is turned on for deployments.
+
+    To fix the findings with another AI tool, for example when you have no AI credits left, click **Copy for AI**. It copies a prompt with the findings, page by page, errors first (up to 500 of them), to paste into that tool.
 
     If a spelling finding is on a word that is right, such as a product name, hover the finding and click **Accept word** (the book icon at its end). See [How to edit the Linting accepted words](#how-to-edit-the-linting-accepted-words).
   </Step>

@@ -81,6 +81,7 @@ The agent reads feedback for one period at a time: the last 7, 30, or 90 days.
 | Page feedback | Total likes, dislikes, and satisfaction rate, and up to 20 of the lowest-rated pages that have dislikes. For the 10 lowest-rated, it also gets up to 5 comments each, marked as left by a reader or by an AI agent through your [Reader MCP Server](/ai/reader-mcp-server#agent-feedback). |
 | AI Assistant confidence | How many questions scored high, medium, or low confidence, and up to 20 questions scored below 50%, each with the start of the answer and the page it was asked on. |
 | AI answer ratings | Total likes, dislikes, and satisfaction rate for AI Assistant answers, and up to 20 disliked answers, each with the question and the page it was asked on. |
+| Question categories | For each [question category](/analytics/overview#question-categories), how many questions readers asked, how many answers scored below 50%, the average confidence, and the satisfaction rate, the categories with the most low-confidence answers first. Professional and Enterprise plans. |
 
 These are the same numbers you see in the **Feedback** and **AI Assistant** tabs of [Analytics](/analytics/overview).
 
@@ -88,6 +89,7 @@ These are the same numbers you see in the **Feedback** and **AI Assistant** tabs
 
 - *Review the last 30 days of feedback and list the five pages readers struggle with most, with their comments.*
 - *Find the questions the AI Assistant answered with low confidence this week and tell me which ones our docs do not cover.*
+- *Which question categories had the most low-confidence answers this month? Write the page that would answer the weakest one.*
 - *Look at the disliked AI answers from the last 90 days, check our docs and the codebase for the right answer, and fix the pages where the evidence is clear.*
 - *Compare reader comments on the authentication guide with the code in our API repository and propose an update.*
 

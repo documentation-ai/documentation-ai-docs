@@ -188,11 +188,9 @@ If your site sends a Content Security Policy, allow:
 
 - `script-src https://embed-cdn.documentation.ai`
 - `connect-src https://assistant-api.documentation.ai` and your docs site's address
-- `frame-src` your docs site's address and `https://verify.documentation.ai`
+- `frame-src` your docs site's address
 
 Your docs site only lets itself be framed by the origins on the key. On any other site, the browser refuses to show embedded docs.
-
-`https://verify.documentation.ai` runs the assistant's [Bot protection](/ai/ai-assistant#bot-protection) in a hidden frame. It is used only while Bot protection is on, and stays on that address when you serve the AI Assistant API from your own domain.
 
 ## Serve the AI Assistant API from your domain
 

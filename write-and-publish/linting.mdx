@@ -149,7 +149,7 @@ With **Block the deployment**, **Publish** on the live branch and merging a bran
 
 With **Show a warning**, publishing and merging save your changes at once, without waiting for Linting, and the deployment lists what Linting found.
 
-Changes that reach the live site another way, such as a push to your repository, are linted when they deploy. When **Block the deployment** stops a deployment to the live site, the deployment fails with the errors it found, and the live site stays as it was. A deployment is only stopped by errors on the pages it changes itself. Pages that an earlier deployment changed but that never went live are linted too, and their findings are listed, but they do not stop it.
+Changes that reach the live site another way, such as a push to your repository, are linted when they deploy. When **Block the deployment** stops a deployment to the live site, the deployment fails with the errors it found, and the live site stays as it was. A deployment lints only the pages it changes itself: pages that an earlier deployment changed but that never went live are not linted again. To lint every page, use **Lint full site**.
 
 ## Code editor (Git)
 

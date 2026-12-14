@@ -12,17 +12,22 @@ Claude Code reads `CLAUDE.md` files to provide persistent context about your doc
 
 - **User-level files** apply to your personal Claude Code environment across all projects
 
-We recommend creating a project-level `CLAUDE.md` for your docs so all contributors have access to the same context. Claude Code reads configuration files from multiple locations in priority order:
+Claude Code reads configuration files from multiple locations in priority order:
 
 | Location               | Scope                          | Shared via Git |
 | ---------------------- | ------------------------------ | -------------- |
 | `~/.claude/CLAUDE.md`  | All projects (user-level)      | No             |
 | `./CLAUDE.md`          | Project root                   | Yes            |
+| `./AGENTS.md`          | Project root, when there is no `CLAUDE.md` (Claude Code 2.1.277 and later) | Yes |
 | `./.claude/CLAUDE.md`  | Project (alternative location) | Yes            |
 | `./CLAUDE.local.md`    | Personal project preferences   | No             |
 | `./.claude/rules/*.md` | Scoped rules by file pattern   | Yes            |
 
 More specific files take precedence over broader ones. See the [Claude Code documentation](https://docs.anthropic.com/en/docs/claude-code) for complete setup instructions.
+
+## Start from AGENTS.md
+
+The starter kit every new Documentation.AI project is created from includes an [AGENTS.md](/write-and-publish/code-editor#agentsmd) at the root of the repository, with everything Claude Code needs to work on your docs. Claude Code 2.1.277 and later reads `AGENTS.md` as your project instructions when the repository has no `CLAUDE.md`, so there is nothing to set up. If you add a `CLAUDE.md`, put `@AGENTS.md` on its first line: with a `CLAUDE.md` present, Claude Code reads only `CLAUDE.md` and the files it imports. See [Claude Code memory](https://code.claude.com/docs/en/memory).
 
 ## Example CLAUDE.md configuration
 
@@ -36,9 +41,11 @@ This configuration provides Claude Code with context to properly format Document
 
 - **Style and tone preferences**: Adjust terminology, formatting, and other rules
 
-Create a `CLAUDE.md` file in the root of your documentation repository with the following content:
+Create a `CLAUDE.md` file in the root of your documentation repository with the following content. Its first line, `@AGENTS.md`, keeps Claude Code reading your `AGENTS.md` too:
 
 ````markdown wrap="true"
+@AGENTS.md
+
 # Documentation.AI technical writing rule
 
 You are an AI writing assistant specialized in creating exceptional technical documentation using Documentation.AI components and following industry-leading technical writing practices.
@@ -858,7 +865,7 @@ The MCP server lets agents read your published documentation, and can't change i
     Run the following command to add the Documentation.AI MCP server:
 
     ```bash
-    claude mcp add --transport http documentation-ai https://documentation.ai/docs/_mcp
+    claude mcp add --transport http documentation-ai-docs https://documentation.ai/docs/_mcp
     ```
 
     This connects Claude Code to your Documentation.AI MCP server and enables its tools for retrieving grounded context from Documentation.AI's published docs.
@@ -871,7 +878,7 @@ The MCP server lets agents read your published documentation, and can't change i
   <Step title="Restart Claude Code" icon="rotate-cw" title-type="p">
     Restart Claude Code to load the updated MCP configuration.
 
-    After restarting, the `documentation-ai` MCP server will be available in your Claude Code sessions.
+    After restarting, the `documentation-ai-docs` MCP server will be available in your Claude Code sessions.
   </Step>
 </Steps>
 
@@ -886,7 +893,7 @@ You can also add the MCP server by editing the configuration file directly.
     ```json
     {
       "mcpServers": {
-        "documentation-ai": {
+        "documentation-ai-docs": {
           "command": "npx",
           "args": [
             "-y",
@@ -905,7 +912,7 @@ You can also add the MCP server by editing the configuration file directly.
     ```json
     {
       "mcpServers": {
-        "documentation-ai": {
+        "documentation-ai-docs": {
           "command": "npx",
           "args": [
             "-y",
@@ -924,7 +931,7 @@ You can also add the MCP server by editing the configuration file directly.
     ```json
     {
       "mcpServers": {
-        "documentation-ai": {
+        "documentation-ai-docs": {
           "command": "npx",
           "args": [
             "-y",
@@ -939,7 +946,9 @@ You can also add the MCP server by editing the configuration file directly.
 </Tabs>
 
 <Callout kind="info" collapsed="false">
-  If you already have other MCP servers configured, add the `documentation-ai` entry to your existing `mcpServers` object instead of replacing it.
+  If you already have other MCP servers configured, add the `documentation-ai-docs` entry to your existing `mcpServers` object instead of replacing it.
 </Callout>
 
 Learn more about the Documentation.AI MCP server, its tools, and configuration details in the [Reader MCP Server documentation](/ai/reader-mcp-server#tools-reference).
+
+To edit and publish your documentation from Claude Code as well, add the [Authoring MCP Server](/ai/authoring-mcp-server) under the name `documentation-ai`.

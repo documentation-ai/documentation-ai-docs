@@ -11,7 +11,13 @@ Cursor rules provide persistent context about your documentation, ensuring consi
 - **Project rules** are stored in your documentation repository and shared with your team
 - **User rules** apply to your personal Cursor environment
 
-We recommend creating project rules for your docs so all contributors have access to the same context. Create rule files in the `.cursor/rules` directory of your docs repository. See the [Cursor Rules documentation](https://docs.cursor.com/context/rules-for-ai) for complete setup instructions.
+We recommend creating project rules for your docs so all contributors have access to the same context. Create rule files in the `.cursor/rules` directory of your docs repository. See the [Cursor rules documentation](https://cursor.com/docs/context/rules) for complete setup instructions.
+
+## Start from AGENTS.md
+
+The starter kit every new Documentation.AI project is created from includes an [AGENTS.md](/write-and-publish/code-editor#agentsmd) at the root of the repository, with everything Cursor needs to work on your docs. Cursor reads `AGENTS.md` in the project root as an alternative to `.cursor/rules` ([Cursor rules documentation](https://cursor.com/docs/context/rules)), so there is nothing to set up.
+
+Add the project rules below when you want more detailed writing rules than `AGENTS.md` holds.
 
 ## Example Cursor rules
 
@@ -850,7 +856,7 @@ The MCP server lets agents read your published documentation, and can't change i
     ```json
     {
       "mcpServers": {
-        "documentation-ai": {
+        "documentation-ai-docs": {
           "command": "npx",
           "args": [
             "-y",
@@ -865,14 +871,14 @@ The MCP server lets agents read your published documentation, and can't change i
     This configuration tells Cursor to connect to your Documentation.AI MCP server over Server-Sent Events (SSE) and use its tools to retrieve grounded context from Documentation.AI's published docs.
 
     <Callout kind="tip" collapsed="false">
-      If you already have other MCP servers configured, add the `documentation-ai` entry to your existing `mcpServers` object instead of replacing it. Just ensure the URL points to your own `/_mcp` endpoint.
+      If you already have other MCP servers configured, add the `documentation-ai-docs` entry to your existing `mcpServers` object instead of replacing it. Just ensure the URL points to your own `/_mcp` endpoint.
     </Callout>
   </Step>
 
   <Step title="Restart Cursor" icon="rotate-cw" title-type="p">
     Restart Cursor to load the updated MCP configuration.
 
-    After restarting, the `documentation-ai` MCP server will be available to Cursor's Agent in Composer.
+    After restarting, the `documentation-ai-docs` MCP server will be available to Cursor's Agent in Composer.
 
     <Callout kind="alert" collapsed="false">
       MCP tools are only available to the Agent in Composer, not in inline chat. Use Composer when you want grounded documentation generation.
@@ -881,3 +887,5 @@ The MCP server lets agents read your published documentation, and can't change i
 </Steps>
 
 Learn more about the Documentation.AI MCP server, its tools, and configuration details in the [Reader MCP Server documentation](/ai/reader-mcp-server#tools-reference).
+
+To edit and publish your documentation from Cursor as well, add the [Authoring MCP Server](/ai/authoring-mcp-server) under the name `documentation-ai`.

@@ -98,6 +98,8 @@ The **Pages** heading has a <kbd>+</kbd> menu with several content item types. E
 
 - **Page**: A normal documentation page backed by MDX.
 
+- **Link**: A sidebar entry that opens another website or a page that sits elsewhere in your docs.
+
 - **Group**: A labeled sidebar section that contains pages, but does not need its own content.
 
 - **Page Group**: A nested container (like a folder) that can hold pages and other page groups.
@@ -119,6 +121,28 @@ A **Page** is a standard documentation entry backed by an MDX file.
 - Can be moved between groups or page groups without changing the MDX file.
 
 Use normal pages for most narrative docs, guides, references, and conceptual content.
+
+### Link
+
+A **Link** is a sidebar entry that has no content of its own. It opens another website, such as your GitHub repository or status page, or a page that already sits elsewhere in your docs.
+
+- Created via **New link** in the <kbd>+</kbd> menu, right after **New page**.
+
+- You provide a **Title**, a **Link** and an optional **Icon**.
+
+- In **Link**, paste a website's address, or type to search the pages of your docs and pick one.
+
+- A website opens in a new tab. A page of your docs opens in the same tab.
+
+- Appears in the editor's **Navigation** tab with an arrow that marks it as a link. Its <kbd>⋯</kbd> menu has **Link settings**, **Move to…** and **Remove**.
+
+- The **Previous** and **Next** buttons under each page skip links.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905434363-fvrais51yra-new-link-website.png?fm=auto&auto=compress%2Cformat" width="1224" height="1028" alt="New link dialog with the title GitHub repository, a GitHub address in Link and the GitHub icon" caption="A link to a website" />
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905429042-pgpcofaklfk-new-link-search-pages.png?fm=auto&auto=compress%2Cformat" width="1224" height="1136" alt="New link dialog with guides typed in Link and the matching pages of the docs listed below it" caption="Typing in Link searches the pages of your docs" />
+
+Use links for resources that readers look for in your navigation: a site outside your docs, or a page they need in more than one section.
 
 ### Group
 
@@ -186,7 +210,7 @@ From the [site configuration](/customize/site-configuration), pages support:
 
 - `path` (optional for internal pages): The relative path to your MDX file, without the `.mdx` extension. This is required unless you use `href`.
 
-- `href` (optional for external links): A full URL for links that point outside your docs. Use this instead of `path` for external resources.
+- `href` (optional, for links): Where a link leads: a website's address, or the path of a page of your docs such as `/changelog`. Use this instead of `path`. A website opens in a new tab and a page in the same tab.
 
 - `icon` (optional): An [icon](/customize/icons) that appears next to the page in navigation.
 
@@ -212,6 +236,8 @@ In the Web Editor, the same concepts appear as:
 
 - **Icon** maps to `icon`.
 
+- For a link, **Link** maps to `href`.
+
 You do not need to think about JSON or YAML when using the Web Editor; it writes the configuration for you.
 
 <Callout kind="info" collapsed="false">
@@ -232,7 +258,9 @@ For external content:
 
 - You omit `path` and provide an `href`.
 
-- The page appears in navigation like any other entry but opens the external URL, typically in a new tab.
+- The page appears in navigation like any other entry but opens the external URL in a new tab.
+
+- An `href` can also be the path of a page of your docs, such as `/changelog`. That link opens the page in the same tab.
 
 ## Content pages on containers
 

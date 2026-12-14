@@ -1,9 +1,9 @@
 ---
 title: Set Up Navigation and Sidebar
-description: Create an organized navigation structure for your documentation site using the optimal hierarchy for your content and users.
+description: >-
+  Create an organized navigation structure for your documentation site using the
+  optimal hierarchy for your content and users.
 ---
-
-
 Create a well-organized navigation structure for your documentation site. The Documentation.AI platform offers multiple navigation patterns - choose the one that best fits your content structure and user needs.
 
 ## How Navigation Is Layered
@@ -20,7 +20,7 @@ Small sites need only groups and pages. Add views when your docs cover several d
 
 - Your content structure planned out
 - List of your documentation pages and their organization
-- Access to your `documentation.json` file  
+- Access to your `documentation.json` file
 - Understanding of your user navigation patterns
 
 ## Choose Your Navigation Pattern
@@ -28,7 +28,7 @@ Small sites need only groups and pages. Add views when your docs cover several d
 Select the structure that matches your content complexity:
 
 - **Pages**: Simple flat list (5-10 pages)
-- **Groups**: Section-based organization (10-50 pages)  
+- **Groups**: Section-based organization (10-50 pages)
 - **Tabs**: Multiple product areas (50+ pages)
 - **Menus**: Complex hierarchical structure
 - **Versions**: Multiple product versions
@@ -41,7 +41,7 @@ Select the structure that matches your content complexity:
 Before configuring navigation, organize your content:
 
 1. List all your documentation pages (each should be an MDX file)
-2. Group related topics together  
+2. Group related topics together
 3. Determine logical user paths through your content
 4. Choose appropriate icons from your site's [icon library](/customize/icons)
 
@@ -72,19 +72,19 @@ For sites with fewer than 10 pages, use a simple pages structure:
 
 For each page in your navigation, configure:
 
-<ParamField path="title" param-type="string" required="true" showLocation="false">
+<ParamField path="title" param-type="string" required="true" deprecated="false" show-location="false">
   Display name shown in navigation and browser title.
 </ParamField>
 
-<ParamField path="path" param-type="string" required="false" showLocation="false">
+<ParamField path="path" param-type="string" required="false" deprecated="false" show-location="false">
   Relative path to your MDX file. Specify the path without the `.mdx` extension.
 </ParamField>
 
-<ParamField path="icon" param-type="string" required="false" showLocation="false">
+<ParamField path="icon" param-type="string" required="false" deprecated="false" show-location="false">
   Page icon. See [Icons](/customize/icons) for the forms it takes.
 </ParamField>
 
-<ParamField path="href" param-type="string" required="false" showLocation="false">
+<ParamField path="href" param-type="string" required="false" deprecated="false" show-location="false">
   Where a link leads: a website's address, or the path of a page of your docs such as `/changelog`. Use instead of `path`. A website opens in a new tab and a page in the same tab.
 </ParamField>
 
@@ -201,6 +201,7 @@ For automatic API documentation generation:
 ```
 
 The `openapi` property accepts:
+
 - JSON files (`.json`)
 - YAML files (`.yaml`, `.yml`)
 - Relative paths within your project
@@ -294,76 +295,30 @@ Omit it, or set it to `true`, to wrap. See the [site configuration reference](/c
 
 ## Related Pages
 
-Related pages is a short list of links at the foot of each page, after the content and before **Was this page helpful?**. It points readers to the pages they are likely to need next, so they don't have to go back to the sidebar or search. It is off until you turn it on, and it is available on every plan.
-
-Each link shows the page's icon from your navigation, or a page icon when it has none. A link to another site shows an arrow and opens in a new tab. The list holds only pages the reader can open, so a page a reader has no access to never appears in their list.
+Related pages is a short list of links at the foot of each page, above **Was this page helpful?**. It is off by default and available on every plan. Readers see only the pages they can open.
 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797226833928-8gpqxzdlol4-related-pages-on-a-page-framed.png?fm=auto&auto=compress%2Cformat" width="1768" height="1392" alt="The foot of a docs page with a Related pages list of four pages and one external link, above Was this page helpful? and the previous and next links" caption="Related pages at the foot of a page, above the feedback row." style="width: 884px; height: auto; margin: 0 auto;" />
 
 ### Turn on related pages
 
-<Steps>
-<Step title="Open the Related pages setting" icon="settings">
-
-In the Editor, click **Site Config** in the top toolbar, then go to **Brand & Theme > Related pages**.
-
-</Step>
-
-<Step title="Choose what each page lists" icon="list">
-
-Turn on **Show related pages**, then choose a **Mode** and the number of **Pages listed**.
-
-</Step>
-
-<Step title="Publish" icon="rocket">
-
-Publish your documentation to show the list on your live site.
-
-</Step>
-</Steps>
+In the Editor, open **Site Config > Brand & Theme > Related pages**. Turn on **Show related pages**, choose a **Mode** and the number of **Pages listed** (1 to 10, default 5), then publish.
 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797226843451-ruwl08b6la-related-pages-site-config-framed.png?fm=auto&auto=compress%2Cformat" width="1736" height="654" alt="Site Config, Brand and Theme, Related pages section with the Show related pages switch on, Mode set to Manual and Pages listed set to 5" caption="The Related pages setting in Site Config." style="width: 868px; height: auto; margin: 0 auto;" />
 
-**Mode** decides which pages show a list:
-
-- **Automatic** (default): each page lists the pages closest to it in content, from the same product, version and language. A page with its own list shows that list instead.
+- **Automatic** (default): each page lists the pages closest to it in content, from the same product, version and language.
 - **Manual**: only pages with their own list show related pages.
-
-**Pages listed** is how many links each page shows, from 1 to 10. The default is 5. A page shows fewer when fewer pages qualify.
 
 ### Choose the related pages for one page
 
-<Steps>
-<Step title="Open Page settings" icon="settings">
-
-In the navigation sidebar, click the three-dot menu (⋮) next to the page, then select **Page settings**.
-
-</Step>
-
-<Step title="Add the links" icon="list">
-
-Under **Display options**, keep **Show related pages** on. In each row, search for a page or paste a URL in **Link**. **Title** is optional: it replaces the page's title in the list. Click **Add page** for another row, drag a row by its handle to change the order, or click the trash icon to remove it.
-
-</Step>
-
-<Step title="Save and publish" icon="rocket">
-
-Click **Save**, then publish your documentation.
-
-</Step>
-</Steps>
+In the navigation sidebar, click the three-dot menu (⋮) next to the page and select **Page settings**. Under **Display options**, keep **Show related pages** on and add one link per row: a page, a heading such as `/authentication#api-keys`, or an `https://` address. Click **Save**, then publish.
 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797226839557-tkl3odrq3zj-related-pages-page-settings-framed.png?fm=auto&auto=compress%2Cformat" width="1128" height="1510" alt="Page settings, Display options, with Show related pages on and a list of five links, each with a Link and an optional Title, and an Add page button" caption="A page's own related pages in Page settings." style="width: 564px; height: auto; margin: 0 auto;" />
 
-A page's own list replaces the automatic picks on that page, in the order you set, and it shows in both modes. It holds up to the site's **Pages listed** number, so **Add page** turns off once the list is full. A link can be a page of your site, a heading on it such as `/authentication#api-keys`, or an `https://` address. A page the reader can't open, or one that no longer exists, is left out.
-
-### Hide related pages on one page
-
-In **Page settings > Display options**, turn off **Show related pages**, click **Save**, then publish. On a page with its own list, this also removes the list.
+This list replaces the automatic picks on that page, in both modes, and holds up to the site's **Pages listed** number. To hide related pages on one page, turn off **Show related pages** there instead.
 
 ### Set related pages in frontmatter
 
-A page's own list is the `related` field in its frontmatter. Each item is a page path from the root of your site, an `https://` address, or `Title: link` to set the text the link shows:
+A page's own list is the `related` field in its frontmatter. Use `Title: link` to change a link's text, and `related: false` to hide the list:
 
 ```yaml
 ---
@@ -371,30 +326,11 @@ title: Webhooks guide
 related:
   - /authentication
   - /guides/webhooks#retries
-  - Try the sample components: /components
   - OAuth 2.0 spec: https://oauth.net/2/
 ---
 ```
 
-Set `related: false` to hide the list on that page. See the [page configuration reference](/customize/page-configuration#properties).
-
-In `documentation.json`, the site setting is the `related-pages` object:
-
-```json
-{
-  "related-pages": {
-    "enabled": true,
-    "mode": "automatic",
-    "limit": 5
-  }
-}
-```
-
-See the [site configuration reference](/customize/site-configuration#related-pages-configuration).
-
-### Where the list appears
-
-The list appears on both templates and on phones. The Markdown version of each page, the address that [llms.txt](/seo-and-geo/llms-txt) links to, ends with the same list under a **Related pages** heading, so AI tools can follow it too. Pages opened in embedded docs don't show the list.
+See the [page configuration reference](/customize/page-configuration#properties). The site setting is the `related-pages` object in the [site configuration reference](/customize/site-configuration#related-pages-configuration).
 
 ## Troubleshooting Navigation Issues
 
@@ -415,10 +351,10 @@ The list appears on both templates and on phones. The Markdown version of each p
 ## What's Next
 
 - [Customize your site branding](branding)
-- [Set up header and navbar elements](header-and-navbar) 
+- [Set up header and navbar elements](header-and-navbar)
 - [Configure colors and typography](colors-and-typography)
 - [See complete site configuration reference](site-configuration)
 
-<Callout type="info">
-Navigation configuration is completely flexible. You can mix and match structures as your content grows. Start simple and add complexity only as needed for better user experience.
+<Callout kind="note" collapsed="false">
+  Navigation configuration is completely flexible. You can mix and match structures as your content grows. Start simple and add complexity only as needed for better user experience.
 </Callout>

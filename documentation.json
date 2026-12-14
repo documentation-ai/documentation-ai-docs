@@ -957,6 +957,10 @@
   },
   "redirects": [
     {
+      "source": "/api-documentation-and-playground/graphql-support",
+      "destination": "/api-documentation-and-playground/graphql"
+    },
+    {
       "source": "/ai/assistant-api-reference",
       "destination": "/api-reference/assistant-api/overview"
     },
@@ -1207,10 +1211,6 @@
     {
       "source": "/customize/access-control/documentation-ai",
       "destination": "/customize/access-control/documentation-ai-auth"
-    },
-    {
-      "source": "/api-documentation-and-playground/graphql-support",
-      "destination": "/api-documentation-and-playground/graphql"
     }
   ]
 }

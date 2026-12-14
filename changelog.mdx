@@ -9,9 +9,11 @@ description: 'Changes, fixes, and improvements across versions'
 
   Review mode opens pages read-only and identifies files changed since the request was opened. Files publish exactly as approved. API keys, MCP servers, and the AI agent also request approval when they cannot publish directly. See [Review and approval workflow](/write-and-publish/review-and-approval-workflow).
 
-  ## Linting in the editor
+  ## Linting&#x20;
 
-  Enable linting in **Settings → Publishing**, then check unsaved changes or the full site from the editor's Linting panel. Findings appear on the page with severity markers, and runs survive page reloads. Manage accepted words in Site Config. The AI agent also lints while linting is enabled; its separate Linting connector option has been removed. See [Linting](/write-and-publish/linting).
+  Enable linting in **Settings → Publishing**, then check unsaved changes or the full site from the editor's Linting panel. Findings appear on the page with severity markers, and runs survive page reloads. Manage accepted words in Site Config. The AI agent also lints while linting is enabled; its separate Linting connector option has been removed.
+
+  Configure linting in code with a `.vale.ini` file at the repository root, accepted and rejected words files, and Vale style packages such as Google. See [Linting](/write-and-publish/linting).
 
   ## Related pages
 

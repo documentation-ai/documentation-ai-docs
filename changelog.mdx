@@ -2,10 +2,53 @@
 title: Release Notes
 description: 'Changes, fixes, and improvements across versions'
 ---
+<Update label="2026-12-14" description="Review and approval workflow, preview change markers, editor linting, related pages, navigation, and platform improvements" tags={["feature","improvement","fix"]}>
+  ## Review and approval workflow
+
+  Require approval before publishing from **Settings → Publishing**. The new Approver role can edit and approve publication requests. Reviewers can comment, request changes, approve, decline, or withdraw requests, and receive notifications by email and in the notification bell. Approval to publish is available on Professional and Enterprise plans.
+
+  Review mode opens pages read-only and identifies files changed since the request was opened. Files publish exactly as approved. API keys, MCP servers, and the AI agent also request approval when they cannot publish directly. See [Review and approval workflow](/write-and-publish/review-and-approval-workflow).
+
+  ## Linting in the editor
+
+  Enable linting in **Settings → Publishing**, then check unsaved changes or the full site from the editor's Linting panel. Findings appear on the page with severity markers, and runs survive page reloads. Manage accepted words in Site Config. The AI agent also lints while linting is enabled; its separate Linting connector option has been removed. See [Linting](/write-and-publish/linting).
+
+  ## Related pages
+
+  Add a related-pages block to the bottom of documentation pages. Enable it and set the number of links in Site Config, then control visibility or select links for individual pages. The block is off by default and is included in the page's Markdown copy. See [Page configuration](/customize/page-configuration).
+
+  ## Improvements
+
+  - **Changes view and preview markers**: Review and edit branch changes in the new Changes mode, with editor names, individual page reverts, and a diff that shows removed components. Preview sites now mark changed pages and blocks, show what changed when a modified block is selected, and identify added or renamed pages above the breadcrumbs. See [Branches and previews](/write-and-publish/branches-and-previews).
+  - **Navigation and sidebar**: Add links from the + menu, reorder navbar links, configure sidebar anchors, and make groups expandable. External links open in a new tab and internal links stay in the same tab; the per-link target setting has been removed. See [Navigation and sidebar](/customize/navigation-and-sidebar) and [Groups](/organize/groups).
+  - **Agent files**: Enable `skill.md` generation for public product pages and separately enable `llms-full.txt`. Publishing refreshes llms.txt files across domains. See [llms.txt](/seo-and-geo/llms-txt).
+  - **Reader MCP limits**: Tool calls now have per-site and per-IP rate limits, with errors indicating when to retry. Connecting and listing tools remain available. See [Reader MCP Server](/ai/reader-mcp-server).
+  - **API schema variants**: Generated API pages and the playground now display OpenAPI `oneOf` and `anyOf` variants. See [Organize API reference](/api-documentation-and-playground/organize-api-reference).
+  - **Audit Logs**: Filter events by time, event, branch, and actor, and export the results as CSV. Audit Logs are available on Professional. See [Audit Logs](/account-and-billing/audit-logs).
+  - **Search results**: Set the number of results shown per query in Site Config. See [Site configuration](/customize/site-configuration).
+  - **Redirects**: Keep old links working after a page rename or move, and import or export redirects as CSV. See [Redirects and rewrites](/customize/redirects-and-rewrites).
+  - **Invitations**: Organization owners invite people and resend invitations; documentation admins can add existing organization members. See [Team management](/account-and-billing/team-management).
+  - **Appearance and embeds**: Set a default theme or lock the theme on a docs site. Embedded docs now follow the host page's theme, and allowed origins support local development wildcards. See [Branding](/customize/branding) and [Embed keys and origins](/embedded-docs/keys-and-origins).
+  - **Git connections**: Organization owners can sync Documentation.AI-hosted docs with GitHub or GitLab. Unpublished changes are held back during connection. See [GitHub](/integrations/github) and [GitLab](/integrations/gitlab).
+  - **Deployments and Assistant API**: Every commit in a push is deployed. Browser calls to the Assistant API now support cross-origin requests without credentials. See [Assistant API](/ai/assistant-api).
+
+  ## Fixes
+
+  - **MDX rendering**: Image alt text and literal angle brackets no longer cause rendering failures.
+  - **SEO defaults**: Pages without descriptions use the site description, and pages without share images use `seo.defaultImage`. See [Metadata](/seo-and-geo/metadata).
+  - **Accessibility and appearance**: Improved reader-page contrast and accessibility, and fixed background decoration on wide windows. See [Branding](/customize/branding).
+  - **Publishing and merges**: Corrected approval notifications, merge status, GitLab merge request reuse, branch deletion after conflict resolution, and branch-protection error handling. See [Review and approval workflow](/write-and-publish/review-and-approval-workflow).
+  - **Commits and branches**: Agent commits now satisfy signed-commit rules, and branch and pull request creation identifies the person who opened them. See [Branches and previews](/write-and-publish/branches-and-previews).
+  - **Editor**: Fixed comments and formatting in table cells, undo and redo before saving, review highlights, and branch search focus. See [Web editor](/write-and-publish/web-editor).
+  - **Site configuration**: Preserved configuration, custom CSS, scripts, and snippet updates across cold starts, and applied site removal and white-label changes immediately. See [Site configuration](/customize/site-configuration).
+  - **Sidebar**: Corrected start-page highlighting, group expansion, heading truncation, and empty-group indicators. See [Navigation and sidebar](/customize/navigation-and-sidebar).
+  - **Embedded API playground**: The playground dialog now opens over the whole page. See [Interactive playground setup](/api-documentation-and-playground/interactive-playground-setup).
+</Update>
+
 <Update label="2026-11-30" description="Advanced roles and permissions, monorepos, migration and file import, LaTeX math, PDF export templates, comments and MCP tools, and platform improvements" tags={["feature","improvement","fix"]}>
   ## Advanced roles and permissions
 
-  Organizations now have owner and member roles, with roles and a Members pane for each documentation project. Resend pending invitations and manage access across the dashboard, editor, comments, connectors, and Agent according to each member's permissions. See [Team management](/account-and-billing/team-management).
+  Organizations now have owner and member roles, with roles and a Members pane for each documentation project. Resend pending invitations and manage access across the dashboard, editor, comments, connectors, and Agent according to each member's permissions. See [Team management](/account-and-billing/team-management).&#x20;
 
   ## Monorepo
 

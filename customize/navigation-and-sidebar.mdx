@@ -1,9 +1,9 @@
 ---
 title: Set Up Navigation and Sidebar
-description: >-
-  Create an organized navigation structure for your documentation site using the
-  optimal hierarchy for your content and users.
+description: Create an organized navigation structure for your documentation site using the optimal hierarchy for your content and users.
 ---
+
+
 Create a well-organized navigation structure for your documentation site. The Documentation.AI platform offers multiple navigation patterns - choose the one that best fits your content structure and user needs.
 
 ## How Navigation Is Layered
@@ -20,7 +20,7 @@ Small sites need only groups and pages. Add views when your docs cover several d
 
 - Your content structure planned out
 - List of your documentation pages and their organization
-- Access to your `documentation.json` file
+- Access to your `documentation.json` file  
 - Understanding of your user navigation patterns
 
 ## Choose Your Navigation Pattern
@@ -28,7 +28,7 @@ Small sites need only groups and pages. Add views when your docs cover several d
 Select the structure that matches your content complexity:
 
 - **Pages**: Simple flat list (5-10 pages)
-- **Groups**: Section-based organization (10-50 pages)
+- **Groups**: Section-based organization (10-50 pages)  
 - **Tabs**: Multiple product areas (50+ pages)
 - **Menus**: Complex hierarchical structure
 - **Versions**: Multiple product versions
@@ -41,7 +41,7 @@ Select the structure that matches your content complexity:
 Before configuring navigation, organize your content:
 
 1. List all your documentation pages (each should be an MDX file)
-2. Group related topics together
+2. Group related topics together  
 3. Determine logical user paths through your content
 4. Choose appropriate icons from your site's [icon library](/customize/icons)
 
@@ -72,20 +72,20 @@ For sites with fewer than 10 pages, use a simple pages structure:
 
 For each page in your navigation, configure:
 
-<ParamField path="title" param-type="string" required="true" deprecated="false" show-location="false">
+<ParamField path="title" param-type="string" required="true" showLocation="false">
   Display name shown in navigation and browser title.
 </ParamField>
 
-<ParamField path="path" param-type="string" required="false" deprecated="false" show-location="false">
+<ParamField path="path" param-type="string" required="false" showLocation="false">
   Relative path to your MDX file. Specify the path without the `.mdx` extension.
 </ParamField>
 
-<ParamField path="icon" param-type="string" required="false" deprecated="false" show-location="false">
+<ParamField path="icon" param-type="string" required="false" showLocation="false">
   Page icon. See [Icons](/customize/icons) for the forms it takes.
 </ParamField>
 
-<ParamField path="href" param-type="string" required="false" deprecated="false" show-location="false">
-  External URL for links that open in new tabs. Use instead of `path` for external links.
+<ParamField path="href" param-type="string" required="false" showLocation="false">
+  Where a link leads: a website's address, or the path of a page of your docs such as `/changelog`. Use instead of `path`. A website opens in a new tab and a page in the same tab.
 </ParamField>
 
 ### Step 4: Set up groups for larger sites
@@ -144,7 +144,7 @@ For multiple product areas or distinct sections:
 
 ### Step 6: Configure expandable groups
 
-Control which sections can collapse:
+Top-level groups are fixed section headings by default. Add `expandable: true` to let readers collapse one. It starts expanded:
 
 ```json
 {
@@ -154,11 +154,13 @@ Control which sections can collapse:
 }
 ```
 
-Set `expandable: false` for sections you want always visible.
+Nested groups can be collapsed by default, and start collapsed unless they hold the page being read. Set `expandable: false` on a nested group to keep its pages always visible.
+
+You can also set this with the **Expandable** switch in a group's settings in the Web Editor. See [Expandable groups](/organize/groups#expandable-groups).
 
 ### Step 7: Add external links
 
-Include links to external resources:
+Include links to external resources. In the Web Editor, choose **New link** in a group's <kbd>+</kbd> menu (see [Pages](/organize/pages#link)). In `documentation.json`, add an entry with `href`:
 
 ```json
 {
@@ -167,6 +169,17 @@ Include links to external resources:
   "icon": "github"
 }
 ```
+
+A website opens in a new tab. A link can also lead to a page of your docs, which opens in the same tab:
+
+```json
+{
+  "title": "Changelog",
+  "href": "/changelog"
+}
+```
+
+Tabs and dropdowns can open a website too; see [Views that open a website](/organize/views#views-that-open-a-website). The Previous and Next buttons under each page skip links.
 
 ## Add API Documentation
 
@@ -188,7 +201,6 @@ For automatic API documentation generation:
 ```
 
 The `openapi` property accepts:
-
 - JSON files (`.json`)
 - YAML files (`.yaml`, `.yml`)
 - Relative paths within your project
@@ -211,6 +223,56 @@ The `openapi` property accepts:
 - Group related content logically
 - Add icons to improve visual scanning
 - Test navigation on mobile devices
+
+## Sidebar Anchors
+
+Sidebar anchors are links pinned at the top of the sidebar, such as a changelog, a status page or a community chat. They show on every page of your site, in every tab, product, version and language. They sit below any pickers at the top of the sidebar and above the page groups, in both templates and in the sidebar menu on phones.
+
+Each anchor is a row with its icon in a small tile. When a reader hovers over the row, the tile fills with your brand color and the icon turns white.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905443644-ojitz0d89g-docs-site-sidebar-anchors-framed.png?fm=auto&auto=compress%2Cformat" width="808" height="922" alt="A docs site sidebar with two anchors, Get started and Community, above the Start here group" caption="Two anchors at the top of the sidebar, above the page groups" />
+
+### Add an anchor in the Editor
+
+1. In the Editor, open the **Navigation** tab and choose **Add new > New anchor**.
+2. Enter a **Title**, the text shown in the row.
+3. In **Link**, search for a page of your docs, or paste a URL such as `https://discord.gg/your-server` or `mailto:team@example.com`.
+4. Choose an **Icon** (optional). Without one, the row shows an open book.
+5. Leave **Open in a new tab** as it is, or change it. It turns on by itself for a link to another site and stays off for a page of your docs.
+6. Select **Add anchor**, then publish.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905436296-1ftvq2378p4-docs-new-anchor-dialog-framed.png?fm=auto&auto=compress%2Cformat" width="1128" height="998" alt="The New anchor dialog with Title, Link, Icon and Open in a new tab filled in for a Changelog anchor" caption="The New anchor dialog, for a link to another site" />
+
+Anchors appear in their own block at the top of the Navigation tab. Drag a row to change the order, or hover it and open its menu for **Anchor settings** and **Remove**. Anchors stay in that block: an anchor dropped on the page tree goes back to its place.
+
+The same list is also under **Site Config > Header & Routing > Sidebar anchors**, where each anchor is a card you can edit, reorder or delete. A change in one place shows in the other.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905440151-7rg6ic5ab5-docs-site-config-sidebar-anchors-framed.png?fm=auto&auto=compress%2Cformat" width="1600" height="1010" alt="Site Config, Header and Routing, Sidebar anchors: two anchor cards with Title, Link, Icon and Open in a new tab" caption="Sidebar anchors in Site Config" />
+
+### Configure anchors in documentation.json
+
+Anchors are the `anchors` list of the top-level `global` object, next to `navigation`. They show in the order written:
+
+```json
+{
+  "global": {
+    "anchors": [
+      {
+        "title": "Changelog",
+        "href": "/changelog",
+        "icon": "newspaper"
+      },
+      {
+        "title": "Community",
+        "href": "https://discord.gg/your-server",
+        "icon": "fa-brands:discord"
+      }
+    ]
+  }
+}
+```
+
+Links to other sites open in a new tab and pages of your docs in the same tab. Add `"target": "_blank"` or `"target": "_self"` to an anchor to choose for yourself. See the [site configuration reference](/customize/site-configuration#sidebar-anchors) for every field.
 
 ## Long Titles in the Sidebar
 
@@ -240,16 +302,17 @@ Omit it, or set it to `true`, to wrap. See the [site configuration reference](/c
 
 **Unclear hierarchy**: Use more descriptive group and page names
 
+**Anchor opens in the wrong tab**: Change **Open in a new tab** in its **Anchor settings**, or set `target` on the anchor in `documentation.json`, and publish.
+
 **Titles cut off on one line**: `sidebar.title-wrap` is set to `false`. Turn on **Wrap long titles** under **Site Config > Brand & Theme > Sidebar**, or remove the setting, and publish.
 
 ## What's Next
 
 - [Customize your site branding](branding)
-- [Set up header and navbar elements](header-and-navbar)
+- [Set up header and navbar elements](header-and-navbar) 
 - [Configure colors and typography](colors-and-typography)
 - [See complete site configuration reference](site-configuration)
 
-<Callout kind="note" collapsed="false">
-  Navigation configuration is completely flexible. You can mix and match structures as your content grows. Start simple and add complexity only as needed for better user experience.
+<Callout type="info">
+Navigation configuration is completely flexible. You can mix and match structures as your content grows. Start simple and add complexity only as needed for better user experience.
 </Callout>
-

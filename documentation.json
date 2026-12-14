@@ -180,6 +180,10 @@
                     "icon": "star"
                   },
                   {
+                    "title": "Tooltip",
+                    "path": "components/tooltip"
+                  },
+                  {
                     "title": "Code and Groups",
                     "path": "components/code-blocks-and-groups",
                     "icon": "code"

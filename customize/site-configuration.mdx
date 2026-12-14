@@ -348,6 +348,34 @@ Control how long page titles and group labels fit in the sidebar of your publish
   When `true` or omitted, long page titles and group labels wrap onto as many lines as they need. When `false`, they stay on one line and are cut off with an ellipsis, and hovering an item shows its full title. Default: `true`. See [Navigation and Sidebar](/customize/navigation-and-sidebar#long-titles-in-the-sidebar) for details.
 </ParamField>
 
+### Related Pages Configuration
+
+Show a list of related pages at the foot of each page, between the content and **Was this page helpful?**.
+
+```json
+{
+  "related-pages": {
+    "enabled": true,
+    "mode": "automatic",
+    "limit": 5
+  }
+}
+```
+
+<ParamField path="enabled" param-type="boolean" required="false" deprecated="false" show-location="true">
+  When `true`, pages show related pages. When `false` or omitted, no page shows them, including pages with their own `related` list. Default: `false`.
+</ParamField>
+
+<ParamField path="mode" param-type="string" required="false" deprecated="false" show-location="true">
+  `automatic` or `manual`. In `automatic`, a page without its own list shows the pages closest to it in content, from the same product, version and language. In `manual`, only pages with their own `related` list show related pages. Default: `automatic`.
+</ParamField>
+
+<ParamField path="limit" param-type="integer" required="false" deprecated="false" show-location="true">
+  How many related pages each page shows, from `1` to `10`, its own list included. A page shows fewer when fewer pages qualify. Default: `5`.
+</ParamField>
+
+Also set under **Site Config** → **Brand & Theme** → **Related pages**. A page sets its own list, or hides the list, with `related` in its [frontmatter](/customize/page-configuration#properties). See [Navigation and Sidebar](/customize/navigation-and-sidebar#related-pages) for details.
+
 ### Math Configuration
 
 Render math written in LaTeX between dollar signs on your published site.

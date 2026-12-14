@@ -231,6 +231,110 @@ In `documentation.json`, the same setting is `title-wrap` in the `sidebar` objec
 
 Omit it, or set it to `true`, to wrap. See the [site configuration reference](/customize/site-configuration#sidebar-configuration).
 
+## Related Pages
+
+Related pages is a short list of links at the foot of each page, after the content and before **Was this page helpful?**. It points readers to the pages they are likely to need next, so they don't have to go back to the sidebar or search. It is off until you turn it on, and it is available on every plan.
+
+Each link shows the page's icon from your navigation, or a page icon when it has none. A link to another site shows an arrow and opens in a new tab. The list holds only pages the reader can open, so a page a reader has no access to never appears in their list.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797226833928-8gpqxzdlol4-related-pages-on-a-page-framed.png?fm=auto&auto=compress%2Cformat" width="1768" height="1392" alt="The foot of a docs page with a Related pages list of four pages and one external link, above Was this page helpful? and the previous and next links" caption="Related pages at the foot of a page, above the feedback row." style="width: 884px; height: auto; margin: 0 auto;" />
+
+### Turn on related pages
+
+<Steps>
+<Step title="Open the Related pages setting" icon="settings">
+
+In the Editor, click **Site Config** in the top toolbar, then go to **Brand & Theme > Related pages**.
+
+</Step>
+
+<Step title="Choose what each page lists" icon="list">
+
+Turn on **Show related pages**, then choose a **Mode** and the number of **Pages listed**.
+
+</Step>
+
+<Step title="Publish" icon="rocket">
+
+Publish your documentation to show the list on your live site.
+
+</Step>
+</Steps>
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797226843451-ruwl08b6la-related-pages-site-config-framed.png?fm=auto&auto=compress%2Cformat" width="1736" height="654" alt="Site Config, Brand and Theme, Related pages section with the Show related pages switch on, Mode set to Manual and Pages listed set to 5" caption="The Related pages setting in Site Config." style="width: 868px; height: auto; margin: 0 auto;" />
+
+**Mode** decides which pages show a list:
+
+- **Automatic** (default): each page lists the pages closest to it in content, from the same product, version and language. A page with its own list shows that list instead.
+- **Manual**: only pages with their own list show related pages.
+
+**Pages listed** is how many links each page shows, from 1 to 10. The default is 5. A page shows fewer when fewer pages qualify.
+
+### Choose the related pages for one page
+
+<Steps>
+<Step title="Open Page settings" icon="settings">
+
+In the navigation sidebar, click the three-dot menu (⋮) next to the page, then select **Page settings**.
+
+</Step>
+
+<Step title="Add the links" icon="list">
+
+Under **Display options**, keep **Show related pages** on. In each row, search for a page or paste a URL in **Link**. **Title** is optional: it replaces the page's title in the list. Click **Add page** for another row, drag a row by its handle to change the order, or click the trash icon to remove it.
+
+</Step>
+
+<Step title="Save and publish" icon="rocket">
+
+Click **Save**, then publish your documentation.
+
+</Step>
+</Steps>
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797226839557-tkl3odrq3zj-related-pages-page-settings-framed.png?fm=auto&auto=compress%2Cformat" width="1128" height="1510" alt="Page settings, Display options, with Show related pages on and a list of five links, each with a Link and an optional Title, and an Add page button" caption="A page's own related pages in Page settings." style="width: 564px; height: auto; margin: 0 auto;" />
+
+A page's own list replaces the automatic picks on that page, in the order you set, and it shows in both modes. It holds up to the site's **Pages listed** number, so **Add page** turns off once the list is full. A link can be a page of your site, a heading on it such as `/authentication#api-keys`, or an `https://` address. A page the reader can't open, or one that no longer exists, is left out.
+
+### Hide related pages on one page
+
+In **Page settings > Display options**, turn off **Show related pages**, click **Save**, then publish. On a page with its own list, this also removes the list.
+
+### Set related pages in frontmatter
+
+A page's own list is the `related` field in its frontmatter. Each item is a page path from the root of your site, an `https://` address, or `Title: link` to set the text the link shows:
+
+```yaml
+---
+title: Webhooks guide
+related:
+  - /authentication
+  - /guides/webhooks#retries
+  - Try the sample components: /components
+  - OAuth 2.0 spec: https://oauth.net/2/
+---
+```
+
+Set `related: false` to hide the list on that page. See the [page configuration reference](/customize/page-configuration#properties).
+
+In `documentation.json`, the site setting is the `related-pages` object:
+
+```json
+{
+  "related-pages": {
+    "enabled": true,
+    "mode": "automatic",
+    "limit": 5
+  }
+}
+```
+
+See the [site configuration reference](/customize/site-configuration#related-pages-configuration).
+
+### Where the list appears
+
+The list appears on both templates and on phones. The Markdown version of each page, the address that [llms.txt](/seo-and-geo/llms-txt) links to, ends with the same list under a **Related pages** heading, so AI tools can follow it too. Pages opened in embedded docs don't show the list.
+
 ## Troubleshooting Navigation Issues
 
 **Missing pages**: Verify file paths match your MDX files (without `.mdx` extension)
@@ -242,6 +346,8 @@ Omit it, or set it to `true`, to wrap. See the [site configuration reference](/c
 **Unclear hierarchy**: Use more descriptive group and page names
 
 **Titles cut off on one line**: `sidebar.title-wrap` is set to `false`. Turn on **Wrap long titles** under **Site Config > Brand & Theme > Sidebar**, or remove the setting, and publish.
+
+**No related pages on a page**: Check that **Show related pages** is on under **Site Config > Brand & Theme > Related pages**. In **Manual** mode, only pages with their own list show one, and a page with `related: false` never shows one.
 
 ## What's Next
 

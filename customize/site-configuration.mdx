@@ -348,6 +348,22 @@ Control how long page titles and group labels fit in the sidebar of your publish
   When `true` or omitted, long page titles and group labels wrap onto as many lines as they need. When `false`, they stay on one line and are cut off with an ellipsis, and hovering an item shows its full title. Default: `true`. See [Navigation and Sidebar](/customize/navigation-and-sidebar#long-titles-in-the-sidebar) for details.
 </ParamField>
 
+### Math Configuration
+
+Render math written in LaTeX between dollar signs on your published site.
+
+```json
+{
+  "math": {
+    "latex": true
+  }
+}
+```
+
+<ParamField path="latex" param-type="boolean" required="false" deprecated="false" show-location="true">
+  When `true`, `$…$` in text and `$$…$$` on their own lines render as inline math and block math, and a dollar sign that is not math is written `\$`. Pairs of prices, such as `$20/month and $50/month`, stay text. When `false` or omitted, dollar signs are plain text. Default: `false`. Also set under **Site Config** → **Brand & Theme** → **Math**. See [Math Components](/components/math) for the syntax.
+</ParamField>
+
 ### Related Pages Configuration
 
 Show a list of related pages at the foot of each page, between the content and **Was this page helpful?**.
@@ -375,22 +391,6 @@ Show a list of related pages at the foot of each page, between the content and *
 </ParamField>
 
 Also set under **Site Config** → **Brand & Theme** → **Related pages**. A page sets its own list, or hides the list, with `related` in its [frontmatter](/customize/page-configuration#properties). See [Navigation and Sidebar](/customize/navigation-and-sidebar#related-pages) for details.
-
-### Math Configuration
-
-Render math written in LaTeX between dollar signs on your published site.
-
-```json
-{
-  "math": {
-    "latex": true
-  }
-}
-```
-
-<ParamField path="latex" param-type="boolean" required="false" deprecated="false" show-location="true">
-  When `true`, `$…$` in text and `$$…$$` on their own lines render as inline math and block math, and a dollar sign that is not math is written `\$`. Pairs of prices, such as `$20/month and $50/month`, stay text. When `false` or omitted, dollar signs are plain text. Default: `false`. Also set under **Site Config** → **Brand & Theme** → **Math**. See [Math Components](/components/math) for the syntax.
-</ParamField>
 
 ### Footer Configuration
 
@@ -808,7 +808,7 @@ You can nest multiple dimensions to create sophisticated organizational structur
 <Callout kind="note" collapsed="false">
   **Dimension Order Matters**: The order of nested dimensions affects user
   experience. Consider what users will select first. For example, `products →
-                  versions` works well when users first choose a product, then its version. Use
+                    versions` works well when users first choose a product, then its version. Use
   `versions → products` if version selection is more important for your use
   case.
 </Callout>
@@ -2083,4 +2083,3 @@ Full example with all features including dimensions, views, OpenAPI integration,
   }
 }
 ```
-

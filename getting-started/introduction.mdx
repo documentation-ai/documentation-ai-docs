@@ -5,10 +5,33 @@ description: >-
   tools through the MCP server, or let our AI agent keep every page current as
   your product changes.
 ---
-{/* The painted steps and the migration row are plain HTML, styled by
-  * styles/docs-home.css, so they render on the server with the rest of the
+{/* The painted band, the steps and the migration row are plain HTML, styled
+  * by styles/docs-home.css, so they render on the server with the rest of the
   * page. `dh-home` scopes those styles to this page. Text stays on the same
-  * line as its tag: MDX wraps text on a line of its own in a paragraph. */}
+  * line as its tag: MDX wraps text on a line of its own in a paragraph.
+  *
+  * The band is the website's product scene: a painting with a docs site drawn
+  * on it, and an Ask AI answer over the window's edge. Invented customer
+  * (acme), invented content. */}
+
+<div className="dh-painting dh-painting-hero dh-hero">
+<div className="dh-stage dh-stage-hero" aria-hidden="true">
+<div className="dh-glass dh-docs">
+<div className="dh-face">
+<div className="dh-docs-bar"><span className="dh-docs-logo"><i />Acme Docs</span><span className="dh-docs-search"><span>Search docs</span><span>⌘K</span></span><span className="dh-docs-ask">Ask AI</span></div>
+
+<div className="dh-docs-body">
+<div className="dh-docs-side"><span className="dh-docs-group">Get started</span><span>Introduction</span><span className="dh-docs-on">Quickstart</span><span>Authentication</span><span className="dh-docs-group">Guides</span><span>Webhooks</span><span>API keys</span><span>Rate limits</span></div>
+<div className="dh-docs-main"><span className="dh-docs-crumb">Guides / Get started</span><span className="dh-docs-title">Quickstart</span><i className="dh-docs-line" /><i className="dh-docs-line" /><i className="dh-docs-line" /><span className="dh-docs-code">$ npm i @acme/sdk<br />$ acme login --org acme</span></div>
+</div>
+</div>
+</div>
+
+<div className="dh-glass dh-glass-sm dh-answer">
+<div className="dh-face"><span className="dh-answer-q">How do I rotate an API key?</span><span className="dh-answer-a">Open <b>Settings → API keys</b>, create a new key, then revoke the old one. The old key stops working after 24 hours.</span><span className="dh-answer-src"><i />Sources: API keys, Authentication</span></div>
+</div>
+</div>
+</div>
 
 ## Start here
 
@@ -18,7 +41,7 @@ From an empty documentation to docs that stay current.&#x20;
 <ol className="dh-steps">
 <li>
 <a className="dh-step" href="/docs/getting-started/quickstart">
-<div className="dh-painting dh-painting-sunrise">
+<div className="dh-step-head">
 <span className="dh-step-n">01</span>
 <span className="dh-step-title">Set up your docs</span>
 </div>
@@ -32,7 +55,7 @@ From an empty documentation to docs that stay current.&#x20;
 
 <li>
 <a className="dh-step" href="/docs/getting-started/core-concepts">
-<div className="dh-painting dh-painting-valley">
+<div className="dh-step-head">
 <span className="dh-step-n">02</span>
 <span className="dh-step-title">Learn the core concepts</span>
 </div>
@@ -46,7 +69,7 @@ From an empty documentation to docs that stay current.&#x20;
 
 <li>
 <a className="dh-step" href="/docs/customize/custom-domain">
-<div className="dh-painting dh-painting-sunset">
+<div className="dh-step-head">
 <span className="dh-step-n">03</span>
 <span className="dh-step-title">Go live on your domain</span>
 </div>
@@ -60,7 +83,7 @@ From an empty documentation to docs that stay current.&#x20;
 
 <li>
 <a className="dh-step" href="/docs/ai/automations">
-<div className="dh-painting dh-painting-night">
+<div className="dh-step-head">
 <span className="dh-step-n">04</span>
 <span className="dh-step-title">Keep docs up to date</span>
 </div>

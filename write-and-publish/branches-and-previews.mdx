@@ -44,7 +44,7 @@ A few terms appear throughout the editor and branch menu.
 
 ## How branches work in Documentation.AI
 
-You manage branches from the branch selector in the editor top bar. From that menu, you can search for branches, refresh the list, switch branches, create branches, and delete eligible branches.
+You manage branches from the branch selector in the editor top bar. From that menu, you can search for branches, refresh the list, switch branches, create branches, and delete eligible branches. **Manage branches** at the bottom of the menu lists your branches with who changed each one last, so you can decide which to keep and delete several at once.
 
 When you create a branch, you choose which existing branch to create it from. After creation, the editor automatically switches you into the new branch so you can keep working without an extra step.
 
@@ -202,6 +202,62 @@ Once your branch looks correct, choose the action that matches how your team shi
   </Step>
 </Steps>
 
+## Manage and delete branches
+
+Merged and abandoned branches pile up over time. **Manage branches** lists your branches in a table, so you can see which ones are still in use, open one, or delete several at once.
+
+<Steps>
+  <Step title="Open Manage branches" icon="git-branch" title-type="p">
+    Open the branch selector in the editor top bar, then choose **Manage branches** at the bottom of the menu.
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796379025457-wcpfdml6du-branch-menu-manage-branches-framed.png?fm=auto&auto=compress%2Cformat" width="856" height="980" alt="Branch menu in the editor top bar, with Manage branches at the bottom" caption="Manage branches at the bottom of the branch menu" />
+
+    The **Branches** dialog shows the Live branch on top and every other branch below it, newest changes first, 20 per page. If your repository has more than 300 branches, the dialog shows the 300 with the newest changes and says so under its title.
+  </Step>
+
+  <Step title="Decide which branches to keep" icon="filter" title-type="p">
+    Each row tells you how current a branch is:
+
+    - **Updated**: who changed the branch last, and when.
+
+    - **Behind | Ahead**: how many changes on Live the branch doesn't have, and how many changes on the branch aren't on Live yet. This column is not shown for GitLab repositories.
+
+    - **Pull request**: the branch's latest pull request, and whether it is open, merged, or closed.
+
+    - **Preview**: a link to the branch's preview site when it is ready, or whether its last build is still running or failed.
+
+    Type in **Search branches** to find a branch by name. Narrow the list with **Type** (branches made by people, Agent chats, automations, or link checks), **Person**, and **Last updated**, and change the order with **Sort**.
+
+    Click a branch to open it in the editor.
+  </Step>
+
+  <Step title="Select the branches to delete" icon="list-checks" title-type="p">
+    Click the delete icon at the end of a branch's row. That branch is selected, and checkboxes appear so you can tick more.
+
+    You can delete up to 15 branches at a time. The checkbox in the table header selects the branches on the page, up to that limit. **Select all** in the selection bar selects every branch that matches your search and filters, and appears only when they fit within the limit.
+  </Step>
+
+  <Step title="Delete them" icon="trash-2" title-type="p">
+    Choose **Delete** in the selection bar, then confirm.
+
+    The confirmation warns you when a selected branch has an open pull request, changes that aren't on Live yet, or unsaved changes, which are lost. Each deleted branch's preview site is taken down. Deleting can't be undone.
+  </Step>
+</Steps>
+
+Some branches can't be deleted from the dialog. Hover over the delete icon to see why:
+
+- **The Live branch.** It has no delete icon, because your live site is built from it.
+
+- **The branch open in the editor.** Switch to another branch first.
+
+- **A branch whose preview is still being built.** You can delete it once the build finishes.
+
+If some branches can't be deleted, a message gives the reason, and those branches stay selected so you can try again.
+
+<Callout kind="info" collapsed="false">
+  The delete icons appear only for members whose role can edit content, the same members who can delete a branch from the branch menu.
+</Callout>
+
 ## Change the live branch
 
 You can change which branch acts as the Live branch when your team's default publishing branch changes.
@@ -251,6 +307,8 @@ This setting lives in Git Settings, not in the branch menu in the editor.
     You cannot delete the Live branch from the branch menu.
 
     You also cannot delete the branch you are currently on. Switch to another branch first if you need to delete an older working branch.
+
+    A branch whose preview is still being built cannot be deleted either. Wait for the build to finish, then delete it.
   </Expandable>
 
   <Expandable title="Use pull requests when your process requires external review" default-open="false">
@@ -268,6 +326,6 @@ This setting lives in Git Settings, not in the branch menu in the editor.
 
 ## Summary
 
-Branches give you a safer way to work than editing directly on the Live branch. You can create a branch from the editor top bar, choose whether to carry local unsaved changes, review a preview site when available, and then merge to Live, publish from Live, or create a pull request.
+Branches give you a safer way to work than editing directly on the Live branch. You can create a branch from the editor top bar, choose whether to carry local unsaved changes, review a preview site when available, and then merge to Live, publish from Live, or create a pull request. When branches are no longer needed, delete them together from **Manage branches**.
 
 For file-based Git workflows, see the [Code Editor](/write-and-publish/code-editor). To change which branch is treated as Live, update the Live branch setting in **Settings → Git Settings**.

@@ -309,6 +309,10 @@
                 "title": "Helpful Prompts",
                 "path": "write-and-publish/prompts",
                 "icon": "check-circle"
+              },
+              {
+                "title": "Search Indexing",
+                "path": "write-and-publish/search-indexing"
               }
             ]
           },

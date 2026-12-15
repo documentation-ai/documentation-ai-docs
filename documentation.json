@@ -180,6 +180,10 @@
                     "icon": "star"
                   },
                   {
+                    "title": "Tooltip",
+                    "path": "components/tooltip"
+                  },
+                  {
                     "title": "Code and Groups",
                     "path": "components/code-blocks-and-groups",
                     "icon": "code"
@@ -305,6 +309,10 @@
                 "title": "Helpful Prompts",
                 "path": "write-and-publish/prompts",
                 "icon": "check-circle"
+              },
+              {
+                "title": "Search Indexing",
+                "path": "write-and-publish/search-indexing"
               }
             ]
           },
@@ -527,6 +535,16 @@
                 "icon": "file-code"
               },
               {
+                "title": "AsyncAPI",
+                "path": "api-documentation-and-playground/asyncapi",
+                "icon": "radio"
+              },
+              {
+                "title": "GraphQL",
+                "path": "api-documentation-and-playground/graphql",
+                "icon": "share-2"
+              },
+              {
                 "title": "Organize API Reference",
                 "path": "api-documentation-and-playground/organize-api-reference",
                 "icon": "folder-open"
@@ -624,6 +642,11 @@
                 "title": "External Sources",
                 "path": "ai/external-sources",
                 "icon": "external-link"
+              },
+              {
+                "title": "Assistant Skills",
+                "path": "ai/assistant-skills",
+                "icon": "book-marked"
               },
               {
                 "group": "MCP Servers",
@@ -971,6 +994,10 @@
     }
   },
   "redirects": [
+    {
+      "source": "/api-documentation-and-playground/graphql-support",
+      "destination": "/api-documentation-and-playground/graphql"
+    },
     {
       "source": "/ai/assistant-api-reference",
       "destination": "/api-reference/assistant-api/overview"

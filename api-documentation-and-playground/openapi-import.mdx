@@ -11,18 +11,13 @@ Import OpenAPI 3.0+ specifications to automatically generate comprehensive API d
 Use OpenAPI import when you have:
 
 - Existing OpenAPI specifications (JSON or YAML format)
-
 - APIs with multiple endpoints requiring documentation
-
 - Need for automatically generated parameter documentation
-
 - Requirements for interactive API testing capabilities
 
 <Callout kind="alert" collapsed="false">
   Only OpenAPI 3.0+ specs are supported. Upgrade any OpenAPI 2.0/Swagger files before importing.
 </Callout>
-
-
 
 ## Basic Setup
 
@@ -31,10 +26,10 @@ Use OpenAPI import when you have:
 Place your OpenAPI specification file in the `api-reference` folder within your documentation project:
 
 <Callout kind="info" collapsed="false">
-  All OpenAPI specification files must be placed in the `api-reference` folder. When you add OpenAPI specs via the dashboard (Editor > OpenAPI Specs tab or Navigation section), this folder structure is created automatically.
+  All OpenAPI specification files must be placed in the `api-reference` folder. When you add a spec in the dashboard (the editor's API Reference tab or a group's + menu in the Navigation tab), this folder is created automatically.
 </Callout>
 
-```
+```typescript
 your-docs/
 ├── api-reference/
 │   └── openapi.yaml    # Your OpenAPI spec
@@ -68,11 +63,11 @@ Add the `openapi` property to a group in your `documentation.json`:
 
 **Group-level OpenAPI Properties:**
 
-<ParamField path="openapi" param-type="string" required="true" deprecated="false">
+<ParamField path="openapi" param-type="string" required="true" deprecated="false" show-location="true">
   Relative path to your OpenAPI specification file in the `api-reference` folder. Supports `.json`, `.yaml`, and `.yml` formats.
 </ParamField>
 
-<ParamField path="hidden-apis" param-type="array" required="false" deprecated="false">
+<ParamField path="hidden-apis" param-type="array" required="false" deprecated="false" show-location="true">
   Array of endpoint identifiers to exclude from automatic generation. Each entry must use the exact format `"METHOD /path"` (for example, `"DELETE /users/{id}"`). The method must be uppercase.
 </ParamField>
 
@@ -127,7 +122,7 @@ Hosted specs work differently from uploaded specs in a few ways:
 
 Documentation.AI accepts OpenAPI specifications in multiple formats:
 
-<CodeGroup show-lines="true" tabs={[]}>
+<CodeGroup show-lines="true">
   ```yaml
   openapi: 3.0.3
   info:
@@ -169,7 +164,7 @@ Documentation.AI accepts OpenAPI specifications in multiple formats:
 
 Structure your OpenAPI files within the `api-reference` folder:
 
-```
+```typescript
 docs/
 ├── api-reference/
 │   ├── openapi.yaml           # Main API specification
@@ -188,11 +183,8 @@ docs/
 Documentation.AI automatically generates MDX files for each endpoint:
 
 - **Path-based naming**: `/users/{id}` becomes `users-id.mdx`
-
 - **Method inclusion**: Separate pages for each HTTP method
-
 - **Parameter documentation**: Automatic `ParamField` generation
-
 - **Response examples**: Interactive response samples
 
 ### Generated File Structure
@@ -322,11 +314,11 @@ Add the `openapi` property to a page with the format `"filepath METHOD /endpoint
 
 **Page-level OpenAPI Properties:**
 
-<ParamField path="openapi" param-type="string" required="false" deprecated="false">
+<ParamField path="openapi" param-type="string" required="false" deprecated="false" show-location="true">
   Connects a specific OpenAPI endpoint to this page. Format: `"filepath METHOD /endpoint"` (for example, `"api-reference/openapi.yaml GET /users/{id}"`). The method must be uppercase.
 </ParamField>
 
-<ParamField path="openapi-mode" param-type="string" required="false" deprecated="false">
+<ParamField path="openapi-mode" param-type="string" required="false" deprecated="false" show-location="true">
   Controls how much content is injected into your page. Values: `"auto"` (default) injects full documentation including parameters and descriptions. `"custom"` injects only the playground component, request examples, and response examples.
 </ParamField>
 
@@ -395,19 +387,19 @@ Hide an endpoint from automatic generation and create a custom page for it:
 
 Documentation.AI supports all OpenAPI 3.0 security schemes:
 
-<ParamField path="apiKey" param-type="object" required="false" deprecated="false">
+<ParamField path="apiKey" param-type="object" required="false" deprecated="false" show-location="true">
   API key authentication in headers, query, or cookies.
 </ParamField>
 
-<ParamField path="http" param-type="object" required="false" deprecated="false">
+<ParamField path="http" param-type="object" required="false" deprecated="false" show-location="true">
   HTTP authentication including Basic and Bearer token schemes.
 </ParamField>
 
-<ParamField path="oauth2" param-type="object" required="false" deprecated="false">
+<ParamField path="oauth2" param-type="object" required="false" deprecated="false" show-location="true">
   OAuth 2.0 flows with automatic authorization URL generation.
 </ParamField>
 
-<ParamField path="openIdConnect" param-type="object" required="false" deprecated="false">
+<ParamField path="openIdConnect" param-type="object" required="false" deprecated="false" show-location="true">
   OpenID Connect discovery with automatic configuration.
 </ParamField>
 
@@ -416,11 +408,8 @@ Documentation.AI supports all OpenAPI 3.0 security schemes:
 All OpenAPI parameter types generate appropriate `ParamField` components:
 
 - **Path parameters**: `<ParamField path="...">` with location badges
-
 - **Query parameters**: `<ParamField query="...">` with validation
-
 - **Headers**: `<ParamField header="...">` with optional indicators
-
 - **Request body**: `<ParamField body="...">` with schema validation
 
 ### Response Documentation
@@ -428,9 +417,7 @@ All OpenAPI parameter types generate appropriate `ParamField` components:
 Multiple response formats automatically generate tabbed examples:
 
 - **Status codes**: Separate tabs for 200, 400, 500 responses
-
 - **Content types**: JSON, XML, plain text examples
-
 - **Error responses**: Detailed error schema documentation
 
 ## API reference badges
@@ -506,15 +493,15 @@ Parameter badges show after **Required** and **Deprecated**.
 
 ### Badge fields
 
-<ParamField body="name" param-type="string" required="true" show-location="false">
+<ParamField body="name" param-type="string" required="true" deprecated="false" show-location="false">
   The text of the badge.
 </ParamField>
 
-<ParamField body="color" param-type="string" required="false" show-location="false">
+<ParamField body="color" param-type="string" required="false" deprecated="false" show-location="false">
   `red`, `orange`, `green`, `blue` or `grey`, or a hex value, quoted in YAML (`color: "#7c3aed"`) so it is not read as a comment. Redocly's color names work too, for example `carrot` and `sky`. Defaults to `grey`. A color we do not know shows as grey.
 </ParamField>
 
-<ParamField body="position" param-type="string" required="false" show-location="false" enum="before,after">
+<ParamField body="position" param-type="string" required="false" deprecated="false" show-location="false" enum="before,after">
   Whether the badge sits before or after the title or name. Defaults to `after`.
 </ParamField>
 
@@ -597,9 +584,7 @@ Document microservices with separate OpenAPI specifications:
 ### File Path Resolution
 
 - Use relative paths from your documentation root
-
 - Ensure OpenAPI files are committed to your repository
-
 - Verify file extensions match the content format (.yaml for YAML, .json for JSON)
 
 ### Validation Requirements
@@ -607,9 +592,7 @@ Document microservices with separate OpenAPI specifications:
 Your OpenAPI specification must include:
 
 - Valid `openapi` version (3.0.0 or higher)
-
 - `info` object with title and version
-
 - At least one path with one operation
-
 - Response definitions for all operations
+

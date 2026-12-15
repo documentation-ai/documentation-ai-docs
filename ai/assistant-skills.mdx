@@ -1,0 +1,144 @@
+---
+title: Assistant Skills
+description: >-
+  Give the AI Assistant guidance for one topic, such as refunds or API errors,
+  that it loads only when a reader's question matches.
+---
+## Guide the assistant on specific topics
+
+[Custom instructions](/ai/ai-assistant#conversation-behavior) apply to every answer. A skill is guidance for one topic, such as refund requests, API errors or a migration policy. The AI Assistant loads a skill only when a reader's question matches it, and follows it while it answers from your documentation.
+
+For example, a `refund-requests` skill can tell the assistant to ask for the order number first and to send readers to the Billing page when a refund is late. A question about installing your SDK loads no skill and gets the usual answer.
+
+## Prerequisites
+
+<Callout kind="alert" collapsed="false">
+  You need a **Standard** plan or higher to use skills.
+</Callout>
+
+## How it works
+
+Each skill has three parts:
+
+- **Name**: identifies the skill, such as `refund-requests`.
+- **Description**: says when to use the skill. On every question, the assistant reads each skill's description to decide which skills match.
+- **Instructions**: what the assistant should do or say when the skill matches. Markdown is supported.
+
+When a question matches a description, the assistant loads that skill's instructions before it answers. It loads only the skills the question needs: a question that touches two topics can load two skills, and a question that matches no description loads none.
+
+While skills load, readers see a **Thinking** step in the assistant. Skills loaded one after another share one **Thinking** step. The step doesn't name the skill, and the instructions are never sent to the reader's browser.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797253791960-7oy2pkly3al-assistant-skills-thinking.png?fm=auto&auto=compress%2Cformat" width="516" height="841" alt="AI Assistant panel on a docs site answering a question about a late refund and an unshipped order, with one Thinking step, two documentation searches and an answer that asks for the order numbers" caption="A question about a late refund and an unshipped order. The skills it loads show as one Thinking step." style="width: 380px; height: auto; margin: 0 auto;" />
+
+Skills apply wherever the AI Assistant answers: on your docs site, in [Embedded Docs](/embedded-docs/overview) and through the [Assistant API](/ai/assistant-api). The [Reader MCP Server](/ai/reader-mcp-server) and the [AI Documentation Agent](/ai/ai-documentation-agent) do not use them.
+
+<Callout kind="warning" collapsed="false">
+  Any reader's question can load any skill, including questions from readers who cannot open protected pages. Keep private details out of skills.
+</Callout>
+
+## Add a skill
+
+<Steps>
+  <Step title="Open Skills" icon="home" title-type="p">
+    In the dashboard, go to **Settings** → **AI Assistant** → **Skills**.
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797253788104-h7d6j26avf-assistant-skills-list.png?fm=auto&auto=compress%2Cformat" width="940" height="424" alt="Skills section in the dashboard listing two skills, refund-requests and shipping-times, each with its description and Edit and Delete buttons, and an Add skill button" caption="The Skills section with two skills." />
+  </Step>
+
+  <Step title="Start a new skill" icon="plus" title-type="p">
+    Click **Add skill**.
+  </Step>
+
+  <Step title="Name the skill" icon="tag" title-type="p">
+    Enter a name of lowercase letters, digits and hyphens, such as `refund-requests`. The name is also the skill's folder name, so it can't be changed later.
+  </Step>
+
+  <Step title="Write, upload or paste the skill" icon="square-pen" title-type="p">
+    Choose a tab:
+
+    - **Write**: fill in the **Description** and the **Instructions**.
+    - **Upload**: choose a `.md` [skill file](#skill-files) of up to 1 MB.
+    - **Paste**: paste the contents of a skill file.
+
+    When you upload or paste a file and the **Name** field is empty, the name is filled in from the file.
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797253784345-8qzcn4nji6-assistant-skills-add-skill.png?fm=auto&auto=compress%2Cformat" width="674" height="705" alt="Add skill dialog on the Write tab, with the name api-errors, a description of when to use the skill, and instructions to ask for the request ID" caption="Add skill on the Write tab. The name comes first." style="width: 520px; height: auto; margin: 0 auto;" />
+  </Step>
+
+  <Step title="Save and publish" icon="check-circle" title-type="p">
+    Click **Add skill**. The skill is saved to your live branch, and the assistant starts using it after your next publish.
+  </Step>
+</Steps>
+
+## Edit a skill
+
+Click **Edit** on a skill's row to change its description or instructions, then click **Save**. The name stays the same. The assistant uses the new version after your next publish.
+
+## Delete a skill
+
+Click **Delete** on a skill's row and confirm. The skill is removed from your live branch, and the assistant stops using it after your next publish.
+
+## Write a skill that matches
+
+- **One topic per skill.** Several narrow skills match more reliably than one broad skill.
+- **Keep descriptions specific.** Each skill a question loads makes the answer a little slower, so a description should match only the questions its skill covers.
+- **Say when to use it.** Start the description with the topic, then name the questions it covers: "Refund requests. Use when a reader asks how to get a refund, why one has not arrived, or how long it takes."
+- **Write instructions as rules or steps.** Say what to ask for, what to tell the reader and what never to promise.
+- **Keep facts on your pages.** Answers cite your documentation, not skills. Put facts that readers may want to check on a page, so answers can link to it.
+
+## Skill files
+
+Skills are files in your documentation's Git repository, in a `.documentation-ai/skills/assistant/` folder next to your `documentation.json`. Each skill is a folder named after the skill, with one `SKILL.md` file inside, as in the [Agent Skills](https://agentskills.io/specification) format:
+
+```text
+.documentation-ai/
+  skills/
+    assistant/
+      refund-requests/
+        SKILL.md
+      shipping-times/
+        SKILL.md
+```
+
+A skill file starts with frontmatter that holds the skill's `name` and `description`. The `name` must match the folder name. The instructions follow the frontmatter:
+
+```md
+---
+name: refund-requests
+description: Refund requests. Use when a reader asks how to get a refund, why one has not arrived, or how long it takes.
+---
+
+Ask for the order number first.
+
+Refunds go back to the original payment method within 5 to 10 business days. If more than 10 business days have passed, point the reader to the Billing page and suggest contacting support with the order number.
+
+Never promise a refund for orders older than 30 days.
+```
+
+The dashboard reads and writes these same files on your live branch, so you can also add, edit or delete skills in your repository. They go live with the next deployment either way.
+
+When a deployment can't use a skill file, its logs show an **Assistant skills** line that lists each file and the reason, such as a folder with no `SKILL.md`, a `name` that doesn't match its folder, or a file with no description.
+
+## Limits
+
+| Limit                        | Value                                                        |
+| ---------------------------- | ------------------------------------------------------------ |
+| Skills per site              | 10                                                           |
+| Name                         | Up to 64 characters: lowercase letters, digits and hyphens  |
+| Description                  | Up to 1,024 characters                                       |
+| Instructions                 | Up to 24,000 characters, about 6,000 tokens                 |
+| Skill file upload            | Up to 1 MB                                                   |
+
+<Callout kind="info" collapsed="false">
+  A skill file edited in your repository can go past these limits. The assistant then reads the first 24,000 characters of its instructions, and a site with more than 10 skills uses the first 10 by folder name. The deployment's logs name each file that was cut or not used.
+</Callout>
+
+<Columns cols="2">
+  <Card title="Learn about the AI Assistant" href="/ai/ai-assistant" icon="book-open" cta="Read more" horizontal="false">
+    Understand how the assistant answers questions with citations and follow-up prompts.
+  </Card>
+
+  <Card title="External Sources" href="/ai/external-sources" icon="external-link" cta="Read more" horizontal="false">
+    Let the assistant answer from your PDFs and websites alongside your documentation.
+  </Card>
+</Columns>

@@ -296,6 +296,11 @@
                 "icon": "file-down"
               },
               {
+                "title": "AI agent guide",
+                "path": "write-and-publish/ai-agent-guide",
+                "icon": "bot-message-square"
+              },
+              {
                 "title": "Using Cursor",
                 "path": "write-and-publish/cursor",
                 "icon": "lucide-text-cursor"

@@ -1,0 +1,155 @@
+---
+title: AI agent guide
+description: >-
+  What an AI agent needs to work on a Documentation.AI project: how projects
+  work, how to write pages, every component and documentation.json setting,
+  how to bring in existing docs, and every feature. Every project's AGENTS.md
+  points here.
+---
+{/* Every customer's AGENTS.md links to this page's address: https://documentation.ai/docs/write-and-publish/ai-agent-guide.md. Never move or rename this page; if you must, add a redirect from the old path in documentation.json. */}
+<Callout kind="info" collapsed="false">
+  **This page is written for AI agents.** Every new project's `AGENTS.md` tells agents to read it before their first task, so it always describes the platform as it is now. To give agents your own rules, fill in your repository's `AGENTS.md`: see [AGENTS.md](/write-and-publish/code-editor#agentsmd).
+</Callout>
+
+Read this page as Markdown at `https://documentation.ai/docs/write-and-publish/ai-agent-guide.md`. Links on it are relative to `https://documentation.ai/docs`: add `.md` to any of them to read that page as Markdown.
+
+## Tools for AI agents
+
+- **Authoring MCP Server**: `https://api.documentation.ai/mcp`. It reads, edits and publishes a project: pages, `documentation.json`, media, branches, banners and deployments. Add it to your AI tool and sign in once in the browser; the same screen creates an account. Its `get_component_reference` and `get_config_reference` tools return the current syntax for components and for `documentation.json`. Every tool is listed in [Authoring MCP Server](/ai/authoring-mcp-server).
+- **Documentation.AI docs**: the Reader MCP Server `https://documentation.ai/docs/_mcp` searches and reads the platform's documentation. The page index is `https://documentation.ai/docs/llms.txt`, and any docs page is available as Markdown by adding `.md` to its address.
+- **Connecting an AI tool for the first time**: follow [Set up with an AI agent](/setup).
+
+## How a project works
+
+- Pages are `.mdx` files. Navigation, branding and site settings live in `documentation.json` at the root.
+- A page is published only when its path is in the `navigation` of `documentation.json`. Any other file is never published, `AGENTS.md` included. Navigation paths leave out `.mdx`: `guides/setup` is `guides/setup.mdx`.
+- Reusable content lives in `snippets/` and is imported into pages. Snippets are never pages of their own.
+- An OpenAPI spec (`.yaml` or `.json`) generates API reference pages from the `openapi` key of a navigation group.
+- Images, videos and files are not committed. Upload them to the project's media library in the dashboard, or with the Authoring MCP Server's `import_media` and `request_upload` tools, and use their CDN addresses (`https://blob-cdn.documentation.ai/...`).
+- When Linting is on, it checks the pages each deployment changes. Its configuration is `.vale.ini` at the root, with the words to accept and reject in `accept.txt` and `reject.txt`.
+
+### How changes go live
+
+All three ways deploy the same site:
+
+- **Web Editor**: edit in the dashboard, then publish.
+- **Authoring MCP Server**: edit with its tools, review with `list_changes` and `diff_page`, then call `publish`.
+- **Git**: with GitHub or GitLab connected, a push to the deployment branch (the **Live** branch) deploys the site. Every other branch gets its own preview site, and pull requests get a preview build.
+
+## Writing pages
+
+- Start every page with YAML frontmatter. `title` is required. Add a `description` too: search engines, link previews and llms.txt use it. Optional keys: `metaTitle`, `metaDescription`, `ogImage`, `canonical`, `noindex`, `badges`, `badgesBefore`, `lang`, `hreflang` and `jsonld`.
+- Don't add an H1: the page title comes from the frontmatter. Start sections at `##`.
+- Link to other pages with absolute paths from the root, without `.mdx`: `[Quickstart](/quickstart)`.
+- Component attributes are kebab-case with string values in double quotes, such as `default-open="false"`.
+- Never self-close container components: Callout, Card, Columns, Tabs, Tab, Steps, Step, Expandable, ExpandableGroup, CodeGroup and Update.
+- Leave a blank line around Markdown inside a component.
+- In prose, wrap `{`, `}`, `<` and `>` in backticks. Outside code they are read as MDX and can break the page.
+- Icons are Lucide names such as `rocket` or `book`, or a name with its library such as `fa-brands:github` or `tabler:rocket`.
+- Math (`$...$` inline, `$$` lines for a block) renders only when `documentation.json` sets `"math": { "latex": true }`.
+
+## Components
+
+| Component | Use it for | Main attributes |
+| --- | --- | --- |
+| Callout | Notes, tips and warnings | `kind` (info, tip, success, alert, danger), `collapsed` |
+| Card | A linked card | `title`, `href`, `icon`, `image`, `cta`, `horizontal` |
+| Columns | A grid of cards or content | `cols` (1 to 5) |
+| Tabs and Tab | Content in tabs | Tab: `title`, `icon` |
+| Steps and Step | Numbered steps | Step: `title`, `icon`, `title-type` |
+| Expandable and ExpandableGroup | Collapsible sections | `title`, `default-open`, `title-type` |
+| CodeGroup | The same code in several languages, as tabs | `tabs`, `show-lines` |
+| Code blocks | Fenced code | `title`, `icon`, `highlight`, `focus`, `show-lines`, `wrap`, `expandable`, `nocopy`; mark diff lines with `// [!code ++]` and `// [!code --]` |
+| Image | Images with zoom | `src`, `alt`, `width`, `height`, `caption` |
+| Video and Iframe | Embedded videos and pages | `src`, `render-type` (iframe or video), `title` |
+| Icon | An icon inside text | `icon`, `size`, `color` |
+| Tooltip | A definition shown on hover | `tip`, `headline`, `cta`, `href` |
+| Mermaid diagrams | Flowcharts and diagrams | a fenced code block tagged `mermaid` |
+| Inline math and Block math | Math | `$...$` and `$$` lines |
+| ParamField and ResponseField | API parameters and response fields | one of `path`, `query`, `header` or `body`, then `param-type`; `name` and `field-type`; `required`, `enum`, `badges` |
+| Request and Response | API request and response examples in tabs | `tabs`, `default-tab` |
+| AuthParams and BodyParams | Authentication and request bodies, usually generated from an OpenAPI spec | `schemes`; ContentType `type` |
+| Update | Changelog entries | `label`, `description`, `tags` |
+| Board | A kanban board, for a roadmap | BoardColumn and BoardCard |
+| CollectionList and CollectionContent | Lists of the pages under a navigation item | `node`, `layout` |
+| Script and SVG | A script for one page; an SVG file drawn inline | `src` |
+| Snippets | Shared content | `import Name from "/snippets/name.mdx"`, then the tag `Name` |
+
+Use only Documentation.AI components. For the current list, the full syntax and examples, call `get_component_reference` or read [Components](/components/components).
+
+## documentation.json
+
+`navigation` holds the site's structure. It can start with products, versions or languages, then tabs, dropdowns, groups and pages, and each container holds one kind of child. A page item has a `title`, a `path` and an `icon`, and can set `badge`, `show-sidebar`, `show-toc`, `show-parent-label` and `content-width`. A group with `openapi` generates a page for each endpoint of a spec, and `hidden-apis` leaves endpoints out. A page with `openapi` set to a spec, a method and a path, plus `openapi-mode`, shows that endpoint on a page you write.
+
+The other top-level keys:
+
+| Key | What it sets |
+| --- | --- |
+| `name`, `logo`, `logo-light`, `logo-dark`, `logo-small-light`, `logo-small-dark`, `logo-href`, `favicon` | The site name and logos |
+| `template`, `theme`, `colors`, `fonts`, `background`, `appearance` | The look: template, colours, fonts, page background, and the theme readers start in |
+| `navbar`, `footer`, `sidebar`, `global` | Header buttons and links, footer links, sidebar display, and links shown on every page |
+| `initialRoute` | The page opened at the site's root |
+| `icons` | The icon library for bare icon names |
+| `math` | Math rendering (`latex`) |
+| `seo` | Search engines and AI agents: robots, sitemap, `llms-txt:enabled`, `llms-full-txt:enabled`, `skill-md:enabled`, the default description and image, and the language |
+| `ai` | The AI Assistant (`ai-assistant:enabled` and how it shows) and the `page-actions` on each page |
+| `search` | How many results the AI Assistant retrieves per question, and whether it answers only from the reader's current product, version and language |
+| `feedback` | Page reactions, the survey after them, and a link to raise a GitHub issue |
+| `api` | The API playground |
+| `related-pages` | The related pages listed at the foot of each page |
+| `redirects` | Redirects, each with a `source` and a `destination`; `:name` and `:name*` match parts of a path |
+| `integrations` | Analytics tools, Intercom and Crisp chat, and cookie consent (`cookies`) |
+| `customCss`, `scripts` | Site-wide CSS and JavaScript files |
+| `auth` | Who can read the site. It is set in the dashboard, never by hand |
+| `url` | The canonical site address |
+
+Keys with a colon, such as `llms-txt:enabled` and `ai-assistant:enabled`, are single keys. Write them exactly as shown, never as nested objects:
+
+```json
+{
+  "seo": { "llms-txt:enabled": true, "llms-full-txt:enabled": true, "skill-md:enabled": true },
+  "ai": { "ai-assistant:enabled": true, "page-actions": ["copy", "view", "claude", "chatgpt"] },
+  "redirects": [{ "source": "/old-page", "destination": "/new-page" }]
+}
+```
+
+The `page-actions` values are `copy` (Copy page), `view` (View as Markdown), `claude`, `chatgpt`, `perplexity` and `grok` (Open in Claude, ChatGPT, Perplexity or Grok), and `mcp` (Copy MCP server URL).
+
+Banners and Linting are not in `documentation.json`: banners are set in the dashboard or with the Authoring MCP Server's banner tools, and Linting is turned on in the dashboard. For every key and value, call `get_config_reference` or read [Site Configuration](/customize/site-configuration).
+
+## Bringing in existing docs
+
+To move docs from another platform into a project, use one of two ways. Both copy pages word for word, rebuild the sidebar, keep page addresses (with redirects where one changes), move images into the media library, and change the live site only when the result is merged.
+
+- **In the dashboard**: **Migrate your existing docs** takes a link to the docs, a GitHub or GitLab repository, or a ZIP, and the AI Agent brings them in.
+- **From Claude Code or Codex**: install the migrator plugin, as [Install the migrator](/migrations/install) shows, then describe the migration. It stops at each decision for the person to choose.
+
+Supported: Mintlify, GitBook, ReadMe, Document360, Docusaurus, Nextra, Fern, and any other live site or Markdown folder. Migrate only a site the person owns or has permission to copy. See the [migration overview](/migrations/overview), the [install steps](/migrations/install) and the [migration checklist](/migrations/migration-checklist).
+
+## What Documentation.AI does
+
+Each feature links to its docs page. Read the page before you use a feature. To start, read the [introduction](/getting-started/introduction), the [core concepts](/getting-started/core-concepts) and the [quickstart](/getting-started/quickstart).
+
+- **Write and publish**: the [Web Editor](/write-and-publish/web-editor) with [real-time collaboration](/write-and-publish/collaboration), the [Code Editor](/write-and-publish/code-editor) workflow through Git, [reusable snippets](/write-and-publish/snippets), [branches and previews](/write-and-publish/branches-and-previews), [review and approval](/write-and-publish/review-and-approval-workflow), [Linting](/write-and-publish/linting), the [media library](/write-and-publish/media-library), [PDF export](/write-and-publish/pdf-export), [team roles](/account-and-billing/team-management) and [audit logs](/account-and-billing/audit-logs).
+- **Organize**: [products, versions and languages](/organize/dimensions), [localization](/organize/localization), [views](/organize/views), [groups](/organize/groups) and [pages](/organize/pages).
+- **Customize**: [colors and typography](/customize/colors-and-typography), [navigation and sidebar](/customize/navigation-and-sidebar), [header and navbar](/customize/header-and-navbar), [banners](/customize/banners), [branding](/customize/branding), [footer](/customize/footer), [templates](/customize/templates), [icons](/customize/icons), [page configuration](/customize/page-configuration), [custom CSS](/customize/custom-css), [custom scripts](/customize/custom-scripts) and [cookie consent](/customize/cookie-consent).
+- **Hosting and access**: a [custom domain](/customize/custom-domain), a [subpath](/customize/custom-subpath/overview) such as `example.com/docs`, [redirects](/customize/redirects-and-rewrites), and [access control](/customize/access-control/overview) with a password, Documentation.AI sign-in, email verification, JWT or OAuth.
+- **SEO and GEO**: [metadata](/seo-and-geo/metadata), [robots.txt](/seo-and-geo/robots-txt), [llms.txt](/seo-and-geo/llms-txt) and llms-full.txt, a [sitemap](/seo-and-geo/sitemap), and skill.md, which Documentation.AI writes from your public pages to tell AI agents what your product does.
+- **API documentation**: [OpenAPI import](/api-documentation-and-playground/openapi-import), [organizing the API reference](/api-documentation-and-playground/organize-api-reference), the [interactive playground](/api-documentation-and-playground/interactive-playground-setup) and [code generation](/api-documentation-and-playground/code-generation). API reference badges come from `x-badges` in a spec or `badges` in frontmatter.
+- **AI**: the [AI Documentation Agent](/ai/ai-documentation-agent) in the dashboard, [automations](/ai/automations) that run documentation tasks on a trigger, [connectors](/connectors/overview) to GitHub, Jira, Confluence, Linear, Notion, HubSpot, Plain, Intercom and reader and AI agent feedback, the [AI Assistant](/ai/ai-assistant) on the published site and its [Assistant API](/ai/assistant-api), [external sources](/ai/external-sources) (PDFs and websites the AI Assistant also answers from), the [MCP servers](/ai/mcp-servers) (every published site serves its own [Reader MCP Server](/ai/reader-mcp-server) at `/_mcp`), [page actions](/ai/page-actions) and [AI credits](/ai/ai-credits).
+- **Embedded docs**: [docs and the AI Assistant inside your product](/embedded-docs/overview).
+- **Integrations**: [GitHub](/integrations/github), [GitLab](/integrations/gitlab), [monorepos](/integrations/monorepo), [deployment webhooks](/integrations/deployment-webhooks), and [analytics and support tools](/integrations/overview).
+- **Analytics**: [how readers and AI agents use your docs](/analytics/overview).
+- **Migrations**: see Bringing in existing docs above.
+- **REST API**: [read and update pages, manage media, publish and pull analytics from scripts and CI](/api-reference/overview).
+
+## Rules for AI agents
+
+- Read a page before you change it, and keep its frontmatter.
+- Add every new page to `navigation`.
+- When you rename or move a page in Git, change its path in `navigation`, update the links to it, and add a redirect from its old address. The Web Editor does this for you.
+- Keep `documentation.json` valid JSON, and check a setting with `get_config_reference` before you add it.
+- Don't commit images, videos or files.
+- Don't edit `auth` in `documentation.json`.
+- Never add `AGENTS.md` to `navigation`.
+- Follow the project's own `AGENTS.md`: its Terminology, Style preferences and Content boundaries are the team's rules. While Terminology or Content boundaries say "Not filled in yet", offer to fill them in with the person, and never invent them.

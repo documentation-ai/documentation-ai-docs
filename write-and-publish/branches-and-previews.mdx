@@ -21,11 +21,8 @@ This workflow works for both technical and non-technical teams. If you use Git e
 Use branches when more than one version of your content needs to exist at the same time. The most common use cases differ slightly by role.
 
 - **Writers** use branches to draft content updates, review a safe preview link, and merge changes into the live site when approved.
-
 - **Developers** use branches to align documentation changes with Git workflows, open pull requests, and control when updates reach the deployment branch.
-
 - **Teams with reviewers** use branches to separate writing from approval so unfinished changes never appear on the live site.
-
 - **Anyone making larger or riskier edits** uses branches to test navigation, wording, and structure before publishing.
 
 ## Key terms
@@ -33,13 +30,9 @@ Use branches when more than one version of your content needs to exist at the sa
 A few terms appear throughout the editor and branch menu.
 
 - **Live branch**: The branch currently used for your live site. The dashboard labels this branch **Live**.
-
 - **Deployment branch**: The branch that deploys your site. In most workflows, this is the same branch labeled **Live** in the editor.
-
 - **Preview site**: A separate preview version of a non-live branch with its own preview URL.
-
 - **Unsaved changes**: Local edits in your current browser that you have not saved or published yet.
-
 - **Pull request**: A request to merge one branch into the deployment branch through your Git workflow.
 
 ## How branches work in Documentation.AI
@@ -97,7 +90,6 @@ Create a branch when you want a safe place to draft or test changes before they 
 The action buttons change depending on which branch you are on.
 
 - On the **Live** branch, you **Publish**.
-
 - On a **non-live** branch, you can **Save**, **Save & Merge**, or **Save & Create PR**.
 
 That distinction matters because saving a branch and publishing the live site are different actions. A saved branch can be reviewed privately before anything reaches your public documentation.
@@ -136,6 +128,36 @@ Preview sites are available on every plan.
 
 <Callout kind="info" collapsed="false">
   If your plan does not include preview sites, the dashboard shows an upgrade prompt instead of a working preview flow.
+</Callout>
+
+### View changes on a preview
+
+Every preview site lists the pages its branch changed. In the bottom-right corner, select **View changes** to open the list. It compares the branch with the Live branch from the point where the branch was created, as the **Changes** view in the editor does, so pages changed on the Live branch since then are not listed. The list appears only on preview sites, never on your live site, and it works the same whether the branch was saved in the editor or pushed through Git.
+
+- Each page shows how it changed, with an icon and a label: **Added**, **Modified**, **Renamed** or **Removed**. A page shows **Removed** when the branch deleted it or took it out of the navigation. Hover over **Renamed** to see the page's old path. A page that changed only through a snippet it uses shows **Modified**; hover over the label to see the snippet.
+- Select a page to open it on the preview. A removed page opens on your live site.
+- An added or renamed page says so above its breadcrumbs: **Added** or **Renamed**. Hover over **Renamed** to see the page's old path.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797224443183-ye9jlcfzdia-view-changes-list.png?fm=auto&auto=compress%2Cformat" width="1032" height="1464" alt="The list of changed pages on a preview, opened from the View changes button, with each page's icon and label" caption="The list of changed pages, opened from View changes" style="width: 516px; height: auto; margin: 0 auto;" />
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797224450752-tdgeq7a17r-view-changes-page-badge.png?fm=auto&auto=compress%2Cformat" width="1532" height="536" alt="A renamed page on a preview, with the Renamed label above its breadcrumbs" caption="A renamed page says so above its breadcrumbs" style="width: 766px; height: auto; margin: 0 auto;" />
+
+On a changed page, a marker sits in the margin beside each changed paragraph, heading, list item, table or code block, with a line along it:
+
+- **+** marks an added block, a pencil a modified one, and **−** the place where a block was removed.
+- Hover over a changed block, or its marker, to see what changed. On a phone, tap the marker. A card opens under the block, or above it when there is no room below:
+  - A modified block's card shows its old and new words: removed words are struck through in red, and added words are highlighted in blue, as in the editor.
+  - A removed block's card shows the text that was removed.
+  - An added block's card says **Added**.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797224439113-7p3bdlp4occ-view-changes-hover-card.png?fm=auto&auto=compress%2Cformat" width="1782" height="620" alt="A modified heading's marker and card, showing the removed words struck through and the added words highlighted" caption="Hovering a modified block shows its old and new words" style="width: 891px; height: auto; margin: 0 auto;" />
+
+The markers and the **Added** or **Renamed** label show by default. To hide them on every page of the preview, open the list, select **More options** (the three dots) in its header, and turn off **Show changes**. Turn it on again to show them. Your choice stays until you close the preview tab. The page itself never changes, so it always reads as your readers will see it.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797224454811-efzv58jljhk-view-changes-show-changes.png?fm=auto&auto=compress%2Cformat" width="1032" height="604" alt="More options in the list of changed pages, with the Show changes switch turned on" caption="Show changes in the list's More options" style="width: 516px; height: auto; margin: 0 auto;" />
+
+<Callout kind="info" collapsed="false">
+  Changes to a page's title or description, and text that a snippet or variable fills in, are listed but not marked. Files that are not pages, such as `documentation.json`, images and OpenAPI specs, are not listed, so a changed spec does not list the API reference pages generated from it, and a page added to the navigation without its file changing is not listed. A branch that changed only such files shows no **View changes** button.
 </Callout>
 
 ## Merge, publish, and pull requests

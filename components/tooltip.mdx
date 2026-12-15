@@ -1,0 +1,117 @@
+---
+title: Tooltip
+description: >-
+  Reference for the Tooltip component, which explains a word or phrase in a
+  small card when readers point at it, tab to it or tap it.
+type: reference
+---
+## Overview
+
+Use `<Tooltip>` to explain a term without breaking the sentence: an acronym, a product name, a setting. The words get a dotted underline. When readers point at them, tab to them or tap them, a small card opens with your explanation and, if you add one, a link to read more.
+
+Try it: every Assistant API request carries a <Tooltip headline="Secret key" tip="The key you create in Settings > Assistant API. The API answers only from the pages that key can read." cta="Create a key" href="/ai/assistant-api#create-a-key">secret key</Tooltip>.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797227458325-ujg8zwhvyi-tooltip-hover-card-framed.png?fm=auto&auto=compress%2Cformat" width="1372" height="622" alt="A tooltip card above the words secret key, with the headline Secret key, a two-line tip and a Create a key link" caption="The card readers see when they point at the underlined words." style="width: 686px; height: auto; margin: 0 auto;" />
+
+You can add a tooltip in two ways:
+
+- **Web Editor:** Select the words and click **Tooltip** in the toolbar.
+- **Code Editor / MDX:** Wrap the words in `<Tooltip tip="...">`.
+
+## Using with Web Editor
+
+### Add a tooltip
+
+1. Select the words that need explaining.
+
+2. Click **Tooltip** in the toolbar that appears, next to **Link**.
+
+3. In **Tooltip Properties**, type the **Tip**. Add a **Headline** to show above it, or a **Call to Action** and a **Link** to send readers to a page or URL.
+
+Changes apply as you type. Press <kbd>Esc</kbd> or click outside the form to close it.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797227462354-vz2ppqy33xc-tooltip-properties-form-framed.png?fm=auto&auto=compress%2Cformat" width="726" height="601" alt="Tooltip Properties open under the words product and audience in the editor, with the Tip, Headline, Call to Action and Link fields filled in" caption="Tooltip Properties, opened from the pencil after the words." style="width: 560px; height: auto; margin: 0 auto;" />
+
+### Preview, change or remove a tooltip
+
+- Point at the words to see the tooltip as readers will. You can move onto its call to action to open the linked page.
+
+- Click the pencil after the words to open **Tooltip Properties** again.
+
+- To remove the tooltip and keep the words, clear every field and close the form. Deleting the words removes the tooltip with them.
+
+<Callout kind="info">
+  A tooltip can't go on inline code. The **Tooltip** button is greyed out when only code is selected.
+</Callout>
+
+## Using with Code Editor
+
+### Basic usage
+
+```mdx
+Send the key in the <Tooltip tip="The HTTP header that carries your API key.">Authorization header</Tooltip>.
+```
+
+### With a headline and a link
+
+```mdx
+Every request needs an <Tooltip headline="API key" tip="A secret token that identifies your account. Keep it out of client-side code." cta="Create an API key" href="/settings/api-keys">API key</Tooltip>.
+```
+
+### Props
+
+<ParamField path="tip" param-type="string" required="false" deprecated="false">
+  The explanation shown in the card.
+</ParamField>
+
+<ParamField path="headline" param-type="string" required="false" deprecated="false">
+  A short title shown above the tip.
+</ParamField>
+
+<ParamField path="cta" param-type="string" required="false" deprecated="false">
+  The text of the link at the bottom of the card. The link shows only when `href` is set too.
+</ParamField>
+
+<ParamField path="href" param-type="string" required="false" deprecated="false">
+  Where the link goes: a page path such as `/guides/setup`, or a full URL. A page opens in the same tab and a URL in a new one.
+</ParamField>
+
+### In lists, tables and links
+
+`<Tooltip>` works anywhere text does:
+
+```mdx
+- Rotate your <Tooltip tip="A secret token that identifies your account.">API key</Tooltip> every 90 days.
+
+| Limit | Value |
+| --- | --- |
+| <Tooltip tip="Requests per minute for each key">Rate limit</Tooltip> | 600 |
+
+Read the [<Tooltip tip="Install, configure and send a first request">setup guide</Tooltip>](/guides/setup).
+```
+
+## Advanced options
+
+### Specifications
+
+- **Opening and closing:** The card opens when readers point at the words, tab to them, or tap them on a touch screen. It closes when they move away, press <kbd>Esc</kbd>, tap elsewhere or scroll. Readers can move the pointer into the card to click its link.
+
+- **Inside a link:** On a touch screen, a tap on tooltip words inside a link opens the card instead of following the link.
+
+- **Card link:** Shows only when `cta` and `href` are both set.
+
+- **Empty tooltips:** With no `tip`, no `headline` and no link, the words show without an underline or a card.
+
+- **Long tips:** The card scrolls when the tip is longer than it can show.
+
+- **Screen readers:** The headline and tip are read as the description of the words.
+
+- **Attribute values:** Write them as text in quotes. Plain text in a template literal, such as ``tip={`Text`}``, works too. A value computed in code, such as `tip={plan.name}`, is removed when the page is saved in the web editor.
+
+- **Tables:** In a Markdown table, write a `|` inside a tip as `&#124;`. The web editor does this for you.
+
+- **Icons and math:** An `<Icon>` or inline math inside the words is part of the tooltip.
+
+- **Search:** Site search finds the words, not the tip or the headline.
+
+- **PDF export:** Only the words print.

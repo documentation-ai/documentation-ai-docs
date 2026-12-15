@@ -44,7 +44,7 @@ Linting in the editor reads your pages as the editor holds them, so it finds mis
   </Step>
 
   <Step title="Fix what Linting found" icon="wrench" title-type="p">
-    Fix the text yourself, or click **Fix with AI**. It puts a message in the AI Documentation Agent's open chat box, naming the run and what it found, so the chat keeps what you were working on (start a new chat first for a fresh one). Send it, and the Agent reads every finding from the run and fixes them, errors first. With many pages it makes a plan and works through it, each task sized by its pages' findings: a page with many findings on its own, small pages together. When the plan is done, the Agent lints the fixed pages again and fixes anything its own edits added. That check uses credits like any Linting run; with Linting off for deployments, the Agent asks you to click **Rerun** instead. A plan of 10 tasks or more carries on by itself, a few tasks at a time; a shorter one that runs out of room says what is left, and you reply "continue". Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not Linting is turned on for deployments.
+    Fix the text yourself, or click **Fix with AI**. It puts a message in the AI Documentation Agent's open chat box, naming the run and what it found, so the chat keeps what you were working on (start a new chat first for a fresh one). Send it, and the Agent reads every finding from the run and fixes them, errors first. With more than 5 pages, or more than 300 findings on fewer pages, it makes a plan and works through it, each task sized by its pages' findings: a page with many findings on its own, small pages together. When the plan is done, the Agent lints the fixed pages again and fixes anything its own edits added. That check uses credits like any Linting run; with Linting off for deployments, the Agent asks you to click **Rerun** instead. A plan of 10 tasks or more carries on by itself, a few tasks at a time; a shorter one that runs out of room says what is left, and you reply "continue". Its edits wait for your review like any other suggestion. **Fix with AI** works whether or not Linting is turned on for deployments.
 
     To fix the findings with another AI tool, for example when you have no AI credits left, click **Copy for AI**, the copy icon beside **Fix with AI**. It copies a prompt with the findings, page by page, errors first (up to 500 of them), to paste into that tool.
 
@@ -82,8 +82,8 @@ Turn on Linting for deployments to lint the pages each deployment changes.
   <Step title="Choose what an error does" icon="shield-alert" title-type="p">
     Under **When Linting finds an error**, choose one:
 
-    - **Show a warning**: the deployment goes ahead, and the findings are listed on the deployment.
-    - **Block the deployment**: publishing, merging and deploying to the live site stop until the errors are fixed, as [What Linting checks when you publish or merge](#what-linting-checks-when-you-publish-or-merge) explains. Preview deployments only show a warning.
+    - **Show a warning**: your changes are saved and deployed, and what Linting found is shown when you save and listed on the deployment.
+    - **Block the deployment**: changes with errors are not saved until the errors are fixed, as [What Linting checks when you save, publish or merge](#what-linting-checks-when-you-save-publish-or-merge) explains. A push to your repository is stopped at its live deployment instead. Preview deployments only show a warning.
 
     Warnings and suggestions never stop a deployment.
 
@@ -147,13 +147,15 @@ Click **Activity** in the dashboard and open the deployment. Its logs have one L
 
 A deployment that Linting stops lists its errors in its logs the same way, each as `page:line:column message`, and **Fix with Agent** beside its status opens the editor on that branch and sends them to the AI Documentation Agent. When a deployment you published from the editor finishes with findings, a warning says **Documentation published with Linting findings**, with **View details** to open its logs.
 
-### What Linting checks when you publish or merge
+### What Linting checks when you save, publish or merge
 
-With **Block the deployment**, **Publish** on the live branch and merging a branch into it lint your changes first, before anything is saved. Only the changes are linted: the full site is linted only when you choose **Lint full site** in the Linting panel. An error holds your changes back: nothing is saved or published, and the Linting panel opens on the errors, with **Fix with AI**. Fix them, then publish or merge again. Each check uses credits, as Linting on a deployment does.
+While Linting is on, every save, publish and merge made through Documentation.AI is linted before your changes are saved: in the editor (**Save**, **Publish** and **Save & Merge**), by the AI Documentation Agent and its automations, and through the MCP server and the API. Only the changes are linted: the full site is linted only when you choose **Lint full site** in the Linting panel. While it checks, the editor says **Linting your changes...**. Each check uses credits, as Linting on a deployment does.
 
-With **Show a warning**, publishing and merging save your changes at once, without waiting for Linting, and the deployment lists what Linting found.
+With **Block the deployment**, an error holds your changes back: nothing is saved, and the Linting panel opens on the errors, with **Fix with AI**. Fix them, then save or merge again. The AI Documentation Agent, the MCP server and the API get the errors and the Linting run in the refusal.
 
-Changes that reach the live site another way, such as a push to your repository, a save by the AI Documentation Agent, the MCP server or the API, are not linted before they are saved: they are linted when they deploy. When **Block the deployment** stops a deployment to the live site, the deployment fails with the errors it found, and the live site stays as it was. A deployment lints the pages it changes, and the pages an earlier deployment changed that never went live, such as one Linting stopped, so those pages are checked again before they go live. To lint every page, use **Lint full site**.
+With **Show a warning**, your changes are saved, and a warning says **Saved with Linting findings**, with **View details** to open them in the Linting panel.
+
+Changes saved through Documentation.AI were checked before they were saved, so their deployment only lists what Linting found. A push to your repository, a merge made there, a redeploy, or a save Linting could not check is linted by its deployment, and **Block the deployment** stops that deployment to the live site on an error, so the live site stays as it was. So does a deployment that carries pages an earlier one left. A deployment lints the pages it changes, and the pages an earlier deployment changed that never went live, such as one Linting stopped, so those pages are checked again before they go live. To lint every page, use **Lint full site**.
 
 ## Code editor (Git)
 
@@ -256,7 +258,7 @@ In the editor, the Linting panel shows the same lines, and these:
   </Expandable>
 
   <Expandable title="A blocked deployment was not published. How do I publish it?" default-open="false">
-    Fix the errors listed on the deployment and publish again, or set Linting to **Show a warning** in **Settings** → **Publishing** and publish again.
+    Only a push to your repository is stopped at its deployment. Fix the errors listed on the deployment, in the editor or in your repository, and save or push again, or set Linting to **Show a warning** in **Settings** → **Publishing** and push again.
   </Expandable>
 </ExpandableGroup>
 

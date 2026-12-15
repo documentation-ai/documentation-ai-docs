@@ -1,0 +1,134 @@
+---
+title: Broken Link Check
+description: >-
+  Check the links between pages, headings and redirects that each deployment changes or breaks, see the broken ones in the editor and in the deployment's logs, and choose whether they show a warning or block the deployment.
+---
+The Broken Link Check finds the links a change breaks before it reaches readers. Each deployment checks the links in the pages it changes, and the links anywhere on the site to a page or heading it removes. The broken links show in the editor's **Save** menu and in the deployment's logs. You choose whether they only show a warning or block the deployment to the live site.
+
+<Callout kind="info" collapsed="false">
+  **Before you begin**
+
+  - The Broken Link Check comes with the plans that include preview deployments: Starter and higher.
+  - You must be an Admin of the project to turn the Broken Link Check on or change what a broken link does.
+  - It uses no credits.
+</Callout>
+
+## Web editor
+
+### How to turn on the Broken Link Check
+
+<Steps>
+  <Step title="Open Publishing" icon="settings" title-type="p">
+    In the dashboard, go to **Settings** → **Publishing**.
+  </Step>
+
+  <Step title="Turn on the check" icon="toggle-right" title-type="p">
+    Under **Broken Link Check**, turn on **Check the links each deployment changes**. The next deployment is checked.
+  </Step>
+
+  <Step title="Choose what a broken link does" icon="shield-alert" title-type="p">
+    Under **When the Broken Link Check finds a broken link**, choose one:
+
+    - **Show a warning**: the deployment goes ahead. The broken links are listed for you to fix.
+    - **Block the deployment**: publishing, merging and deploying to the live site stop until the links are fixed, as [What the Broken Link Check checks when you publish or merge](#what-the-broken-link-check-checks-when-you-publish-or-merge) explains. Preview deployments only show a warning.
+  </Step>
+</Steps>
+
+### How to see what the Broken Link Check found
+
+Open the branch in the editor and click **Save**. The menu shows the check of the branch's latest preview, which checks what your last save or push changed:
+
+- **Checking links…**: the preview is still deploying, or the branch's changes are being checked before saving.
+- **No broken links in the last change**: every link your last save or push changed works. With **Block the deployment**, **Save & Merge** checks all of the branch's changes again.
+- **3 broken links to fix**: a list of the broken links, each with its page and what is wrong, such as "/guides/setup is not a page." Click a link to open its page.
+- **The Broken Link Check could not run**: save to the branch again to check it.
+
+Every deployment shows the same results in its logs: click **Activity** in the dashboard and open the deployment. Its logs have one Broken Link Check line, followed by up to five broken links, each as `page:line` and what is wrong. When a deployment you start from the editor goes live with broken links, a warning says how many it found, with **View details** to open its logs.
+
+### How to fix a broken link
+
+<Steps>
+  <Step title="Open the page" icon="file-text" title-type="p">
+    In the **Save** menu, click the broken link. Its page opens in the editor.
+  </Step>
+
+  <Step title="Fix the link" icon="link" title-type="p">
+    Point the link at a page that exists, or add the heading it links to. If you renamed or moved the page, you can also add a redirect from the old path in **Site Config** → **Redirects**.
+  </Step>
+
+  <Step title="Save to the branch" icon="save" title-type="p">
+    Click **Save** → **Save to branch**. The new preview is checked again.
+  </Step>
+</Steps>
+
+### What the Broken Link Check checks when you publish or merge
+
+With **Block the deployment**, **Publish** on the live branch and **Save & Merge** into it check your changes first, before anything is saved: what the branch saved that the live branch does not have yet, and your unsaved changes. A broken link holds your changes back: nothing is saved or published, a message says how many it found, and the **Save** menu lists them under "Found in this branch's changes, so nothing was saved." On the live branch they are listed under **Publish**. Fix them, then publish or merge again. With **Show a warning**, Publish and Save & Merge save at once, without that check.
+
+Changes that reach the live site another way, such as a push to your repository, a merge made on GitHub or GitLab, or a save by the AI Documentation Agent, the [Authoring MCP server](/ai/authoring-mcp-server) or the API, are not checked before they are saved: they are checked when they deploy. When **Block the deployment** stops a deployment to the live site, the deployment fails with the broken links it found, and the live site stays as it was. The next deployment checks the pages it changes and the pages an earlier deployment changed that never went live, such as one the Broken Link Check stopped, so those pages are checked again before they go live.
+
+## Code editor (Git)
+
+When you push to a branch, its deployment runs the Broken Link Check on what the push changed, the same as when you save from the web editor. A push to a branch other than the live branch deploys a preview, which only shows a warning. A push to the live branch, or a merge into it made on GitHub or GitLab, is stopped by **Block the deployment** when it has broken links. To see what the check found, open the deployment in **Activity**, or open the branch in the editor and click **Save**.
+
+The results are not posted to the pull request on GitHub or the merge request on GitLab.
+
+## What the Broken Link Check checks
+
+| Checked | Example of a broken link |
+| --- | --- |
+| Links between pages, in Markdown links and in components such as Card | `[Setup](/guides/setup)` when no page has that path |
+| Links to headings and anchors, on the same page or another | `[Install](/guides/setup#install)` when the page has no Install heading |
+| Redirects a link goes through | a redirect to a page that does not exist, or redirects that loop |
+| Links in `documentation.json` | a navbar button, a navigation link or a redirect destination with no page |
+| Pages in the navigation | a navigation entry whose page file does not exist |
+
+A deployment checks the links in the pages it changes, and, on every page, the links to a page or heading it removes or renames: renaming or deleting a page breaks links on pages nobody touched. The links in `documentation.json` and the navigation are checked when the deployment changes `documentation.json`. A deployment that rebuilds the whole site checks every page and lists what it finds, without stopping.
+
+It does not check external links, images, or links written inside snippets. The [Broken Link Audit](/ai/automations) automation checks the live site, external links included.
+
+## Common questions
+
+<ExpandableGroup>
+  <Expandable title="How is it different from the Broken Link Audit?" default-open="false">
+    The Broken Link Check runs on every deployment and checks the links a change makes or breaks inside your documentation. The Broken Link Audit is an automation that checks the published live site, external links included, and uses credits.
+  </Expandable>
+
+  <Expandable title="Why doesn't the Save menu show the check?" default-open="false">
+    Check that the Broken Link Check is on under **Settings** → **Publishing**, and that the branch has a preview: save to the branch, or push a change to your documentation's files, so a preview deploys.
+  </Expandable>
+
+  <Expandable title="Is the live branch checked?" default-open="false">
+    Yes. Every deployment to the live site checks what it changes. With **Block the deployment**, publishing from the web editor is checked before it is saved, and anything else is checked when it deploys.
+  </Expandable>
+
+  <Expandable title="Are conflicts I resolve checked?" default-open="false">
+    Yes, when they deploy. The deployment that the merge starts checks the resolved files, and with **Block the deployment** it stops if they have broken links.
+  </Expandable>
+
+  <Expandable title="Does Block the deployment stop the preview?" default-open="false">
+    No. A preview always deploys and lists its broken links as a warning, so you can look at them on it.
+  </Expandable>
+</ExpandableGroup>
+
+## If the Broken Link Check does not run
+
+- **"Broken Link Check could not run"** in a deployment's logs: the deployment went ahead without the check. Its pages are checked again only when a later change edits them.
+- **"The Broken Link Check could not run"** in the **Save** menu: save to the branch, or push to it, again. The new preview is checked.
+- When the check before saving cannot run, for example because the branch changes too many files to compare with the live branch, your changes are saved and the deployment checks them instead.
+
+## Related
+
+<Columns cols="3">
+  <Card title="Branches & Previews" href="/write-and-publish/branches-and-previews" icon="git-branch" horizontal="false">
+    Work on a branch and check it on its preview site.
+  </Card>
+
+  <Card title="Review & Approval Workflow" href="/write-and-publish/review-and-approval-workflow" icon="badge-check" horizontal="false">
+    Require an approval before changes go live.
+  </Card>
+
+  <Card title="Linting" href="/write-and-publish/linting" icon="spell-check" horizontal="false">
+    Check pages for spelling mistakes and your own style rules.
+  </Card>
+</Columns>

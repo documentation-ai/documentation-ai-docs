@@ -61,6 +61,11 @@
                 "icon": "zap"
               },
               {
+                "title": "Set up with an AI agent",
+                "path": "setup",
+                "icon": "bot"
+              },
+              {
                 "group": "Migration guide",
                 "path": "migrations/overview",
                 "icon": "arrow-right-left",
@@ -175,6 +180,10 @@
                     "icon": "star"
                   },
                   {
+                    "title": "Tooltip",
+                    "path": "components/tooltip"
+                  },
+                  {
                     "title": "Code and Groups",
                     "path": "components/code-blocks-and-groups",
                     "icon": "code"
@@ -262,6 +271,16 @@
                 "icon": "git-branch"
               },
               {
+                "title": "Review & Approval Workflow",
+                "path": "write-and-publish/review-and-approval-workflow",
+                "icon": "badge-check"
+              },
+              {
+                "title": "Audit Logs",
+                "path": "account-and-billing/audit-logs",
+                "icon": "scroll-text"
+              },
+              {
                 "title": "Linting",
                 "path": "write-and-publish/linting",
                 "icon": "spell-check"
@@ -270,6 +289,11 @@
                 "title": "Media Library",
                 "path": "write-and-publish/media-library",
                 "icon": "images"
+              },
+              {
+                "title": "PDF Export",
+                "path": "write-and-publish/pdf-export",
+                "icon": "file-down"
               },
               {
                 "title": "Using Cursor",
@@ -908,13 +932,18 @@
             "icon": "mail"
           },
           {
+            "title": "Inactive Accounts and Data Retention",
+            "path": "help/data-retention",
+            "icon": "archive"
+          },
+          {
             "title": "Community",
             "path": "help/community",
             "icon": "users"
           },
           {
             "title": "Roadmap",
-            "href": "https://documentationai.featurebase.app/roadmap",
+            "href": "https://documentation.ai/docs/roadmap",
             "icon": "globe"
           }
         ]
@@ -1197,6 +1226,10 @@
     {
       "source": "/customize/access-control/documentation-ai",
       "destination": "/customize/access-control/documentation-ai-auth"
+    },
+    {
+      "source": "/write-and-publish/publish-approvals",
+      "destination": "/write-and-publish/review-and-approval-workflow"
     }
   ]
 }

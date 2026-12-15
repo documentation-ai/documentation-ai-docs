@@ -1,0 +1,2 @@
+# No em dashes. Use a comma, a colon or a full stop instead.
+—

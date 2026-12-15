@@ -640,6 +640,11 @@
                 "icon": "external-link"
               },
               {
+                "title": "Assistant Skills",
+                "path": "ai/assistant-skills",
+                "icon": "book-marked"
+              },
+              {
                 "group": "MCP Servers",
                 "icon": "terminal",
                 "pages": [

@@ -38,7 +38,7 @@
   text-decoration: none;
 }
 
-/* 1. Hero copy: serif h1 (from the theme), subtext below it. */
+/* 1. Hero copy: the h1 (from the theme), subtext below it. */
 
 .dai-article:has(.dh-home) .page-description,
 .dai-article:has(.dh-home) .page-description p {
@@ -354,11 +354,11 @@
 /* Sized to the tile, so the title keeps its proportion from a phone to four across. */
 .dh-step-title {
   max-width: 13ch;
-  font-family: var(--da-serif);
-  font-weight: 400;
+  font-family: var(--da-sans);
+  font-weight: 500;
   font-size: clamp(20px, 11cqi, 32px);
   line-height: 1.25;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: #fff;
   text-wrap: balance;
 }
@@ -381,7 +381,7 @@
 }
 
 .dh-step:hover .dh-explore {
-  color: var(--da-coral);
+  color: var(--da-coral-text);
 }
 
 /* 3. The lattice: cells share single hairlines; the gap shows the rule. */
@@ -438,7 +438,7 @@
 }
 
 .dai-article:has(.dh-home) .dai-card-title {
-  font-family: var(--da-display);
+  font-family: var(--da-sans);
   line-height: 1.5;
   letter-spacing: -0.01em;
 }
@@ -464,7 +464,7 @@
 }
 
 .dai-article:has(.dh-home) [data-component="Columns"] > a:hover .dai-card-description::after {
-  color: var(--da-coral);
+  color: var(--da-coral-text);
 }
 
 /* Section text below each h2. */
@@ -494,7 +494,7 @@
   font: 500 12px/18px var(--da-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--da-coral);
+  color: var(--da-coral-text);
 }
 
 .dh-deck {
@@ -529,7 +529,7 @@
 }
 
 .dh-links a:hover {
-  color: var(--da-coral);
+  color: var(--da-coral-text);
 }
 
 .dh-links svg {
@@ -551,7 +551,7 @@
 }
 
 .dh-explore:hover {
-  color: var(--da-coral);
+  color: var(--da-coral-text);
 }
 
 .dh-explore svg {
@@ -575,7 +575,7 @@
 }
 
 .dh-note a:hover {
-  color: var(--da-coral);
+  color: var(--da-coral-text);
 }
 
 /* The migration stage: a window to the right, the preview card over its lower-left corner. */
@@ -731,7 +731,7 @@
     margin-bottom: 20px !important;
   }
 
-  /* The section h2s keep the theme's Geist 500 (only the h1 is serif), set larger and further apart. */
+  /* The section h2s keep the theme's Inter 500, set larger and further apart. */
   .dai-article:has(.dh-home) h2 {
     font-size: 28px !important;
     line-height: 1.25 !important;

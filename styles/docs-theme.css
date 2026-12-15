@@ -19,16 +19,26 @@
  * website's own ink-muted (#6b645b, 5.7:1) read as too light in the docs.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Merriweather:wght@400&display=swap");
-
 :root {
   --da-coral: #ec5b5b;
+  /*
+   * Coral as text. #ec5b5b is 3.3:1 on the page, under the 4.5:1 WCAG AA asks
+   * of small text, so 12px labels and hover states use #c93a3a: 4.9:1 on the
+   * page, 4.6:1 on a card. Underlines and dots keep #ec5b5b, which only needs
+   * 3:1 as a non-text mark. Dark mode passes as is (6.2:1).
+   */
+  --da-coral-text: #c93a3a;
   --da-muted: #473c39;
   --da-rule: #eeeeee;
   --da-card: #f5f3f1;
-  --da-serif: "Merriweather", Georgia, serif;
-  --da-display: "Geist", "Inter", system-ui, sans-serif;
-  --da-mono: "Geist Mono", ui-monospace, monospace;
+  /*
+   * Two families, both ones the platform already serves, so the theme
+   * downloads no fonts of its own: Inter for titles, headings and text (with
+   * its metric-matched fallback), JetBrains Mono for code and the small
+   * uppercase labels, so code and labels share one monospace.
+   */
+  --da-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --da-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
 
   /* Platform variables */
   --background: #fcfcfc;
@@ -40,6 +50,7 @@
 }
 
 .dark {
+  --da-coral-text: var(--da-coral);
   --da-muted: #cdc8c3;
   --da-rule: #1b1a1a;
   --da-card: #141312;
@@ -69,6 +80,31 @@
   border-bottom-color: var(--da-coral);
 }
 
+/*
+ * Steps hold a page's instructions, so their text takes the body colour. The
+ * platform sets it in the muted grey, which reads as secondary.
+ */
+
+.dai-step-content .text-muted-foreground {
+  color: var(--body);
+}
+
+/*
+ * List items take the paragraphs' line height (1.75 on desktop, 1.5 on a
+ * phone) rather than the platform's 1.6, so a list reads at the same density
+ * as the prose around it. Lists with a class are the homepage's own layout.
+ */
+
+.dai-article .mdx-container :is(ul, ol):not([class]) > li {
+  line-height: 1.75;
+}
+
+@media (max-width: 768px) {
+  .dai-article .mdx-container :is(ul, ol):not([class]) > li {
+    line-height: 1.5;
+  }
+}
+
 /* The active page in the sidebar sits on the website's soft fill. */
 
 .dai-sidebar-page-active {
@@ -85,19 +121,32 @@
  */
 
 @layer utilities {
-  /* Page title: the website's serif, at its one weight. */
+  /* Page title: Inter 500, tracked in a little at display size. */
   .dai-article .page-title {
-    font-family: var(--da-serif) !important;
-    font-weight: 400 !important;
-    letter-spacing: -0.01em !important;
+    font-family: var(--da-sans) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
     line-height: 1.2 !important;
   }
 
-  /* Headings inside a page: Geist 500, as in the website's articles. */
+  /*
+   * Headings inside a page: Inter 500, the same family as the text, at 1.3
+   * line height. The platform's 1.5 splits a heading that wraps into what
+   * reads as two.
+   */
   .dai-article :is(h2, h3, h4):not(.page-title) {
-    font-family: var(--da-display) !important;
+    font-family: var(--da-sans) !important;
     font-weight: 500 !important;
     letter-spacing: -0.02em !important;
+    line-height: 1.3 !important;
+  }
+
+  /*
+   * Callout text in the body colour. The kind's colour stays on the icon and
+   * the fill; a whole paragraph of blue reads as a link, and is harder to read.
+   */
+  [data-component="Callout"] :is(p, li) {
+    color: var(--body) !important;
   }
 
   /* Breadcrumbs above the title read as the website's eyebrow. */
@@ -112,7 +161,7 @@
   }
 
   .dai-breadcrumbs a {
-    color: var(--da-coral) !important;
+    color: var(--da-coral-text) !important;
   }
 
   /* Card descriptions in the muted grey, as on the website's cards. */

@@ -398,7 +398,7 @@ curl -G https://api.documentationai.app/api/v1/analytics/ai/questions \
 
 Page through results with `limit` and `offset`, using `total` to know when to stop. `/analytics/referrers` is the exception: it is a top-N ranking, so it takes a `limit` but cannot be paged.
 
-`/analytics/pages` lists every page viewed in the range with its views split by audience, as the dashboard's Traffic > Pages table shows them. Narrow it with `pathContains`, sort it with `sortBy` (`totalViews`, `humanViews`, `agentViews` or `otherBotViews`) and `sortOrder`, and page through it with `limit` and `offset`:
+`/analytics/pages` lists every page viewed in the range with its views split by audience, as the Pages table under Traffic > People in the dashboard shows them. Narrow it with `pathContains`, sort it with `sortBy` (`totalViews`, `humanViews`, `agentViews` or `otherBotViews`) and `sortOrder`, and page through it with `limit` and `offset`:
 
 ```bash
 curl -G https://api.documentationai.app/api/v1/analytics/pages \

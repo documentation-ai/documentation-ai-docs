@@ -5,7 +5,14 @@
  * It changes grounds, hairlines, greys and type, and nothing about layout or
  * behaviour. Most of it is the platform's own CSS variables; the rest targets
  * the stable `dai-*` class names. The homepage adds its own layer on top in
- * styles/docs-home.css, and that file reads the tokens defined here.
+ * styles/docs-home-v2.css, and that file reads the tokens defined here.
+ *
+ * The -v2 in both names is a cache key. The site serves custom CSS through
+ * Cloudflare for four hours (max-age=14400) at a URL with no version in it,
+ * and a publish does not purge it, so a changed file under the same name goes
+ * live up to four hours after the page that needs it. A change that must ship
+ * together with page content renames both files to the next number, and
+ * updates customCss in documentation.json.
  *
  * Values come from the website's tokens (src/app/globals.css there):
  *   page #fcfcfc / #020101, card #f5f3f1 / #141312, rail-border #eeeeee /

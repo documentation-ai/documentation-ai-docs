@@ -147,6 +147,27 @@
   }
 
   /*
+   * Heading sizes, one step under the platform's: title 30px (from 32px),
+   * section 22px (from 24px), subsection 18px (from 20px). With 16px body
+   * text, the platform's scale made section headings shout. Phones and tablets
+   * already get 20px and 22px sections from the platform, so the section and
+   * subsection sizes apply from 1024px only, and never enlarge a heading.
+   */
+  .dai-article .page-title {
+    font-size: 30px !important;
+  }
+
+  @media (min-width: 1024px) {
+    .dai-article h2:not(.page-title) {
+      font-size: 22px !important;
+    }
+
+    .dai-article h3:not(.page-title) {
+      font-size: 18px !important;
+    }
+  }
+
+  /*
    * Callout text in the body colour. The kind's colour stays on the icon and
    * the fill; a whole paragraph of blue reads as a link, and is harder to read.
    */

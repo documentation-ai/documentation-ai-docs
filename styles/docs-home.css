@@ -724,7 +724,7 @@
  */
 
 @layer utilities {
-  /* A step above the 32px of every other docs page: 32px on a phone, 40px from a laptop up. */
+  /* A step above the 30px of every other docs page: 32px on a phone, 40px from a laptop up. */
   .dai-article:has(.dh-home) .page-title {
     font-size: clamp(2rem, 1.6rem + 1vw, 2.5rem) !important;
     line-height: 1.2 !important;

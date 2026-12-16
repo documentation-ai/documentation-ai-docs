@@ -5,12 +5,12 @@
     "light": {
       "brand": "#1a1a1a",
       "heading": "#09090b",
-      "text": "#2a2422"
+      "text": "#1d1d1f"
     },
     "dark": {
       "brand": "#f2f2f2",
       "heading": "#ffffff",
-      "text": "#ebe9e6"
+      "text": "#e4e4e7"
     }
   },
   "navbar": {

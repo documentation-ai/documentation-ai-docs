@@ -11,12 +11,15 @@
  *   page #fcfcfc / #020101, card #f5f3f1 / #141312, rail-border #eeeeee /
  *   #1b1a1a, card-border #e4e4e4 / #262422, coral #ec5b5b in both themes.
  *
- * Docs text runs darker than the website's, which is set for short decks
- * rather than long reading. Body text (`colors.text` in documentation.json) is
- * #2a2422, 14.9:1 on the page, and the muted grey for descriptions, card text
- * and the table of contents is #473c39 (the website's article body), 10.4:1.
- * Dark mode mirrors them: #ebe9e6 at 17.2:1 and #cdc8c3 at 12.6:1. The
- * website's own ink-muted (#6b645b, 5.7:1) read as too light in the docs.
+ * Text is neutral grey, not the website's warm greys, and comes in three
+ * steps so the article leads and the navigation recedes:
+ *   body (`colors.text` in documentation.json) #1d1d1f, 16.4:1 on the page;
+ *   muted, for descriptions and card text, #48484e, 8.9:1;
+ *   navigation, for sidebar items, the table of contents and the inactive
+ *   tabs, #5c5c63, 6.5:1. Hover and the current page go to the heading ink.
+ * Dark mode mirrors them: #e4e4e7 at 16.4:1, #b4b4bb at 10.1:1, #a1a1aa at
+ * 8.1:1. Warm greys on a neutral page read as brown, and navigation in the
+ * body colour competed with the article.
  */
 
 :root {
@@ -28,7 +31,8 @@
    * 3:1 as a non-text mark. Dark mode passes as is (6.2:1).
    */
   --da-coral-text: #c93a3a;
-  --da-muted: #473c39;
+  --da-muted: #48484e;
+  --da-nav: #5c5c63;
   --da-rule: #eeeeee;
   --da-card: #f5f3f1;
   /*
@@ -51,7 +55,8 @@
 
 .dark {
   --da-coral-text: var(--da-coral);
-  --da-muted: #cdc8c3;
+  --da-muted: #b4b4bb;
+  --da-nav: #a1a1aa;
   --da-rule: #1b1a1a;
   --da-card: #141312;
 
@@ -64,7 +69,7 @@
 
 /*
  * Text colours. Headings and body come from `colors` in documentation.json,
- * set to the website's ink (mauve-950) and a darker warm body (#2a2422). The
+ * set to the website's ink (mauve-950) and a neutral body (#1d1d1f). The
  * description under a page title is a deck, so it takes the website's muted
  * grey on every page, the homepage included.
  */
@@ -177,6 +182,52 @@
     font-weight: 500 !important;
     letter-spacing: 0.1em !important;
     text-transform: uppercase;
-    color: var(--da-muted) !important;
+    color: var(--heading) !important;
+  }
+
+  /*
+   * Navigation: sidebar items (pages, and the collapsible groups), the table
+   * of contents and the top tabs, in the navigation grey at 15px, so they
+   * recede behind the article. Hover and the current page or tab take the
+   * heading ink; the current page keeps the platform's weight and fill.
+   * Mintlify and GitBook both sit at 14px; 15px reads easier at the cost of a
+   * sidebar about 4% longer. The table of contents stays 14px.
+   */
+  .dai-sidebar-page,
+  .dai-sidebar-page-group-title {
+    font-size: 15px !important;
+    color: var(--da-nav) !important;
+  }
+
+  .dai-sidebar-page svg,
+  .dai-sidebar-page-group-title svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  .dai-sidebar-page:hover,
+  .dai-sidebar-page-group-title:hover,
+  .dai-sidebar-page.dai-sidebar-page-active {
+    color: var(--heading) !important;
+  }
+
+  .dai-toc-item:not(.dai-toc-item-active) {
+    color: var(--da-nav) !important;
+  }
+
+  .dai-toc-item:not(.dai-toc-item-active):hover {
+    color: var(--heading) !important;
+  }
+
+  .dai-navbar-tabs a {
+    font-size: 15px !important;
+  }
+
+  .dai-navbar-tabs a.text-body {
+    color: var(--da-nav) !important;
+  }
+
+  .dai-navbar-tabs a.text-body:hover {
+    color: var(--heading) !important;
   }
 }

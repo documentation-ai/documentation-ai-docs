@@ -990,6 +990,9 @@
   "scripts": [
     {
       "src": "scripts/copy-prompt.js"
+    },
+    {
+      "src": "scripts/home-links.js"
     }
   ],
   "ai": {},

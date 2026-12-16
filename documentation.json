@@ -296,8 +296,8 @@
                 "icon": "file-down"
               },
               {
-                "title": "AI agent guide",
-                "path": "write-and-publish/ai-agent-guide",
+                "title": "Agents Guide",
+                "path": "write-and-publish/agents-guide",
                 "icon": "bot-message-square"
               },
               {
@@ -1254,6 +1254,10 @@
     {
       "source": "/write-and-publish/publish-approvals",
       "destination": "/write-and-publish/review-and-approval-workflow"
+    },
+    {
+      "source": "/write-and-publish/ai-agent-guide",
+      "destination": "/write-and-publish/agents-guide"
     }
   ]
 }

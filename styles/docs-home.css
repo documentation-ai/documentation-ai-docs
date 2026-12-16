@@ -6,13 +6,19 @@
  * row carries `dh-home`, so the other docs pages get the theme alone.
  *
  * The page, top to bottom:
- *   1. Title and description (frontmatter).
- *   2. The setup block: a CodeGroup with the agent prompt and the commands
- *      for connecting by hand, then one paragraph. Unstyled here.
- *   3. "Get started", "Work with agents", "Write and publish" and "Topics":
- *      Columns blocks, drawn as link grids.
- *   4. The migration row: copy beside a painting, plain HTML styled here.
- *   5. "Get help": a plain list.
+ *   1. The hero: title, description, the setup CodeGroup and one
+ *      paragraph, then a wide drawing of an agent doing the setup. (Not two
+ *      columns: the platform keeps every ancestor of its branding footer,
+ *      the article included, at display: block.)
+ *   2. "Get started", "Work with agents", "Write and publish": grids of
+ *      cards, each led by a small drawing of the idea its page explains.
+ *   3. "Topics": a Columns block, drawn as a dense lattice.
+ *   4. The migration row: copy beside a painting.
+ *
+ * The drawings follow the website's rules for drawn product (the
+ * design-system skill there, stages.md): panels with hairlines on the card
+ * ground, invented `acme` data, one coral mark at most per drawing, and no
+ * drawn type under 11px.
  *
  * The painting is the website's own (public/img/scenery there, listed in
  * src/lib/scenery.ts), loaded from documentation.ai so both sites show one
@@ -534,6 +540,796 @@
 }
 
 /*
+ * Drawn parts, shared by the hero and the cards. Colours come from tokens
+ * set here, so the dark theme turns them in one place.
+ */
+
+.dai-article:has(.dh-home) {
+  --dh-face: #ffffff;
+  --dh-hair: #e4e4e4;
+  --dh-fill: rgba(9, 9, 11, 0.06);
+  --dh-bar: rgba(9, 9, 11, 0.09);
+  --dh-ink-2: #5b5b63;
+  --dh-lift: 0 18px 36px -18px rgba(23, 23, 26, 0.28), 0 1px 2px rgba(23, 23, 26, 0.06);
+}
+
+.dark .dai-article:has(.dh-home) {
+  --dh-face: #0c0b0b;
+  --dh-hair: rgba(255, 255, 255, 0.1);
+  --dh-fill: rgba(255, 255, 255, 0.06);
+  --dh-bar: rgba(255, 255, 255, 0.1);
+  --dh-ink-2: rgba(255, 255, 255, 0.7);
+  --dh-lift: 0 18px 40px -20px rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* The ground: the card colour with the website's field of square marks. */
+.dh-art,
+.dh-hero-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--da-card);
+}
+
+.dh-art::before,
+.dh-hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Crect x='8' y='8' width='2' height='2' fill='rgba(9,9,11,0.14)'/%3E%3C/svg%3E") 0 0 / 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, #000 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, #000 100%);
+  pointer-events: none;
+}
+
+.dark .dh-art::before,
+.dark .dh-hero-art::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Crect x='8' y='8' width='2' height='2' fill='rgba(255,255,255,0.14)'/%3E%3C/svg%3E");
+}
+
+.dh-win {
+  position: relative;
+  border: 1px solid var(--dh-hair);
+  border-radius: 10px;
+  background: var(--dh-face);
+  box-shadow: var(--dh-lift);
+  color: var(--heading);
+  font: 400 12px/1.45 var(--da-sans);
+  text-align: left;
+}
+
+.dh-win-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 52px;
+  border-bottom: 1px solid var(--dh-hair);
+}
+
+.dh-win-head .dh-lights {
+  left: 11px;
+  gap: 5px;
+}
+
+.dh-win-head .dh-lights i {
+  width: 8px;
+  height: 8px;
+}
+
+.dh-win-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 500 11px/1 var(--da-mono);
+  letter-spacing: 0.04em;
+  color: var(--dh-ink-2);
+}
+
+.dh-bar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--dh-bar);
+}
+
+.dh-w100 { width: 100%; }
+.dh-w80 { width: 80%; }
+.dh-w60 { width: 60%; }
+
+.dh-tick {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: #16a34a;
+}
+
+.dark .dh-tick {
+  color: #4ade80;
+}
+
+.dh-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 999px;
+  background: var(--dh-face);
+  box-shadow: var(--dh-lift);
+  font: 500 11px/1 var(--da-mono);
+  color: var(--heading);
+  white-space: nowrap;
+}
+
+.dh-chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+.dh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: #09090b;
+  color: #fff;
+  font: 500 11px/1 var(--da-sans);
+  white-space: nowrap;
+}
+
+.dark .dh-btn {
+  background: #fff;
+  color: #09090b;
+}
+
+.dh-btn-ghost {
+  border: 1px solid var(--dh-hair);
+  background: var(--dh-face);
+  color: var(--heading);
+}
+
+.dark .dh-btn-ghost {
+  background: transparent;
+  color: #fff;
+}
+
+.dh-avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--dh-fill);
+  font: 600 10px/1 var(--da-sans);
+  letter-spacing: 0.02em;
+  color: var(--heading);
+}
+
+.dh-avatar-live {
+  background: var(--da-coral);
+  color: #fff;
+}
+
+/*
+ * The hero drawing: an agent session doing the setup, and the site it
+ * published overlapping its lower-right corner and bleeding off the ground.
+ */
+
+.dh-hero-art {
+  height: 340px;
+  margin-top: 36px;
+  border-radius: 16px;
+}
+
+.dh-session {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  width: min(540px, 60%);
+}
+
+.dh-session-body {
+  padding: 14px 16px 18px;
+}
+
+.dh-session-prompt {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--dh-fill);
+  font: 400 12px/1.5 var(--da-mono);
+}
+
+.dh-session-caret {
+  color: var(--dh-ink-2);
+}
+
+.dh-session-log {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-left: 2px;
+}
+
+.dh-log-row {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.dh-site {
+  position: absolute;
+  top: 92px;
+  right: 40px;
+  width: min(380px, 42%);
+  height: 290px;
+  overflow: hidden;
+}
+
+.dh-site-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--dh-hair);
+  font: 500 11px/1 var(--da-mono);
+}
+
+.dh-site-body {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 18px;
+  padding: 18px 16px;
+}
+
+.dh-site-nav,
+.dh-site-page {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+}
+
+.dh-site-page {
+  gap: 10px;
+}
+
+.dh-site-title {
+  margin-bottom: 4px;
+  font: 500 18px/1.2 var(--da-sans);
+  letter-spacing: -0.015em;
+}
+
+.dh-site-callout {
+  display: grid;
+  gap: 7px;
+  margin: 4px 0;
+  padding: 10px 12px;
+  border-left: 2px solid var(--dh-hair);
+  border-radius: 6px;
+  background: var(--dh-fill);
+}
+
+.dh-site-code {
+  display: block;
+  margin-bottom: 4px;
+  padding: 9px 12px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 6px;
+}
+
+.dh-site-code-line {
+  font: 400 11px/1 var(--da-mono);
+  color: var(--dh-ink-2);
+}
+
+/* A narrow ground shows the session alone, as the website's stages do on a phone. */
+@container dh (max-width: 720px) {
+  .dh-hero-art {
+    height: auto;
+    padding: 20px;
+  }
+
+  .dh-session {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+
+  .dh-site {
+    display: none;
+  }
+}
+
+/* Cards: a drawing on the ground, then the title and one line. */
+
+.dh-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px 20px;
+  margin-top: 20px;
+}
+
+@container dh (min-width: 600px) {
+  .dh-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container dh (min-width: 860px) {
+  .dh-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dh-card {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+}
+
+.dh-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  transition: background-color 150ms ease;
+}
+
+.dh-art > * {
+  transition: transform 300ms ease;
+}
+
+.dh-card:hover .dh-art > :not(.dh-fan-lines) {
+  transform: translateY(-2px);
+}
+
+.dh-card-title {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 16px;
+  font: 500 16px/1.4 var(--da-sans);
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+
+.dh-card-title svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.dh-card:hover .dh-card-title svg {
+  transform: translateX(3px);
+  color: var(--da-coral-text);
+}
+
+.dh-card-desc {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--da-muted);
+}
+
+/* Set up with an AI agent: the reply above the message that asked for it. */
+
+.dh-chat {
+  width: 256px;
+  padding: 12px;
+}
+
+.dh-chat-reply {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--dh-fill);
+  font: 500 11px/1.3 var(--da-mono);
+}
+
+.dh-chat-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 6px 6px 6px 10px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.dh-send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #09090b;
+  color: #fff;
+}
+
+.dark .dh-send {
+  background: #fff;
+  color: #09090b;
+}
+
+.dh-send svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Quickstart: the new-site form, the cursor on its button. */
+
+.dh-form {
+  width: 228px;
+}
+
+.dh-form-body {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+}
+
+.dh-field-label {
+  font: 500 11px/1 var(--da-sans);
+  color: var(--dh-ink-2);
+}
+
+.dh-field {
+  padding: 6px 8px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.dh-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 4px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--dh-fill);
+  font-size: 11px;
+  text-align: center;
+}
+
+.dh-seg > span {
+  padding: 4px 0;
+  border-radius: 5px;
+  color: var(--dh-ink-2);
+}
+
+.dh-seg .dh-seg-on {
+  background: var(--dh-face);
+  color: var(--heading);
+  box-shadow: 0 1px 2px rgba(23, 23, 26, 0.12);
+}
+
+.dh-form .dh-btn {
+  margin-top: 6px;
+}
+
+.dh-form .dh-cursor {
+  right: 46px;
+  bottom: 4px;
+}
+
+/*
+ * Core concepts and Agent-ready by default: three nodes fanning in to one
+ * and out of one, on a fixed 264 by 132 board so the type stays at size.
+ */
+
+.dh-fan {
+  position: relative;
+  width: 264px;
+  height: 132px;
+}
+
+.dh-fan-lines {
+  position: absolute;
+  inset: 0;
+  width: 264px;
+  height: 132px;
+  stroke: var(--dh-ink-2);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+}
+
+.dh-node {
+  position: absolute;
+  left: 0;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 28px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 7px;
+  background: var(--dh-face);
+  box-shadow: var(--dh-lift);
+  font: 500 11px/1 var(--da-mono);
+  color: var(--heading);
+  white-space: nowrap;
+}
+
+.dh-n1 { top: 8px; }
+.dh-n2 { top: 52px; }
+.dh-n3 { top: 96px; }
+
+.dh-node.dh-hub {
+  left: 168px;
+  top: 46px;
+  height: 40px;
+  font: 500 12px/1 var(--da-sans);
+}
+
+.dh-node.dh-out {
+  left: 168px;
+}
+
+.dh-node.dh-page {
+  top: 16px;
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  justify-content: stretch;
+  height: 100px;
+  padding: 10px;
+}
+
+.dh-page-title {
+  font: 500 12px/1 var(--da-sans);
+}
+
+/* Authoring MCP Server: the tool calls an agent made, the last one live. */
+
+.dh-calls {
+  width: 248px;
+}
+
+.dh-call {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 1px solid var(--dh-hair);
+  font: 400 11px/1 var(--da-mono);
+}
+
+.dh-call:first-of-type {
+  border-top: 0;
+}
+
+.dh-call-name {
+  font-weight: 500;
+}
+
+.dh-call-arg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--dh-ink-2);
+}
+
+.dh-call .dh-live {
+  justify-self: center;
+}
+
+/* AI agent and automations: a merge in, a drafted update, a review out. */
+
+.dh-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dh-vline {
+  width: 1px;
+  height: 14px;
+  background: var(--dh-ink-2);
+  opacity: 0.45;
+}
+
+.dh-agent {
+  display: grid;
+  gap: 7px;
+  width: 200px;
+  padding: 10px 12px 12px;
+}
+
+.dh-agent-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 2px;
+  font: 500 12px/1 var(--da-sans);
+}
+
+/* Web Editor: a slash command mid-word, its menu open, a teammate present. */
+
+.dh-editor {
+  width: 236px;
+  height: 132px;
+  margin-top: -18px;
+}
+
+.dh-tools {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 32px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--dh-hair);
+}
+
+.dh-tool {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  font: 600 12px/1 var(--da-sans);
+  color: var(--dh-ink-2);
+}
+
+.dh-tool-i {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.dh-tool-u {
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.dh-tools .dh-avatar {
+  margin-left: auto;
+}
+
+.dh-editor-body {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.dh-slash {
+  font: 400 12px/1 var(--da-mono);
+}
+
+.dh-slash::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 13px;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: var(--heading);
+}
+
+.dh-menu {
+  position: absolute;
+  left: 52px;
+  top: 92px;
+  display: grid;
+  width: 124px;
+  padding: 4px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 8px;
+  background: var(--dh-face);
+  box-shadow: var(--dh-lift);
+  font-size: 12px;
+}
+
+.dh-menu > span {
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: var(--dh-ink-2);
+}
+
+.dh-menu .dh-menu-on {
+  background: var(--dh-fill);
+  color: var(--heading);
+}
+
+/* Docs as code: a branch leaving main and merging back, its preview built. */
+
+.dh-git {
+  position: relative;
+  width: 240px;
+  height: 110px;
+}
+
+.dh-git-lines {
+  position: absolute;
+  inset: 0;
+  width: 240px;
+  height: 110px;
+  stroke: var(--dh-ink-2);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+}
+
+.dh-git-lines rect {
+  fill: var(--dh-face);
+  stroke-opacity: 0.8;
+}
+
+.dh-git-lines .dh-git-merge {
+  fill: var(--da-coral);
+  stroke: none;
+}
+
+.dh-git-branch {
+  position: absolute;
+  top: 0;
+  left: 82px;
+}
+
+.dh-git-preview {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+}
+
+/* Review and approval: a request waiting, the cursor on Approve. */
+
+.dh-review {
+  display: grid;
+  gap: 8px;
+  width: 236px;
+  padding: 12px;
+}
+
+.dh-review-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.dh-review-text {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+}
+
+.dh-review-title {
+  font: 500 12px/1.2 var(--da-sans);
+}
+
+.dh-review-meta {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--dh-ink-2);
+}
+
+.dh-review-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.dh-review .dh-cursor {
+  right: 14px;
+  bottom: -2px;
+}
+
+/*
  * Overrides of the platform's `!important` utility classes go in its
  * `utilities` layer; styles/docs-theme.css explains why.
  */
@@ -559,7 +1355,7 @@
   }
 
   /* The platform sets links in running text at 600. */
-  .dai-article:has(.dh-home) .dh-links a {
+  .dai-article:has(.dh-home) :is(.dh-links a, .dh-card) {
     font-weight: 400 !important;
   }
 

@@ -2,6 +2,35 @@
 title: Release Notes
 description: 'Changes, fixes, and improvements across versions'
 ---
+<Update label="2026-12-15" description="Assistant skills, AI Assistant analytics topics, branch management, and fixes" tags={["feature","improvement","fix"]}>
+  ## Assistant skills
+
+  Add, edit, and delete skills for the AI Assistant in **Settings → AI Assistant → Skills**. Skills provide guidance for a topic and load when a reader's question matches, while custom instructions apply to every answer. Skills are stored as `SKILL.md` files under `.documentation-ai/skills/assistant/` in the documentation repository; the dashboard reads and writes those same files. Skills require a Standard plan or higher. See [Assistant skills](/ai/assistant-skills).
+
+  ## AI Assistant analytics topics
+
+  View questions by topic in the AI Assistant analytics tab, with question counts, confidence, and satisfaction for each topic. Open a topic to see its questions and their conversations. Configure topics and choose whether the AI Assistant adds topics when a question does not fit an existing one.
+
+  Topics are available on Professional and Enterprise plans. Questions asked before the site had Topics appear under **No topic**. See [Analytics overview](/analytics/overview#topics).
+
+  ## Branch management
+
+  Review branches in the Branches dialog, choose which to keep, and delete up to 15 at once. See [Branches and previews](/write-and-publish/branches-and-previews).
+
+  ## Improvements
+
+  - **Review requests**: See why a request reopened and whether a file changed after approval. See [Review and approval workflow](/write-and-publish/review-and-approval-workflow).
+  - **Bot protection**: The AI Assistant bot protection setting now links to Cloudflare Turnstile's privacy policy. See [AI Assistant](/ai/ai-assistant#bot-protection).
+
+  ## Fixes
+
+  - **Editor**: Lists and line breaks in table cells no longer end the table, and callout choices now match the kinds rendered on the site. Saving an unchanged page no longer commits editor reformatting.
+  - **Notifications**: Comment and review notifications now open their intended page and branch.
+  - **Billing**: Replacing a plan no longer causes a double charge, a plan remains active while a failed payment is retried, and a 100%-off promotion code completes checkout without a card.
+  - **Git connections**: Repository connectors now follow their repository to a new connection, and GitHub branch protection checks handle paginated rules and free-plan private repositories.
+  - **Branch previews**: Preview links now appear when their deployments are ready.
+</Update>
+
 <Update label="2026-12-14" description="Review and approval workflow, preview change markers, editor linting, related pages, navigation, and platform improvements" tags={["feature","improvement","fix"]}>
   ## Review and approval workflow
 

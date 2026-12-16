@@ -5,43 +5,47 @@
  * It changes grounds, hairlines, greys and type, and nothing about layout or
  * behaviour. Most of it is the platform's own CSS variables; the rest targets
  * the stable `dai-*` class names. The homepage adds its own layer on top in
- * styles/docs-home-v2.css, and that file reads the tokens defined here.
+ * styles/docs-home-v3.css, and that file reads the tokens defined here.
  *
- * The -v2 in both names is a cache key. The site serves custom CSS through
+ * The -v3 in both names is a cache key. The site serves custom CSS through
  * Cloudflare for four hours (max-age=14400) at a URL with no version in it,
  * and a publish does not purge it, so a changed file under the same name goes
  * live up to four hours after the page that needs it. A change that must ship
  * together with page content renames both files to the next number, and
  * updates customCss in documentation.json.
  *
- * Values come from the website's tokens (src/app/globals.css there):
- *   page #fcfcfc / #020101, card #f5f3f1 / #141312, rail-border #eeeeee /
- *   #1b1a1a, card-border #e4e4e4 / #262422, coral #ec5b5b in both themes.
+ * The ground is warm paper, #f8f7f4 (a warm near-black, #100f0d, in dark
+ * mode), so the docs read as ours: Mintlify tints its page toward its green,
+ * GitBook is white. It is drawn from the website's warm card colour, as are
+ * the hairlines and the card fill on it (#e9e6e1 rules, #e2dfda borders,
+ * #efece8 cards; #201e1b, #2a2723 and #1b1a17 in dark mode). Coral stays
+ * #ec5b5b in both themes. A gradient was tried and dropped: it sat behind
+ * the text and split the header into two bands.
  *
  * Text is neutral grey, not the website's warm greys, and comes in three
  * steps so the article leads and the navigation recedes:
- *   body (`colors.text` in documentation.json) #1d1d1f, 16.4:1 on the page;
- *   muted, for descriptions and card text, #48484e, 8.9:1;
+ *   body (`colors.text` in documentation.json) #1d1d1f, 15.7:1 on the paper;
+ *   muted, for descriptions and card text, #48484e, 8.5:1;
  *   navigation, for sidebar items, the table of contents and the inactive
- *   tabs, #52525b, 7.5:1. Hover and the current page go to the heading ink.
- * Dark mode mirrors them: #e4e4e7 at 16.4:1, #b4b4bb at 10.1:1, #a8a8b0 at
- * 8.8:1. Warm greys on a neutral page read as brown, and navigation in the
- * body colour competed with the article.
+ *   tabs, #52525b, 7.2:1. Hover and the current page go to the heading ink.
+ * Dark mode mirrors them: #e4e4e7 at 15.1:1, #b4b4bb at 9.3:1, #a8a8b0 at
+ * 8.1:1. Warm greys on the page read as brown, and navigation in the body
+ * colour competed with the article.
  */
 
 :root {
   --da-coral: #ec5b5b;
   /*
-   * Coral as text. #ec5b5b is 3.3:1 on the page, under the 4.5:1 WCAG AA asks
-   * of small text, so 12px labels and hover states use #c93a3a: 4.9:1 on the
-   * page, 4.6:1 on a card. Underlines and dots keep #ec5b5b, which only needs
-   * 3:1 as a non-text mark. Dark mode passes as is (6.2:1).
+   * Coral as text. #ec5b5b is 3.2:1 on the paper, under the 4.5:1 WCAG AA asks
+   * of small text, so 12px labels and hover states use #c93a3a: 4.7:1 on the
+   * paper. Underlines and dots keep #ec5b5b, which only needs 3:1 as a
+   * non-text mark. Dark mode passes as is (5.7:1).
    */
   --da-coral-text: #c93a3a;
   --da-muted: #48484e;
   --da-nav: #52525b;
-  --da-rule: #eeeeee;
-  --da-card: #f5f3f1;
+  --da-rule: #e9e6e1;
+  --da-card: #efece8;
   /*
    * Two families, both ones the platform already serves, so the theme
    * downloads no fonts of its own: Inter for titles, headings and text (with
@@ -52,8 +56,8 @@
   --da-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
 
   /* Platform variables */
-  --background: #fcfcfc;
-  --border-muted: #e4e4e4;
+  --background: #f8f7f4;
+  --border-muted: #e2dfda;
   --navbar-border: var(--da-rule);
   --sub-text: var(--da-muted);
   --sidebar-accent: var(--da-card);
@@ -64,13 +68,13 @@
   --da-coral-text: var(--da-coral);
   --da-muted: #b4b4bb;
   --da-nav: #a8a8b0;
-  --da-rule: #1b1a1a;
-  --da-card: #141312;
+  --da-rule: #201e1b;
+  --da-card: #1b1a17;
 
-  --background: #020101;
-  --sidebar: #020101;
+  --background: #100f0d;
+  --sidebar: #100f0d;
   --sidebar-bg: var(--background);
-  --border-muted: #262422;
+  --border-muted: #2a2723;
   --sidebar-border: var(--da-rule);
 }
 

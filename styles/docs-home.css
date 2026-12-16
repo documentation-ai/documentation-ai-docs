@@ -547,15 +547,20 @@
 
 /*
  * The hero, laid out as Mintlify's: under the description, a Quickstart
- * button, then "Set up with your AI agent" as the website's hero sets it
- * (src/components/site/agent-setup.tsx there): the agents' marks and a line
- * that opens the setup prompt, with one button that copies it
- * (scripts/copy-prompt.js). A plain <details>, so it opens without script.
+ * button and "Set up with your AI agent" side by side. The second carries the
+ * agents' marks, as the website's hero does (src/components/site/
+ * agent-setup.tsx there), and opens the setup prompt with one button that
+ * copies it (scripts/copy-prompt.js). A plain <details>, so it opens without
+ * script.
  * The drawing sits beside them from 1280px and below them under that.
  */
 
 .dh-actions {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
   margin-top: 4px;
 }
 
@@ -589,46 +594,48 @@
   height: 16px;
 }
 
-.dh-setup {
-  max-width: 30rem;
-  margin-top: 18px;
-}
-
+/* "Set up with your AI agent": a soft pill beside Quickstart, as Mintlify sets its second button. */
 .dh-setup summary {
   display: inline-flex;
-  gap: 10px;
+  gap: 9px;
   align-items: center;
-  font: 500 14px/24px var(--da-sans);
+  padding: 9px 14px 9px 16px;
+  border-radius: 999px;
+  background: var(--da-card);
+  font: 500 15px/22px var(--da-sans);
   color: var(--heading);
   list-style: none;
   cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
 .dh-setup summary::-webkit-details-marker {
   display: none;
 }
 
-.dh-setup-label {
-  text-decoration: underline;
-  text-decoration-color: var(--border-muted);
-  text-underline-offset: 4px;
-  transition: text-decoration-color 150ms ease;
+.dh-setup summary:hover,
+.dh-setup[open] summary {
+  background: color-mix(in srgb, var(--da-card), #09090b 6%);
 }
 
-.dh-setup summary:hover .dh-setup-label,
-.dh-setup[open] .dh-setup-label {
-  text-decoration-color: currentColor;
+.dark .dh-setup summary {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dark .dh-setup summary:hover,
+.dark .dh-setup[open] summary {
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .dh-marks {
   display: inline-flex;
-  gap: 6px;
+  gap: 5px;
   align-items: center;
 }
 
 .dh-mark {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
 .dh-chevron {
@@ -642,20 +649,41 @@
   transform: rotate(180deg);
 }
 
+/* The narrowest phones: the pill keeps one line by dropping the marks. */
+@media (max-width: 400px) {
+  .dh-setup summary {
+    padding: 9px 12px 9px 14px;
+    font-size: 14px;
+  }
+
+  .dh-setup .dh-marks {
+    display: none;
+  }
+}
+
+/*
+ * The prompt panel drops below the row, over what follows, as a menu does:
+ * inside the row it would open within the pill. 30rem at most, which keeps
+ * it clear of the drawing beside the title.
+ */
 .dh-setup-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 10px);
+  left: 0;
   display: grid;
   gap: 8px;
-  margin-top: 14px;
+  width: min(30rem, 100%);
   padding: 16px;
   border: 1px solid var(--border-muted);
   border-radius: 16px;
   background: var(--background);
-  box-shadow: 0 16px 40px -16px rgba(23, 23, 26, 0.22);
+  box-shadow: 0 16px 40px -16px rgba(23, 23, 26, 0.28);
 }
 
 .dark .dh-setup-panel {
   border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: none;
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.8);
 }
 
 .dh-caption {
@@ -760,16 +788,21 @@
  * the left half. The drawing is positioned against the article: the platform keeps
  * the article and the MDX container at display: block (they wrap its
  * branding footer), so neither can be a grid. The drawing ends about where
- * the left column does, and the next heading's 64px top margin clears it.
+ * the left column does, the buttons' bottom padding included (padding, as a
+ * margin there would merge with the heading's), so the next heading's 64px
+ * top margin clears it.
  */
 @media (min-width: 1280px) {
   .dai-article:has(.dh-home) {
     position: relative;
   }
 
-  .dai-article:has(.dh-home) > :is(.page-title, .page-description),
-  .dai-article:has(.dh-home) .dh-setup {
+  .dai-article:has(.dh-home) > :is(.page-title, .page-description) {
     max-width: 51%;
+  }
+
+  .dai-article:has(.dh-home) .dh-actions {
+    padding-bottom: 40px;
   }
 
   .dai-article:has(.dh-home) .dh-hero-art {
@@ -777,7 +810,7 @@
     top: 51px;
     right: 0;
     width: 45%;
-    height: 264px;
+    height: 248px;
     margin: 0;
   }
 }
@@ -942,12 +975,11 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
   background: var(--dh-fill);
-  font: 600 10px/1 var(--da-sans);
-  letter-spacing: 0.02em;
+  font: 600 11px/1 var(--da-sans);
   color: var(--heading);
 }
 
@@ -1092,7 +1124,7 @@
 .dh-agent-card {
   position: absolute;
   z-index: 1;
-  top: 132px;
+  bottom: 28px;
   left: 6%;
   width: 280px;
 }
@@ -1159,7 +1191,6 @@
   }
 
   .dh-agent-card {
-    top: auto;
     bottom: 16px;
     left: 16px;
     width: 204px;
@@ -1257,117 +1288,256 @@
   color: var(--da-muted);
 }
 
-/* Set up with an AI agent: the reply above the message that asked for it. */
+/*
+ * Set up with an AI agent: the step a person takes. The agent has added the
+ * server and waits; the sign-in window overlaps it, bleeding off the corner,
+ * the cursor on Continue. The coral is Documentation.AI's mark in that window.
+ */
 
-.dh-chat {
-  width: 256px;
+.dh-s1-chat {
+  position: absolute;
+  top: 18px;
+  left: 14px;
+  display: grid;
+  gap: 9px;
+  width: 60%;
   padding: 12px;
 }
 
-.dh-chat-reply {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  width: max-content;
-  max-width: 100%;
-  padding: 8px 10px;
-  border-radius: 8px;
+.dh-s1-you {
+  justify-self: stretch;
+  padding: 7px 10px;
+  border-radius: 10px 10px 3px 10px;
   background: var(--dh-fill);
-  font: 500 11px/1.3 var(--da-mono);
+  font-size: 12px;
+  line-height: 1.35;
 }
 
-.dh-chat-input {
+.dh-s1-row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dh-s1-wait {
+  color: var(--dh-ink-2);
+}
+
+.dh-s1-dots {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  width: 13px;
+  justify-content: center;
+}
+
+.dh-s1-dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.dh-s1-signin {
+  position: absolute;
+  top: 84px;
+  right: -12px;
+  display: grid;
+  gap: 8px;
+  width: 164px;
+  padding: 12px 24px 14px 12px;
+}
+
+.dh-s1-brand {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font: 500 11px/1 var(--da-mono);
+  color: var(--dh-ink-2);
+}
+
+.dh-s1-title {
+  font: 500 13px/1.2 var(--da-sans);
+}
+
+.dh-s1-signin .dh-cursor {
+  right: 40px;
+  bottom: 2px;
+}
+
+/*
+ * Quickstart: the first edit going out. The editor bleeds off the right and
+ * the foot, the cursor on Publish; the published toast sits in front of it.
+ */
+
+.dh-s2-editor {
+  position: absolute;
+  top: 22px;
+  right: -24px;
+  bottom: -30px;
+  left: 56px;
+}
+
+.dh-s2-head {
+  position: relative;
   display: flex;
   gap: 8px;
   align-items: center;
-  justify-content: space-between;
-  margin-top: 12px;
-  padding: 6px 6px 6px 10px;
-  border: 1px solid var(--dh-hair);
-  border-radius: 999px;
-  font-size: 12px;
+  height: 34px;
+  padding: 0 34px 0 52px;
+  border-bottom: 1px solid var(--dh-hair);
 }
 
-.dh-send {
-  display: grid;
+.dh-s2-head .dh-lights {
+  left: 11px;
+  gap: 5px;
+}
+
+.dh-s2-head .dh-lights i {
+  width: 8px;
+  height: 8px;
+}
+
+.dh-s2-path {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 400 11px/1 var(--da-mono);
+  color: var(--dh-ink-2);
+}
+
+.dh-s2-publish {
   flex: none;
+  height: 22px;
+  margin-left: auto;
+  padding: 0 10px;
+  border-radius: 6px;
+}
+
+.dh-s2-body {
+  display: grid;
+  gap: 8px;
+  max-width: 220px;
+  padding: 14px 16px;
+}
+
+.dh-s2-title {
+  margin-bottom: 2px;
+  font: 500 14px/1.2 var(--da-sans);
+}
+
+.dh-s2-editor .dh-cursor {
+  top: 20px;
+  right: 34px;
+}
+
+.dh-s2-toast {
+  position: absolute;
+  bottom: 18px;
+  left: 14px;
+}
+
+/*
+ * Core concepts: two ways to write, always in sync. The web editor's page and
+ * the same callout as MDX overlap, joined by the sync mark, the coral.
+ */
+
+.dh-s3-page {
+  position: absolute;
+  top: 18px;
+  left: 14px;
+  width: 58%;
+  height: 150px;
+  overflow: hidden;
+}
+
+.dh-s3-body {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+
+.dh-s3-title {
+  margin-bottom: 2px;
+  font: 500 13px/1.2 var(--da-sans);
+}
+
+.dh-s3-callout {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 2px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--dh-fill);
+}
+
+.dh-s3-callout svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--dh-ink-2);
+}
+
+.dh-s3-callout .dh-bar {
+  flex: 1;
+}
+
+.dh-s3-code {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  width: 60%;
+  height: 120px;
+  overflow: hidden;
+}
+
+.dh-s3-lines {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  font: 400 11px/1.3 var(--da-mono);
+  white-space: nowrap;
+}
+
+.dh-s3-indent {
+  padding-left: 14px;
+  color: var(--dh-ink-2);
+}
+
+.dh-s3-tag {
+  font-weight: 500;
+}
+
+.dh-s3-attr {
+  color: var(--dh-ink-2);
+}
+
+.dh-s3-sync {
+  position: absolute;
+  z-index: 1;
+  top: 58px;
+  left: calc(40% - 13px);
+  display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 999px;
-  background: #09090b;
+  background: var(--da-coral);
   color: #fff;
+  box-shadow: var(--dh-lift);
 }
 
-.dark .dh-send {
-  background: #fff;
-  color: #09090b;
-}
-
-.dh-send svg {
+.dh-s3-sync svg {
   width: 13px;
   height: 13px;
 }
 
-/* Quickstart: the new-site form, the cursor on its button. */
-
-.dh-form {
-  width: 228px;
-}
-
-.dh-form-body {
-  display: grid;
-  gap: 6px;
-  padding: 12px;
-}
-
-.dh-field-label {
-  font: 500 11px/1 var(--da-sans);
-  color: var(--dh-ink-2);
-}
-
-.dh-field {
-  padding: 6px 8px;
-  border: 1px solid var(--dh-hair);
-  border-radius: 6px;
-  font-size: 12px;
-}
-
-.dh-seg {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: 4px;
-  padding: 2px;
-  border-radius: 7px;
-  background: var(--dh-fill);
-  font-size: 11px;
-  text-align: center;
-}
-
-.dh-seg > span {
-  padding: 4px 0;
-  border-radius: 5px;
-  color: var(--dh-ink-2);
-}
-
-.dh-seg .dh-seg-on {
-  background: var(--dh-face);
-  color: var(--heading);
-  box-shadow: 0 1px 2px rgba(23, 23, 26, 0.12);
-}
-
-.dh-form .dh-btn {
-  margin-top: 6px;
-}
-
-.dh-form .dh-cursor {
-  right: 46px;
-  bottom: 4px;
-}
-
 /*
- * Core concepts and Agent-ready by default: three nodes fanning in to one
- * and out of one, on a fixed 264 by 132 board so the type stays at size.
+ * Agent-ready by default: one page fanning out to three nodes, on a fixed
+ * 264 by 132 board so the type stays at size.
  */
 
 .dh-fan {
@@ -1407,13 +1577,6 @@
 .dh-n1 { top: 8px; }
 .dh-n2 { top: 52px; }
 .dh-n3 { top: 96px; }
-
-.dh-node.dh-hub {
-  left: 168px;
-  top: 46px;
-  height: 40px;
-  font: 500 12px/1 var(--da-sans);
-}
 
 .dh-node.dh-out {
   left: 168px;

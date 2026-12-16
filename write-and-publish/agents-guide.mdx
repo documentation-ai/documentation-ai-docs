@@ -162,7 +162,7 @@ Each feature links to its docs page. Read the page before you use a feature. To 
 
 Each rule says what to do, why, and what to do instead.
 
-- **Read a page before you change it, and keep its frontmatter.** The frontmatter between the `---` lines holds the page's title, description, and SEO settings, and a teammate may have changed the page since you last read it. Change only what the task needs.
+- **Read a page before you change it, and keep its frontmatter.** The frontmatter at the top of the page holds its title, description, and SEO settings, and a teammate may have changed the page since you last read it. Change only what the task needs.
 - **Add every new page to `navigation`.** A page that isn't in `navigation` is never published: readers can't open it, and search and llms.txt leave it out. Put it in the group where it belongs, with its path written without `.mdx`.
 - **When you rename or move a page, keep its old address working.** A page's address comes from where its file sits in the repository, so a rename breaks every link and bookmark to it. Change its path in `navigation`, update the links to it on other pages, and add a redirect from the old address to the new one in `redirects`. The Authoring MCP Server's `move_page` does all three for you.
 - **Keep `documentation.json` valid JSON.** If the file can't be read, the deployment stops. Before you add a setting, check its name and values with `get_config_reference` or the documentation.json schema: the site ignores a key it doesn't know, such as a setting from another documentation platform.

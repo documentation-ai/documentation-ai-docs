@@ -11,24 +11,38 @@
  *   page #fcfcfc / #020101, card #f5f3f1 / #141312, rail-border #eeeeee /
  *   #1b1a1a, card-border #e4e4e4 / #262422, coral #ec5b5b in both themes.
  *
- * Docs text runs darker than the website's, which is set for short decks
- * rather than long reading. Body text (`colors.text` in documentation.json) is
- * #2a2422, 14.9:1 on the page, and the muted grey for descriptions, card text
- * and the table of contents is #473c39 (the website's article body), 10.4:1.
- * Dark mode mirrors them: #ebe9e6 at 17.2:1 and #cdc8c3 at 12.6:1. The
- * website's own ink-muted (#6b645b, 5.7:1) read as too light in the docs.
+ * Text is neutral grey, not the website's warm greys, and comes in three
+ * steps so the article leads and the navigation recedes:
+ *   body (`colors.text` in documentation.json) #1d1d1f, 16.4:1 on the page;
+ *   muted, for descriptions and card text, #48484e, 8.9:1;
+ *   navigation, for sidebar items, the table of contents and the inactive
+ *   tabs, #52525b, 7.5:1. Hover and the current page go to the heading ink.
+ * Dark mode mirrors them: #e4e4e7 at 16.4:1, #b4b4bb at 10.1:1, #a8a8b0 at
+ * 8.8:1. Warm greys on a neutral page read as brown, and navigation in the
+ * body colour competed with the article.
  */
-
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Merriweather:wght@400&display=swap");
 
 :root {
   --da-coral: #ec5b5b;
-  --da-muted: #473c39;
+  /*
+   * Coral as text. #ec5b5b is 3.3:1 on the page, under the 4.5:1 WCAG AA asks
+   * of small text, so 12px labels and hover states use #c93a3a: 4.9:1 on the
+   * page, 4.6:1 on a card. Underlines and dots keep #ec5b5b, which only needs
+   * 3:1 as a non-text mark. Dark mode passes as is (6.2:1).
+   */
+  --da-coral-text: #c93a3a;
+  --da-muted: #48484e;
+  --da-nav: #52525b;
   --da-rule: #eeeeee;
   --da-card: #f5f3f1;
-  --da-serif: "Merriweather", Georgia, serif;
-  --da-display: "Geist", "Inter", system-ui, sans-serif;
-  --da-mono: "Geist Mono", ui-monospace, monospace;
+  /*
+   * Two families, both ones the platform already serves, so the theme
+   * downloads no fonts of its own: Inter for titles, headings and text (with
+   * its metric-matched fallback), JetBrains Mono for code and the small
+   * uppercase labels, so code and labels share one monospace.
+   */
+  --da-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --da-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
 
   /* Platform variables */
   --background: #fcfcfc;
@@ -40,7 +54,9 @@
 }
 
 .dark {
-  --da-muted: #cdc8c3;
+  --da-coral-text: var(--da-coral);
+  --da-muted: #b4b4bb;
+  --da-nav: #a8a8b0;
   --da-rule: #1b1a1a;
   --da-card: #141312;
 
@@ -53,7 +69,7 @@
 
 /*
  * Text colours. Headings and body come from `colors` in documentation.json,
- * set to the website's ink (mauve-950) and a darker warm body (#2a2422). The
+ * set to the website's ink (mauve-950) and a neutral body (#1d1d1f). The
  * description under a page title is a deck, so it takes the website's muted
  * grey on every page, the homepage included.
  */
@@ -67,6 +83,31 @@
 
 .dai-article a {
   border-bottom-color: var(--da-coral);
+}
+
+/*
+ * Steps hold a page's instructions, so their text takes the body colour. The
+ * platform sets it in the muted grey, which reads as secondary.
+ */
+
+.dai-step-content .text-muted-foreground {
+  color: var(--body);
+}
+
+/*
+ * List items take the paragraphs' line height (1.75 on desktop, 1.5 on a
+ * phone) rather than the platform's 1.6, so a list reads at the same density
+ * as the prose around it. Lists with a class are the homepage's own layout.
+ */
+
+.dai-article .mdx-container :is(ul, ol):not([class]) > li {
+  line-height: 1.75;
+}
+
+@media (max-width: 768px) {
+  .dai-article .mdx-container :is(ul, ol):not([class]) > li {
+    line-height: 1.5;
+  }
 }
 
 /* The active page in the sidebar sits on the website's soft fill. */
@@ -85,19 +126,66 @@
  */
 
 @layer utilities {
-  /* Page title: the website's serif, at its one weight. */
+  /* Page title: Inter 500, tracked in a little at display size. */
   .dai-article .page-title {
-    font-family: var(--da-serif) !important;
-    font-weight: 400 !important;
-    letter-spacing: -0.01em !important;
+    font-family: var(--da-sans) !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
     line-height: 1.2 !important;
   }
 
-  /* Headings inside a page: Geist 500, as in the website's articles. */
+  /*
+   * Headings inside a page: Inter 500, the same family as the text, at 1.3
+   * line height. The platform's 1.5 splits a heading that wraps into what
+   * reads as two.
+   */
   .dai-article :is(h2, h3, h4):not(.page-title) {
-    font-family: var(--da-display) !important;
+    font-family: var(--da-sans) !important;
     font-weight: 500 !important;
     letter-spacing: -0.02em !important;
+    line-height: 1.3 !important;
+  }
+
+  /*
+   * Heading sizes, one step under the platform's: title 30px (from 32px),
+   * section 22px (from 24px), subsection 18px (from 20px). With 16px body
+   * text, the platform's scale made section headings shout. Phones and tablets
+   * already get 20px and 22px sections from the platform, so the section and
+   * subsection sizes apply from 1024px only, and never enlarge a heading.
+   */
+  .dai-article .page-title {
+    font-size: 30px !important;
+  }
+
+  /*
+   * Tracking eases as headings get smaller, as Inter's own guidance has it:
+   * -0.02em on the title (set above), -0.015em on sections, -0.01em on
+   * subsections. Text and navigation keep the font's normal spacing.
+   */
+  .dai-article h2:not(.page-title) {
+    letter-spacing: -0.015em !important;
+  }
+
+  .dai-article :is(h3, h4):not(.page-title) {
+    letter-spacing: -0.01em !important;
+  }
+
+  @media (min-width: 1024px) {
+    .dai-article h2:not(.page-title) {
+      font-size: 22px !important;
+    }
+
+    .dai-article h3:not(.page-title) {
+      font-size: 18px !important;
+    }
+  }
+
+  /*
+   * Callout text in the body colour. The kind's colour stays on the icon and
+   * the fill; a whole paragraph of blue reads as a link, and is harder to read.
+   */
+  [data-component="Callout"] :is(p, li) {
+    color: var(--body) !important;
   }
 
   /* Breadcrumbs above the title read as the website's eyebrow. */
@@ -112,7 +200,7 @@
   }
 
   .dai-breadcrumbs a {
-    color: var(--da-coral) !important;
+    color: var(--da-coral-text) !important;
   }
 
   /* Card descriptions in the muted grey, as on the website's cards. */
@@ -128,6 +216,52 @@
     font-weight: 500 !important;
     letter-spacing: 0.1em !important;
     text-transform: uppercase;
-    color: var(--da-muted) !important;
+    color: var(--heading) !important;
+  }
+
+  /*
+   * Navigation: sidebar items (pages, and the collapsible groups), the table
+   * of contents and the top tabs, in the navigation grey at 15px, so they
+   * recede behind the article. Hover and the current page or tab take the
+   * heading ink; the current page keeps the platform's weight and fill.
+   * Mintlify and GitBook both sit at 14px; 15px reads easier at the cost of a
+   * sidebar about 4% longer. The table of contents stays 14px.
+   */
+  .dai-sidebar-page,
+  .dai-sidebar-page-group-title {
+    font-size: 15px !important;
+    color: var(--da-nav) !important;
+  }
+
+  .dai-sidebar-page svg,
+  .dai-sidebar-page-group-title svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  .dai-sidebar-page:hover,
+  .dai-sidebar-page-group-title:hover,
+  .dai-sidebar-page.dai-sidebar-page-active {
+    color: var(--heading) !important;
+  }
+
+  .dai-toc-item:not(.dai-toc-item-active) {
+    color: var(--da-nav) !important;
+  }
+
+  .dai-toc-item:not(.dai-toc-item-active):hover {
+    color: var(--heading) !important;
+  }
+
+  .dai-navbar-tabs a {
+    font-size: 15px !important;
+  }
+
+  .dai-navbar-tabs a.text-body {
+    color: var(--da-nav) !important;
+  }
+
+  .dai-navbar-tabs a.text-body:hover {
+    color: var(--heading) !important;
   }
 }

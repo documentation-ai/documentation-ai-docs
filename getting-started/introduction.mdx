@@ -1,142 +1,284 @@
 ---
-title: Get started with Documentation.AI
-description: >-
-  Set up your documentation. Update it from the web editor, your IDE, or your AI
-  tools through the MCP server, or let our AI agent keep every page current as
-  your product changes.
+title: Documentation.AI docs
+description: Set up, write, and publish docs from your AI agent, your IDE, or the web editor.
 ---
-{/* The painted steps and the migration row are plain HTML, styled by
-  * styles/docs-home.css, so they render on the server with the rest of the
-  * page. `dh-home` scopes those styles to this page. Text stays on the same
-  * line as its tag: MDX wraps text on a line of its own in a paragraph. */}
+{/* A hub, not a tutorial. The hero is laid out as Mintlify's: title,
+  * description, then a Quickstart button and "Set up with your AI agent" side
+  * by side, on the left; a drawing of an agent doing the setup on the right. The agent
+  * line opens the setup prompt with its copy button, as the website's hero
+  * does: a plain <details>, so it opens without script. The copy button runs
+  * on scripts/copy-prompt.js.
+  * Then one grid of drawn cards per job, the Topics index and the
+  * migration row. Each section's detail lives on the page it links
+  * to. The drawings, cards and migration row are plain HTML, styled by
+  * styles/docs-home.css, so they render on the server and follow the theme;
+  * their `dh-home` class scopes those styles to this page. Text stays on the
+  * same line as its tag: MDX wraps text on a line of its own in a paragraph.
+  * The drawings are aria-hidden, since each card's title and description
+  * already say what it shows. */}
 
-## Start here
-
-From an empty documentation to docs that stay current.&#x20;
-
-<div className="dh-home">
-<ol className="dh-steps">
-<li>
-<a className="dh-step" href="/docs/getting-started/quickstart">
-<div className="dh-painting dh-painting-sunrise">
-<span className="dh-step-n">01</span>
-<span className="dh-step-title">Set up your docs</span>
+<div className="dh-actions dh-home">
+<a className="dh-button" href="/docs/getting-started/quickstart">Quickstart<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+<details className="dh-setup">
+<summary><span className="dh-marks"><svg className="dh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></svg><svg className="dh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></svg><svg className="dh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23" /></svg></span><span className="dh-setup-label">Set up with your AI agent</span><svg className="dh-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+<div className="dh-setup-panel">
+<span className="dh-caption">Paste into your agent</span>
+<div className="dh-prompt">
+<span className="dh-prompt-text">Set up Documentation.AI for me. Follow the instructions at https://documentation.ai/docs/setup.md</span>
+<button type="button" className="dh-prompt-copy" data-copy="Set up Documentation.AI for me. Follow the instructions at https://documentation.ai/docs/setup.md" aria-label="Copy prompt" data-copied-label="Prompt copied"><svg className="dh-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><svg className="dh-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button>
+</div>
+<span className="dh-prompt-note">Works in Claude Code, Codex, Cursor, VS Code, Claude, and ChatGPT.</span>
+</div>
+</details>
 </div>
 
-<div className="dh-step-copy">
-<span className="dh-step-desc">Sign up, choose how you'll write, and publish your first edit in minutes.</span>
-<span className="dh-explore">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+<div className="dh-hero-art dh-painting dh-painting-sunrise dh-home" aria-hidden="true">
+<div className="dh-glass dh-site">
+<div className="dh-face">
+<div className="dh-site-bar"><span className="dh-lights"><i /><i /><i /></span><span className="dh-site-url">acme.documentation.ai</span></div>
+<div className="dh-site-head"><span className="dh-site-logo">A</span><span className="dh-site-brand">Acme</span><span className="dh-site-search">Search</span></div>
+<div className="dh-site-body">
+<div className="dh-site-nav"><span className="dh-site-nav-on">Getting started</span><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /></div>
+<div className="dh-site-page">
+<span className="dh-site-title">Getting started</span>
+<span className="dh-bar dh-w100" />
+<span className="dh-bar dh-w80" />
+<span className="dh-site-callout"><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /></span>
+<span className="dh-bar dh-w100" />
+<span className="dh-bar dh-w60" />
 </div>
+</div>
+</div>
+</div>
+
+<div className="dh-glass dh-glass-sm dh-agent-card">
+<div className="dh-face">
+<span className="dh-agent-card-head">Claude Code</span>
+<span className="dh-agent-card-prompt">Set up Documentation.AI for me.<span className="dh-agent-card-rest"> Follow the instructions at documentation.ai/docs/setup.md</span></span>
+<span className="dh-agent-card-done"><i className="dh-live" /><span>Published Getting started</span><span className="dh-log-time">1:14</span></span>
+</div>
+</div>
+</div>
+
+## Get started
+
+<div className="dh-cards dh-home">
+<a className="dh-card" href="/docs/setup">
+<div className="dh-art dh-art-chat" aria-hidden="true">
+<div className="dh-win dh-s1-chat">
+<span className="dh-s1-you">Set up Documentation.AI</span>
+<span className="dh-s1-row"><svg className="dh-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span>Server added</span></span>
+<span className="dh-s1-row dh-s1-wait"><span className="dh-s1-dots"><i /><i /><i /></span><span>Waiting on you</span></span>
+</div>
+<div className="dh-win dh-s1-signin">
+<span className="dh-s1-brand"><i className="dh-live" />Documentation.AI</span>
+<span className="dh-s1-title">Sign in to continue</span>
+<span className="dh-btn">Continue</span>
+<svg className="dh-cursor" viewBox="0 0 24 24"><path d="M4.04 2.88a.75.75 0 0 1 .98-.98l15.5 6.5a.75.75 0 0 1-.06 1.4l-6.03 1.9-1.9 6.03a.75.75 0 0 1-1.4.06z" /></svg>
+</div>
+</div>
+
+<span className="dh-card-title">Set up with an AI agent<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+<span className="dh-card-desc">One message, and your agent creates your site and publishes its first page.</span>
 </a>
-</li>
 
-<li>
-<a className="dh-step" href="/docs/getting-started/core-concepts">
-<div className="dh-painting dh-painting-valley">
-<span className="dh-step-n">02</span>
-<span className="dh-step-title">Learn the core concepts</span>
+<a className="dh-card" href="/docs/getting-started/quickstart">
+<div className="dh-art dh-art-form" aria-hidden="true">
+<div className="dh-win dh-s2-editor">
+<div className="dh-s2-head"><span className="dh-lights"><i /><i /><i /></span><span className="dh-s2-path">getting-started.mdx</span><span className="dh-btn dh-s2-publish">Publish</span></div>
+<div className="dh-s2-body">
+<span className="dh-s2-title">Getting started</span>
+<span className="dh-bar dh-w100" />
+<span className="dh-bar dh-w80" />
+<span className="dh-site-callout"><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /></span>
+<span className="dh-bar dh-w60" />
+</div>
+<svg className="dh-cursor" viewBox="0 0 24 24"><path d="M4.04 2.88a.75.75 0 0 1 .98-.98l15.5 6.5a.75.75 0 0 1-.06 1.4l-6.03 1.9-1.9 6.03a.75.75 0 0 1-1.4.06z" /></svg>
+</div>
+<span className="dh-chip dh-s2-toast"><i className="dh-live" />Published</span>
 </div>
 
-<div className="dh-step-copy">
-<span className="dh-step-desc">How the AI features, the two ways to write, and components fit together.</span>
-<span className="dh-explore">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-</div>
+<span className="dh-card-title">Quickstart<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+<span className="dh-card-desc">Sign up in the dashboard, choose how you'll write, and publish a first edit.</span>
 </a>
-</li>
 
-<li>
-<a className="dh-step" href="/docs/customize/custom-domain">
-<div className="dh-painting dh-painting-sunset">
-<span className="dh-step-n">03</span>
-<span className="dh-step-title">Go live on your domain</span>
+<a className="dh-card" href="/docs/getting-started/core-concepts">
+<div className="dh-art dh-art-concepts" aria-hidden="true">
+<div className="dh-win dh-s3-page">
+<div className="dh-win-head"><span className="dh-lights"><i /><i /><i /></span><span className="dh-win-title">Web editor</span></div>
+<div className="dh-s3-body">
+<span className="dh-s3-title">Quickstart</span>
+<span className="dh-bar dh-w100" />
+<span className="dh-bar dh-w80" />
+<span className="dh-s3-callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg><span className="dh-bar dh-w80" /></span>
+</div>
+</div>
+<div className="dh-win dh-s3-code">
+<div className="dh-win-head"><span className="dh-lights"><i /><i /><i /></span><span className="dh-win-title">quickstart.mdx</span></div>
+<div className="dh-s3-lines">
+<span><span className="dh-s3-tag">&lt;Callout</span> <span className="dh-s3-attr">kind="tip"</span><span className="dh-s3-tag">&gt;</span></span>
+<span className="dh-s3-indent">Run the CLI first.</span>
+<span><span className="dh-s3-tag">&lt;/Callout&gt;</span></span>
+</div>
+</div>
+<span className="dh-s3-sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" /></svg></span>
 </div>
 
-<div className="dh-step-copy">
-<span className="dh-step-desc">Connect your own domain, or serve your docs under a path like /docs.</span>
-<span className="dh-explore">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-</div>
+<span className="dh-card-title">Core concepts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+<span className="dh-card-desc">How the AI features, the two ways to write, and components fit together.</span>
 </a>
-</li>
-
-<li>
-<a className="dh-step" href="/docs/ai/automations">
-<div className="dh-painting dh-painting-night">
-<span className="dh-step-n">04</span>
-<span className="dh-step-title">Keep docs up to date</span>
 </div>
 
-<div className="dh-step-copy">
-<span className="dh-step-desc">Set up an automation, and the AI agent drafts updates from code changes, changelogs, and user feedback.</span>
-<span className="dh-explore">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+## Work with agents
+
+<div className="dh-cards dh-home">
+<a className="dh-card" href="/docs/ai/authoring-mcp-server">
+<div className="dh-art dh-art-mcp" aria-hidden="true">
+<div className="dh-win dh-calls">
+<div className="dh-win-head"><span className="dh-lights"><i /><i /><i /></span><span className="dh-win-title">documentation-ai</span></div>
+<div className="dh-call"><span className="dh-call-name">create_page</span><span className="dh-call-arg">pricing.mdx</span><svg className="dh-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div>
+<div className="dh-call"><span className="dh-call-name">update_page</span><span className="dh-call-arg">quickstart.mdx</span><svg className="dh-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div>
+<div className="dh-call"><span className="dh-call-name">publish</span><span className="dh-call-arg">live</span><i className="dh-live" /></div>
 </div>
+</div>
+
+<span className="dh-card-title">Authoring MCP Server<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+<span className="dh-card-desc">Write, review, and publish from Claude Code, Cursor, Codex, Claude, or ChatGPT.</span>
 </a>
-</li>
-</ol>
+
+<a className="dh-card" href="/docs/ai/ai-documentation-agent">
+<div className="dh-art dh-art-flow" aria-hidden="true">
+<div className="dh-flow">
+<span className="dh-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M6 21V9a9 9 0 0 0 9 9" /></svg>PR #482 merged</span>
+<span className="dh-vline" />
+<div className="dh-win dh-agent">
+<span className="dh-agent-head"><i className="dh-live" />Agent drafted 2 updates</span>
+<span className="dh-bar dh-w80" />
+<span className="dh-bar dh-w60" />
+</div>
+<span className="dh-vline" />
+<span className="dh-chip">Ready for review</span>
+</div>
 </div>
 
-## Explore the docs
+<span className="dh-card-title">AI agent and automations<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+<span className="dh-card-desc">Drafts updates from code changes, changelogs, and user feedback, on merge or a schedule.</span>
+</a>
 
-Everything the platform does, from writing to AI access.
+<a className="dh-card" href="/docs/ai/reader-mcp-server">
+<div className="dh-art dh-art-ready" aria-hidden="true">
+<div className="dh-fan">
+<svg className="dh-fan-lines" viewBox="0 0 264 132" fill="none"><path d="M96 66C132 66 132 22 168 22" /><path d="M96 66H168" /><path d="M96 66C132 66 132 110 168 110" /></svg>
+<span className="dh-node dh-page"><span className="dh-page-title">Quickstart</span><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /><span className="dh-bar dh-w80" /></span>
+<span className="dh-node dh-out dh-n1"><i className="dh-live" />/_mcp</span>
+<span className="dh-node dh-out dh-n2">llms.txt</span>
+<span className="dh-node dh-out dh-n3">quickstart.md</span>
+</div>
+</div>
+
+<span className="dh-card-title">Agent-ready by default<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+<span className="dh-card-desc">Every site serves its own MCP server, llms.txt, and Markdown pages to your readers' agents.</span>
+</a>
+</div>
+
+## Write and publish
+
+<div className="dh-cards dh-home">
+<a className="dh-card" href="/docs/write-and-publish/web-editor">
+<div className="dh-art dh-art-editor" aria-hidden="true">
+<div className="dh-win dh-editor">
+<div className="dh-tools"><span className="dh-tool dh-tool-b">B</span><span className="dh-tool dh-tool-i">I</span><span className="dh-tool dh-tool-u">U</span><span className="dh-avatar dh-avatar-live">PS</span></div>
+<div className="dh-editor-body">
+<span className="dh-bar dh-w80" />
+<span className="dh-bar dh-w60" />
+<span className="dh-slash">/ste</span>
+</div>
+<div className="dh-menu"><span className="dh-menu-on">Steps</span><span>Callout</span></div>
+</div>
+</div>
+
+<span className="dh-card-title">Web Editor<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+<span className="dh-card-desc">Visual editing with live collaboration and inline comments. No Git required.</span>
+</a>
+
+<a className="dh-card" href="/docs/write-and-publish/code-editor">
+<div className="dh-art dh-art-git" aria-hidden="true">
+<div className="dh-git">
+<svg className="dh-git-lines" viewBox="0 0 240 110" fill="none"><path d="M8 80H232" /><path d="M56 80C80 80 76 32 100 32H148C172 32 168 80 192 80" /><rect x="36" y="76" width="8" height="8" /><rect x="96" y="28" width="8" height="8" /><rect x="140" y="28" width="8" height="8" /><rect className="dh-git-merge" x="188" y="76" width="8" height="8" /></svg>
+<span className="dh-chip dh-git-branch">docs/pricing</span>
+<span className="dh-chip dh-git-preview"><svg className="dh-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Preview ready</span>
+</div>
+</div>
+
+<span className="dh-card-title">Docs as code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+<span className="dh-card-desc">MDX in your own editor, with branches, pull requests, and preview builds.</span>
+</a>
+
+<a className="dh-card" href="/docs/write-and-publish/review-and-approval-workflow">
+<div className="dh-art dh-art-review" aria-hidden="true">
+<div className="dh-win dh-review">
+<div className="dh-review-head"><span className="dh-avatar">MK</span><span className="dh-review-text"><span className="dh-review-title">Update pricing page</span><span className="dh-review-meta">Approval requested</span></span><i className="dh-live" /></div>
+<span className="dh-bar dh-w80" />
+<span className="dh-bar dh-w60" />
+<div className="dh-review-actions"><span className="dh-btn dh-btn-ghost">Request changes</span><span className="dh-btn">Approve</span></div>
+<svg className="dh-cursor" viewBox="0 0 24 24"><path d="M4.04 2.88a.75.75 0 0 1 .98-.98l15.5 6.5a.75.75 0 0 1-.06 1.4l-6.03 1.9-1.9 6.03a.75.75 0 0 1-1.4.06z" /></svg>
+</div>
+</div>
+
+<span className="dh-card-title">Review and approval<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+<span className="dh-card-desc">Changes reach your live site only after an approver signs them off.</span>
+</a>
+</div>
+
+## Topics
 
 <Columns cols="3">
-  <Card title="Web Editor" href="/write-and-publish/web-editor" icon="square-pen" horizontal="false">
-    Visual editing, no Git required.
-  </Card>
-
-  <Card title="Docs as Code & Git" href="/write-and-publish/code-editor" icon="git-branch" horizontal="false">
-    Branches, PRs, preview builds.
-  </Card>
-
-  <Card title="Collaboration & Comments" href="/write-and-publish/collaboration" icon="users" horizontal="false">
-    Live editing, inline comments, mentions.
-  </Card>
-
-  <Card title="Reusable Snippets" href="/write-and-publish/snippets" icon="layers" horizontal="false">
-    Write once (text or React), update everywhere.
-  </Card>
-
   <Card title="Components" href="/components/components" icon="component" horizontal="false">
-    Beautiful components designed for documentation.
+    Cards, steps, tabs, code groups, and more.
   </Card>
 
-  <Card title="AI Agent & Automations" href="/ai/ai-documentation-agent" icon="bot" horizontal="false">
-    Drafts updates from code, changelogs, and user feedback, on merge or a schedule.
+  <Card title="Reusable snippets" href="/write-and-publish/snippets" icon="layers" horizontal="false">
+    Write once, update everywhere.
   </Card>
 
-  <Card title="Connectors" href="/integrations/overview" icon="plug" horizontal="false">
-    GitHub, GitLab, Jira, Confluence, user feedback.
-  </Card>
-
-  <Card title="Analytics & AI Insights" href="/analytics/overview" icon="chart-column" horizontal="false">
-    Traffic, ratings, and the questions Ask AI answered with low confidence.
-  </Card>
-
-  <Card title="API Docs & Playground" href="/api-documentation-and-playground/openapi-import" icon="braces" horizontal="false">
+  <Card title="API docs and playground" href="/api-documentation-and-playground/openapi-import" icon="braces" horizontal="false">
     OpenAPI in, live try-it console out.
   </Card>
 
-  <Card title="Access Control" href="/customize/access-control/overview" icon="shield-check" horizontal="false">
-    SSO, JWT, OAuth 2.0, role-based access.
+  <Card title="Custom domain" href="/customize/custom-domain" icon="globe" horizontal="false">
+    Your own domain, or a path like /docs.
   </Card>
 
-  <Card title="Versions & Localization" href="/organize/localization" icon="languages" horizontal="false">
+  <Card title="Branding" href="/customize/branding" icon="palette" horizontal="false">
+    Colors, logo, fonts, and custom CSS.
+  </Card>
+
+  <Card title="Access control" href="/customize/access-control/overview" icon="shield-check" horizontal="false">
+    SSO, JWT, OAuth 2.0, and roles.
+  </Card>
+
+  <Card title="Versions and localization" href="/organize/localization" icon="languages" horizontal="false">
     Ship docs in every language and version.
   </Card>
 
-  <Card title="Embedded Docs" href="/embedded-docs/overview" icon="app-window" horizontal="false">
+  <Card title="AI Assistant" href="/ai/ai-assistant" icon="sparkles" horizontal="false">
+    Cited answers for your readers, scored by confidence.
+  </Card>
+
+  <Card title="Analytics and AI insights" href="/analytics/overview" icon="chart-column" horizontal="false">
+    Traffic, ratings, and the questions AI could not answer.
+  </Card>
+
+  <Card title="Connectors" href="/integrations/overview" icon="plug" horizontal="false">
+    GitHub, GitLab, Jira, Confluence, and feedback.
+  </Card>
+
+  <Card title="Embedded docs" href="/embedded-docs/overview" icon="app-window" horizontal="false">
     Docs and the AI Assistant inside your product.
   </Card>
 
-  <Card title="AI Assistant" href="/ai/ai-assistant" icon="sparkles" horizontal="false">
-    Cited answers inside your docs, scored by confidence.
-  </Card>
-
-  <Card title="Authoring MCP Server" href="/ai/authoring-mcp-server" icon="file-pen" horizontal="false">
-    Your team writes docs from Cursor or Claude Code.
-  </Card>
-
-  <Card title="llms.txt & GEO" href="/seo-and-geo/robots-txt-and-llm-txt" icon="file-text" horizontal="false">
-    Discoverable to every model.
+  <Card title="SEO and GEO" href="/seo-and-geo/robots-txt-and-llm-txt" icon="file-text" horizontal="false">
+    Found by search engines and every model.
   </Card>
 </Columns>
 
@@ -144,7 +286,7 @@ Everything the platform does, from writing to AI access.
   * finishing, with invented numbers, and the preview a reader checks before
   * going live. The contact page lives on the website, not under /docs. */}
 
-<div className="dh-split">
+<div className="dh-split dh-home">
 <div className="dh-split-copy">
 <div className="dh-eyebrow">Migration</div>
 <h2>Moving from another platform?</h2>
@@ -206,4 +348,3 @@ Everything the platform does, from writing to AI access.
 </div>
 </div>
 </div>
-

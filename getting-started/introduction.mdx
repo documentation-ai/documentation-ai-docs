@@ -1,142 +1,150 @@
 ---
 title: Get started with Documentation.AI
 description: >-
-  Set up your documentation. Update it from the web editor, your IDE, or your AI
-  tools through the MCP server, or let our AI agent keep every page current as
-  your product changes.
+  Documentation your team and your AI agents write together, and your readers
+  and their agents can use. Set it up with one message to your agent.
 ---
-{/* The painted steps and the migration row are plain HTML, styled by
-  * styles/docs-home.css, so they render on the server with the rest of the
-  * page. `dh-home` scopes those styles to this page. Text stays on the same
-  * line as its tag: MDX wraps text on a line of its own in a paragraph. */}
+{/* A hub, not a tutorial: the setup block, then one link grid per job. Each
+  * section's detail lives on the page it links to, so this page stays short.
+  * Platform components throughout, so it reads as documentation. The
+  * migration row near the foot is plain HTML, styled by
+  * styles/docs-home.css; its `dh-home` class scopes those styles to this
+  * page. */}
 
-## Start here
+<CodeGroup tabs="Agent prompt,Claude Code,Codex,Cursor,VS Code">
+```text wrap
+Set up Documentation.AI for me. Follow the instructions at https://documentation.ai/docs/setup.md
+```
 
-From an empty documentation to docs that stay current.&#x20;
+```bash
+claude mcp add --transport http --scope user documentation-ai https://api.documentation.ai/mcp
+```
 
-<div className="dh-home">
-<ol className="dh-steps">
-<li>
-<a className="dh-step" href="/docs/getting-started/quickstart">
-<div className="dh-painting dh-painting-sunrise">
-<span className="dh-step-n">01</span>
-<span className="dh-step-title">Set up your docs</span>
-</div>
+```bash
+codex mcp add documentation-ai --url https://api.documentation.ai/mcp
+```
 
-<div className="dh-step-copy">
-<span className="dh-step-desc">Sign up, choose how you'll write, and publish your first edit in minutes.</span>
-<span className="dh-explore">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-</div>
-</a>
-</li>
+```json
+{
+  "mcpServers": {
+    "documentation-ai": {
+      "url": "https://api.documentation.ai/mcp"
+    }
+  }
+}
+```
 
-<li>
-<a className="dh-step" href="/docs/getting-started/core-concepts">
-<div className="dh-painting dh-painting-valley">
-<span className="dh-step-n">02</span>
-<span className="dh-step-title">Learn the core concepts</span>
-</div>
+```json
+{
+  "servers": {
+    "documentation-ai": {
+      "type": "http",
+      "url": "https://api.documentation.ai/mcp"
+    }
+  }
+}
+```
+</CodeGroup>
 
-<div className="dh-step-copy">
-<span className="dh-step-desc">How the AI features, the two ways to write, and components fit together.</span>
-<span className="dh-explore">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-</div>
-</a>
-</li>
+Paste the prompt into Claude Code, Codex, Cursor, VS Code, Claude, or ChatGPT. Your agent connects to Documentation.AI, you sign in or sign up in your browser, and it creates your site and publishes your first page. To connect by hand instead, pick your client's tab: Cursor reads `~/.cursor/mcp.json`, and VS Code reads `.vscode/mcp.json`.
 
-<li>
-<a className="dh-step" href="/docs/customize/custom-domain">
-<div className="dh-painting dh-painting-sunset">
-<span className="dh-step-n">03</span>
-<span className="dh-step-title">Go live on your domain</span>
-</div>
+## Get started
 
-<div className="dh-step-copy">
-<span className="dh-step-desc">Connect your own domain, or serve your docs under a path like /docs.</span>
-<span className="dh-explore">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-</div>
-</a>
-</li>
+<Columns cols="3">
+  <Card title="Set up with an AI agent" href="/setup" icon="bot" horizontal="false">
+    One message, and your agent creates your site and publishes its first page.
+  </Card>
 
-<li>
-<a className="dh-step" href="/docs/ai/automations">
-<div className="dh-painting dh-painting-night">
-<span className="dh-step-n">04</span>
-<span className="dh-step-title">Keep docs up to date</span>
-</div>
+  <Card title="Quickstart" href="/getting-started/quickstart" icon="zap" horizontal="false">
+    Sign up in the dashboard, choose how you'll write, and publish a first edit.
+  </Card>
 
-<div className="dh-step-copy">
-<span className="dh-step-desc">Set up an automation, and the AI agent drafts updates from code changes, changelogs, and user feedback.</span>
-<span className="dh-explore">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-</div>
-</a>
-</li>
-</ol>
-</div>
+  <Card title="Core concepts" href="/getting-started/core-concepts" icon="cog" horizontal="false">
+    How the AI features, the two ways to write, and components fit together.
+  </Card>
+</Columns>
 
-## Explore the docs
+## Work with agents
 
-Everything the platform does, from writing to AI access.
+<Columns cols="3">
+  <Card title="Authoring MCP Server" href="/ai/authoring-mcp-server" icon="file-pen" horizontal="false">
+    Write, review, and publish from Claude Code, Cursor, Codex, Claude, or ChatGPT.
+  </Card>
+
+  <Card title="AI agent and automations" href="/ai/ai-documentation-agent" icon="bot" horizontal="false">
+    Drafts updates from code changes, changelogs, and user feedback, on merge or a schedule.
+  </Card>
+
+  <Card title="Agent-ready by default" href="/ai/reader-mcp-server" icon="plug" horizontal="false">
+    Every site serves its own MCP server, llms.txt, and Markdown pages to your readers' agents.
+  </Card>
+</Columns>
+
+## Write and publish
 
 <Columns cols="3">
   <Card title="Web Editor" href="/write-and-publish/web-editor" icon="square-pen" horizontal="false">
-    Visual editing, no Git required.
+    Visual editing with live collaboration and inline comments. No Git required.
   </Card>
 
-  <Card title="Docs as Code & Git" href="/write-and-publish/code-editor" icon="git-branch" horizontal="false">
-    Branches, PRs, preview builds.
+  <Card title="Docs as code" href="/write-and-publish/code-editor" icon="git-branch" horizontal="false">
+    MDX in your own editor, with branches, pull requests, and preview builds.
   </Card>
 
-  <Card title="Collaboration & Comments" href="/write-and-publish/collaboration" icon="users" horizontal="false">
-    Live editing, inline comments, mentions.
+  <Card title="Review and approval" href="/write-and-publish/review-and-approval-workflow" icon="badge-check" horizontal="false">
+    Changes reach your live site only after an approver signs them off.
   </Card>
+</Columns>
 
-  <Card title="Reusable Snippets" href="/write-and-publish/snippets" icon="layers" horizontal="false">
-    Write once (text or React), update everywhere.
-  </Card>
+## Topics
 
+<Columns cols="3">
   <Card title="Components" href="/components/components" icon="component" horizontal="false">
-    Beautiful components designed for documentation.
+    Cards, steps, tabs, code groups, and more.
   </Card>
 
-  <Card title="AI Agent & Automations" href="/ai/ai-documentation-agent" icon="bot" horizontal="false">
-    Drafts updates from code, changelogs, and user feedback, on merge or a schedule.
+  <Card title="Reusable snippets" href="/write-and-publish/snippets" icon="layers" horizontal="false">
+    Write once, update everywhere.
   </Card>
 
-  <Card title="Connectors" href="/integrations/overview" icon="plug" horizontal="false">
-    GitHub, GitLab, Jira, Confluence, user feedback.
-  </Card>
-
-  <Card title="Analytics & AI Insights" href="/analytics/overview" icon="chart-column" horizontal="false">
-    Traffic, ratings, and the questions Ask AI answered with low confidence.
-  </Card>
-
-  <Card title="API Docs & Playground" href="/api-documentation-and-playground/openapi-import" icon="braces" horizontal="false">
+  <Card title="API docs and playground" href="/api-documentation-and-playground/openapi-import" icon="braces" horizontal="false">
     OpenAPI in, live try-it console out.
   </Card>
 
-  <Card title="Access Control" href="/customize/access-control/overview" icon="shield-check" horizontal="false">
-    SSO, JWT, OAuth 2.0, role-based access.
+  <Card title="Custom domain" href="/customize/custom-domain" icon="globe" horizontal="false">
+    Your own domain, or a path like /docs.
   </Card>
 
-  <Card title="Versions & Localization" href="/organize/localization" icon="languages" horizontal="false">
+  <Card title="Branding" href="/customize/branding" icon="palette" horizontal="false">
+    Colors, logo, fonts, and custom CSS.
+  </Card>
+
+  <Card title="Access control" href="/customize/access-control/overview" icon="shield-check" horizontal="false">
+    SSO, JWT, OAuth 2.0, and roles.
+  </Card>
+
+  <Card title="Versions and localization" href="/organize/localization" icon="languages" horizontal="false">
     Ship docs in every language and version.
   </Card>
 
-  <Card title="Embedded Docs" href="/embedded-docs/overview" icon="app-window" horizontal="false">
+  <Card title="AI Assistant" href="/ai/ai-assistant" icon="sparkles" horizontal="false">
+    Cited answers for your readers, scored by confidence.
+  </Card>
+
+  <Card title="Analytics and AI insights" href="/analytics/overview" icon="chart-column" horizontal="false">
+    Traffic, ratings, and the questions AI could not answer.
+  </Card>
+
+  <Card title="Connectors" href="/integrations/overview" icon="plug" horizontal="false">
+    GitHub, GitLab, Jira, Confluence, and feedback.
+  </Card>
+
+  <Card title="Embedded docs" href="/embedded-docs/overview" icon="app-window" horizontal="false">
     Docs and the AI Assistant inside your product.
   </Card>
 
-  <Card title="AI Assistant" href="/ai/ai-assistant" icon="sparkles" horizontal="false">
-    Cited answers inside your docs, scored by confidence.
-  </Card>
-
-  <Card title="Authoring MCP Server" href="/ai/authoring-mcp-server" icon="file-pen" horizontal="false">
-    Your team writes docs from Cursor or Claude Code.
-  </Card>
-
-  <Card title="llms.txt & GEO" href="/seo-and-geo/robots-txt-and-llm-txt" icon="file-text" horizontal="false">
-    Discoverable to every model.
+  <Card title="SEO and GEO" href="/seo-and-geo/robots-txt-and-llm-txt" icon="file-text" horizontal="false">
+    Found by search engines and every model.
   </Card>
 </Columns>
 
@@ -144,7 +152,7 @@ Everything the platform does, from writing to AI access.
   * finishing, with invented numbers, and the preview a reader checks before
   * going live. The contact page lives on the website, not under /docs. */}
 
-<div className="dh-split">
+<div className="dh-split dh-home">
 <div className="dh-split-copy">
 <div className="dh-eyebrow">Migration</div>
 <h2>Moving from another platform?</h2>
@@ -207,3 +215,9 @@ Everything the platform does, from writing to AI access.
 </div>
 </div>
 
+## Get help
+
+- **Ask the docs.** Type a question in the Ask AI box at the foot of any page, and get an answer cited from these docs.
+- **Talk to us.** [Contact us](/help/contact-us) for help with your account or your site.
+- **See what's new.** The [changelog](/changelog) lists every release, and the [roadmap](/roadmap) what comes next.
+- **Are you an agent?** Start from [llms.txt](https://documentation.ai/docs/llms.txt), read any page as Markdown by adding `.md` to its address, or connect to these docs over MCP at `https://documentation.ai/docs/_mcp`.

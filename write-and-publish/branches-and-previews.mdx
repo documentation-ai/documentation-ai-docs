@@ -230,65 +230,25 @@ Once your branch looks correct, choose the action that matches how your team shi
 
 ## Manage and delete branches
 
-Merged and abandoned branches pile up over time. **Manage branches** lists your branches in a table, so you can see which ones are still in use, open one, or delete several at once.
+Merged and abandoned branches pile up over time. **Manage branches** lists them in a table, so you can see which ones are still in use and delete several at once.
 
 <Steps>
   <Step title="Open Manage branches" icon="git-branch" title-type="p">
-    Open the branch selector in the editor top bar, then choose **Manage branches** at the bottom of the menu.
-
-    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796379025457-wcpfdml6du-branch-menu-manage-branches-framed.png?fm=auto&auto=compress%2Cformat" width="856" height="980" alt="Branch menu in the editor top bar, with Manage branches at the bottom" caption="Manage branches at the bottom of the branch menu" />
-
-    The **Branches** dialog shows the Live branch on top and every other branch below it, newest changes first, 20 per page. If your repository has more than 300 branches, the dialog shows the 300 with the newest changes and says so under its title.
+    Open the branch selector in the editor top bar, then choose **Manage branches** at the bottom of the menu. The **Branches** dialog lists the Live branch on top and every other branch below it, newest changes first. Click a branch to open it in the editor.
   </Step>
 
   <Step title="Decide which branches to keep" icon="filter" title-type="p">
-    Each row tells you how current a branch is:
-
-    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797397165326-eq2w4me2zo-branches-table-framed.png?fm=auto&auto=compress%2Cformat" width="2312" height="1512" alt="Branches dialog with the Live branch on top and six branches below it, each with who changed it last, Behind and Ahead counts, pull request, and preview status" caption="The Branches dialog, newest changes first" />
-
-    - **Updated**: who changed the branch last, and when.
-
-    - **Behind | Ahead**: how many changes on Live the branch doesn't have, and how many changes on the branch aren't on Live yet. This column is not shown for GitLab repositories.
-
-    - **Pull request**: the branch's latest pull request, and whether it is open, merged, or closed.
-
-    - **Preview**: a link to the branch's preview site when it is ready, or whether its last build is still running or failed.
-
-    Type in **Search branches** to find a branch by name. Narrow the list with **Type** (branches made by people, Agent chats, automations, or link checks), **Person**, and **Last updated**, and change the order with **Sort**.
-
-    Click a branch to open it in the editor.
+    Each row shows who changed the branch last and when, how many changes it is behind and ahead of Live (not shown for GitLab repositories), its latest pull request, and its preview. Use **Search branches**, **Type**, **Person**, and **Last updated** to narrow the list.
   </Step>
 
-  <Step title="Select the branches to delete" icon="list-checks" title-type="p">
-    Click the delete icon at the end of a branch's row. That branch is selected, and checkboxes appear so you can tick more.
+  <Step title="Select and delete" icon="trash-2" title-type="p">
+    Click the delete icon at the end of a row. That branch is selected, and checkboxes appear so you can tick more, up to 15 at a time. Choose **Delete** in the selection bar and confirm. Each deleted branch's preview site is taken down, and deleting can't be undone.
 
-    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797397169194-09gycrfle7jf-branches-ticked-framed.png?fm=auto&auto=compress%2Cformat" width="2312" height="1660" alt="Branches dialog with two branches ticked and the selection bar showing 2 selected, Select all 5, and Delete" caption="Two branches selected, with the selection bar below the list" />
-
-    You can delete up to 15 branches at a time. The checkbox in the table header selects the branches on the page, up to that limit. **Select all** in the selection bar selects every branch that matches your search and filters, and appears only when they fit within the limit.
-  </Step>
-
-  <Step title="Delete them" icon="trash-2" title-type="p">
-    Choose **Delete** in the selection bar, then confirm.
-
-    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797397161489-rekrxodz2xb-branches-delete-confirm-framed.png?fm=auto&auto=compress%2Cformat" width="1000" height="546" alt="Confirmation that asks Delete 2 branches, and warns that one has unsaved changes, which are lost, and that their preview sites are taken down" caption="The confirmation before branches are deleted" />
-
-    The confirmation warns you when a selected branch has an open pull request, changes that aren't on Live yet, or unsaved changes, which are lost. Each deleted branch's preview site is taken down. Deleting can't be undone.
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797397169194-09gycrfle7jf-branches-ticked-framed.png?fm=auto&auto=compress%2Cformat" width="2312" height="1660" alt="Branches dialog with two branches ticked and the selection bar showing 2 selected, Select all 5, and Delete" caption="Two branches selected for deleting" />
   </Step>
 </Steps>
 
-Some branches can't be deleted from the dialog. Hover over the delete icon to see why:
-
-- **The Live branch.** It has no delete icon, because your live site is built from it.
-
-- **The branch open in the editor.** Switch to another branch first.
-
-- **A branch whose preview is still being built.** You can delete it once the build finishes.
-
-If some branches can't be deleted, a message gives the reason, and those branches stay selected so you can try again.
-
-<Callout kind="info" collapsed="false">
-  The delete icons appear only for members whose role can edit content, the same members who can delete a branch from the branch menu.
-</Callout>
+You can't delete the Live branch, the branch open in the editor, or a branch whose preview is still being built. Hover over the delete icon to see why.
 
 ## Change the live branch
 

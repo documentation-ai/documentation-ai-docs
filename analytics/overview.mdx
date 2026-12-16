@@ -47,15 +47,29 @@ Use the date range picker to filter all Overview metrics by period.
 
 ## Traffic
 
-Traffic analytics gives you a date-filtered view of how different audiences discover and engage with your documentation. The Traffic tab is organized into three sub-tabs:
+Traffic analytics gives you a date-filtered view of how different audiences discover and engage with your documentation. The Traffic tab is organized into four sub-tabs:
 
 - **People**: page views over time, top pages, and top referrer sources for human visitors
 - **AI Agents**: page views over time, top pages, and agent-level breakdowns for AI tools and assistants
 - **Bots & Crawlers**: page views over time, top pages, and agent-level breakdowns for search engine crawlers and other automated bots
+- **Pages**: every page with its views from each audience side by side
 
-Each sub-tab shows page views over time, top pages, and top sources specific to that audience type, so you can understand how each group discovers and consumes your documentation.
+The three audience sub-tabs show page views over time, top pages, and top sources specific to that audience type, so you can understand how each group discovers and consumes your documentation.
 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1774542469414-i1x2pk25x7l-analytics.jpg?q=85&fm=auto&auto=compress%2Cformat" width="1444" height="825" alt="Traffic analytics dashboard in Documentation.AI showing summary metrics, page views over time, popular pages, and traffic sources" />
+
+### Pages
+
+The **Pages** sub-tab lists every page that was viewed in the selected period, with a column for each audience: **People**, **AI Agents**, **Bots & Crawlers**, and **Total**. Use it to see which pages AI agents read that people rarely open, or which pages only people reach.
+
+- Click a column heading to sort by it. The list starts with the most viewed pages first.
+- Type in the search box to keep only pages whose path contains the text.
+- The list loads 20 pages at a time. Click **Load more** for the next 20.
+- Click **Export** to download the list as a CSV for a date range of your choice, with the same columns, sort, and search as the table.
+
+A view counts once when a page opens, whoever opens it. People are counted from the docs site in the browser. AI agents and bots are counted on the server from the request they make, including a page fetched as Markdown, so a page only agents read still appears in the list.
+
+The Analytics API returns the same list from `GET /analytics/pages`, and the Authoring MCP Server from the `pages` report of `get_analytics`.
 
 ## Feedback
 

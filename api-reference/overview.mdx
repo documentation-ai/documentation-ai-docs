@@ -396,7 +396,36 @@ curl -G https://api.documentationai.app/api/v1/analytics/ai/questions \
 }
 ```
 
-Page through results with `limit` and `offset`, using `total` to know when to stop. `/analytics/pages` and `/analytics/referrers` are the exception: they are top-N rankings, so they take a `limit` but cannot be paged.
+Page through results with `limit` and `offset`, using `total` to know when to stop. `/analytics/referrers` is the exception: it is a top-N ranking, so it takes a `limit` but cannot be paged.
+
+`/analytics/pages` lists every page viewed in the range with its views split by audience, as the dashboard's Traffic > Pages table shows them. Narrow it with `pathContains`, sort it with `sortBy` (`totalViews`, `humanViews`, `agentViews` or `otherBotViews`) and `sortOrder`, and page through it with `limit` and `offset`:
+
+```bash
+curl -G https://api.documentationai.app/api/v1/analytics/pages \
+  -H "Authorization: Bearer dai_your_api_key" \
+  -d startDate=2026-08-01 \
+  -d endDate=2026-08-31 \
+  -d sortBy=agentViews
+```
+
+```json
+{
+  "startDate": "2026-08-01",
+  "endDate": "2026-08-31",
+  "pages": [
+    {
+      "pagePath": "/api-reference/authentication",
+      "pageTitle": "Authentication",
+      "pageViews": 2447,
+      "sessions": 624,
+      "humanViews": 1810,
+      "agentViews": 592,
+      "otherBotViews": 45
+    }
+  ],
+  "total": 212
+}
+```
 
 The two daily series, `/analytics/traffic` and `/analytics/ai/volume`, return one entry per day including days with no activity, so you can chart them without filling gaps yourself.
 

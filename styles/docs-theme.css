@@ -157,6 +157,19 @@
     font-size: 30px !important;
   }
 
+  /*
+   * Tracking eases as headings get smaller, as Inter's own guidance has it:
+   * -0.02em on the title (set above), -0.015em on sections, -0.01em on
+   * subsections. Text and navigation keep the font's normal spacing.
+   */
+  .dai-article h2:not(.page-title) {
+    letter-spacing: -0.015em !important;
+  }
+
+  .dai-article :is(h3, h4):not(.page-title) {
+    letter-spacing: -0.01em !important;
+  }
+
   @media (min-width: 1024px) {
     .dai-article h2:not(.page-title) {
       font-size: 22px !important;

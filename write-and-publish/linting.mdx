@@ -83,7 +83,7 @@ Turn on Linting for deployments to lint the pages each deployment changes.
     Under **When Linting finds an error**, choose one:
 
     - **Show a warning**: your changes are saved and deployed, and what Linting found is shown when you save and listed on the deployment.
-    - **Block the deployment**: changes with errors are not saved until the errors are fixed, as [What Linting checks when you save, publish or merge](#what-linting-checks-when-you-save-publish-or-merge) explains. A push to your repository is stopped at its live deployment instead. Preview deployments only show a warning.
+    - **Block the deployment**: an error stops the deployment to the live site, which keeps its previous version; your changes stay saved, as [What Linting checks when you save, publish or merge](#what-linting-checks-when-you-save-publish-or-merge) explains. Preview deployments only show a warning.
 
     Warnings and suggestions never stop a deployment.
 
@@ -149,13 +149,11 @@ A deployment that Linting stops lists its errors in its logs the same way, each 
 
 ### What Linting checks when you save, publish or merge
 
-While Linting is on, every save, publish and merge made through Documentation.AI is linted before your changes are saved: in the editor (**Save**, **Publish** and **Save & Merge**), by the AI Documentation Agent and its automations, and through the MCP server and the API. Only the changes are linted: the full site is linted only when you choose **Lint full site** in the Linting panel. While it checks, the editor says **Linting your changes...**. Each check uses credits, as Linting on a deployment does.
+Your changes are always saved: Linting never holds a save, a publish or a merge back. While Linting is turned on, the deployment that a save starts lints the pages it changed, whoever made the commit: the editor (**Save**, **Publish** and **Save & Merge**), the AI Documentation Agent and its automations, the MCP server and the API, and a push or a merge made on GitHub or GitLab. It also lints the pages an earlier deployment changed that never went live, such as one Linting stopped, so nothing goes live unchecked. Only the pages the commit changed are linted: the full site is linted only when you choose **Lint full site** in the Linting panel.
 
-With **Block the deployment**, an error holds your changes back: nothing is saved, and the Linting panel opens on the errors, with **Fix with AI**. Fix them, then save or merge again. The AI Documentation Agent, the MCP server and the API get the errors and the Linting run in the refusal.
+With **Block the deployment**, an error stops the deployment and the live site keeps its previous version. Every editor open on that branch shows **Deployment failed** with the first errors, and the Linting panel opens on all of them under **Deployment blocked**, with the note that your changes are saved and the errors must be fixed before they go live. Fix them, with **Fix with AI** or by hand, then save again: the next deployment lints the fixed pages and the pages of the earlier blocked deployment together, and shows its result in the same panel. A preview deployment is never blocked.
 
-With **Show a warning**, your changes are saved, and a warning says **Saved with Linting findings**, with **View details** to open them in the Linting panel.
-
-Changes saved through Documentation.AI were checked before they were saved, so their deployment only lists what Linting found. A push to your repository, a merge made there, a redeploy, or a save Linting could not check is linted by its deployment, and **Block the deployment** stops that deployment to the live site on an error, so the live site stays as it was. So does a deployment that carries pages an earlier one left. A deployment lints the pages it changes, and the pages an earlier deployment changed that never went live, such as one Linting stopped, so those pages are checked again before they go live. To lint every page, use **Lint full site**.
+With **Show a warning**, the deployment goes live and a warning says **Documentation published with Linting findings**, with **View details** to open its logs.
 
 ## Code editor (Git)
 
@@ -258,7 +256,7 @@ In the editor, the Linting panel shows the same lines, and these:
   </Expandable>
 
   <Expandable title="A blocked deployment was not published. How do I publish it?" default-open="false">
-    Only a push to your repository is stopped at its deployment. Fix the errors listed on the deployment, in the editor or in your repository, and save or push again, or set Linting to **Show a warning** in **Settings** → **Publishing** and push again.
+    Your changes are saved; only the deployment to the live site was stopped. Fix the errors the Linting panel lists under **Deployment blocked** (or the deployment's logs), in the editor or in your repository, and save or push again. Or set Linting to **Show a warning** in **Settings** → **Publishing** and save or push again.
   </Expandable>
 </ExpandableGroup>
 

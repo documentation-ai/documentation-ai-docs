@@ -16,9 +16,9 @@
  *   body (`colors.text` in documentation.json) #1d1d1f, 16.4:1 on the page;
  *   muted, for descriptions and card text, #48484e, 8.9:1;
  *   navigation, for sidebar items, the table of contents and the inactive
- *   tabs, #5c5c63, 6.5:1. Hover and the current page go to the heading ink.
- * Dark mode mirrors them: #e4e4e7 at 16.4:1, #b4b4bb at 10.1:1, #a1a1aa at
- * 8.1:1. Warm greys on a neutral page read as brown, and navigation in the
+ *   tabs, #52525b, 7.5:1. Hover and the current page go to the heading ink.
+ * Dark mode mirrors them: #e4e4e7 at 16.4:1, #b4b4bb at 10.1:1, #a8a8b0 at
+ * 8.8:1. Warm greys on a neutral page read as brown, and navigation in the
  * body colour competed with the article.
  */
 
@@ -32,7 +32,7 @@
    */
   --da-coral-text: #c93a3a;
   --da-muted: #48484e;
-  --da-nav: #5c5c63;
+  --da-nav: #52525b;
   --da-rule: #eeeeee;
   --da-card: #f5f3f1;
   /*
@@ -56,7 +56,7 @@
 .dark {
   --da-coral-text: var(--da-coral);
   --da-muted: #b4b4bb;
-  --da-nav: #a1a1aa;
+  --da-nav: #a8a8b0;
   --da-rule: #1b1a1a;
   --da-card: #141312;
 

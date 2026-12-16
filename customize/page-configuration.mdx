@@ -2,7 +2,8 @@
 title: Page Configuration
 description: >-
   Reference for configuring page-level metadata using MDX front matter,
-  including title, description, SEO properties, and structured data.
+  including title, description, SEO properties, search ranking, and structured
+  data.
 type: reference
 ---
 Front matter is a block of YAML configuration placed at the very top of an MDX file, enclosed by triple-dashed lines (`---`). It allows you to define metadata for each page individually.
@@ -68,6 +69,10 @@ Front matter is a block of YAML configuration placed at the very top of an MDX f
   Hide from search engines. Set to `true` to keep the page out of search engines, `sitemap.xml`, and `llms.txt`. The page stays in the navigation, and who can open it does not change. See [Hide from search engines](/seo-and-geo/metadata#hide-from-search-engines).
 </ParamField>
 
+<ParamField path="boost" param-type="number" required="false" deprecated="false" show-location="false">
+  Moves the page up or down in your site's search. A number from `0.1` to `10` that multiplies how well the page matches a search: `1` is no change, `3` lifts the page, and a value below `1` pushes it down. Applies to the search box, the AI Assistant, and the Reader MCP Server. See [Search ranking](#search-ranking).
+</ParamField>
+
 <ParamField path="jsonLd" param-type="object | array" required="false" deprecated="false" show-location="false">
   Adds JSON-LD structured data for rich search results, conforming to [Schema.org](https://schema.org/) vocabulary. The key can also be `jsonld` (lowercase).
 
@@ -97,4 +102,66 @@ Front matter is a block of YAML configuration placed at the very top of an MDX f
 <Callout kind="info" collapsed="false">
   Page layout options such as `show-sidebar`, `show-toc`, `show-parent-label`, `content-width`, and `badge` are configured in the navigation section of your [site configuration](/customize/site-configuration#pages-configuration), not in front matter.
 </Callout>
+
+## Search ranking
+
+Search ranking moves a page up or down in your site's search. Use it to lift your key pages above others that match the same words, or to push down pages readers rarely need, such as an older version's pages.
+
+It applies to the search box on your docs site, the [AI Assistant](/ai/ai-assistant), and the [Reader MCP Server](/ai/reader-mcp-server). It doesn't change how Google and other search engines rank your pages; for those, see [Metadata](/seo-and-geo/metadata).
+
+### Set it in the web editor
+
+<Steps>
+  <Step title="Open the page" icon="file-text">
+    Open the web editor and select the page from the navigation sidebar.
+  </Step>
+  <Step title="Open Page settings" icon="settings">
+    In the navigation sidebar, click the three-dot menu (⋮) next to the page, then select **Page settings**.
+  </Step>
+  <Step title="Set Search ranking" icon="arrow-up-down">
+    Expand **Search**, enter a number in **Search ranking**, and click **Save**. Clear the field to remove it.
+  </Step>
+  <Step title="Publish" icon="rocket">
+    Publish your documentation. Search uses the new ranking once the publish is live.
+  </Step>
+</Steps>
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797422749438-a7mn89g2zxr-page-settings-search-ranking.png?fm=auto&auto=compress%2Cformat" width="1128" height="1372" alt="Page settings with the Search section open and Search ranking set to 3" caption="Search ranking in Page settings, set to 3." style="width: 564px; height: auto; margin: 0 auto;" />
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797422753021-gya5yg96r7s-search-box-boosted-page-first.png?fm=auto&auto=compress%2Cformat" width="1952" height="970" alt="The docs site search box for api call, with the boosted v2 page listed above the v1 page" caption="After publishing, the boosted v2 page lists above the v1 page, which comes first without it." />
+
+### Set it in MDX frontmatter
+
+Add `boost` to the page's frontmatter:
+
+```yaml
+title: Get started with Cloud Platform
+description: Create a project, install the CLI, and make your first API call.
+boost: 3
+```
+
+### Choose a value
+
+| Value | Effect |
+| --- | --- |
+| `1`, or not set | No change |
+| `2` to `5` | Lifts a key page above others that match about as well |
+| Up to `10` | Lifts a page even above clearly better matches. Use it sparingly |
+| `0.1` to below `1` | Pushes the page down. `0.5` halves how well it matches |
+
+The web editor accepts numbers from `0.1` to `10`. In frontmatter, a value above `10` counts as `10`, a value below `0.1` counts as `0.1`, and anything other than a positive number is ignored.
+
+Search ranking changes the order of results only. A page still has to match a search to appear in its results.
+
+### How the search box uses it
+
+The search box sorts results into three tiers, then orders each tier by how well results match, with search ranking applied:
+
+1. Results whose heading has exactly the words searched for.
+2. Results whose heading has all the words searched for, or whose text has them as an exact phrase.
+3. Every other match.
+
+A result's heading is the page title, or the heading of the section it points to. Search ranking reorders results inside a tier but never moves one into a higher tier. A boosted page whose headings don't contain the searched words still lists below a page whose title does. To make a page come first for a term, put the term in its title or a heading.
+
+The AI Assistant and the Reader MCP Server have no tiers. Search ranking multiplies how well each section of the page matches, so its sections come up sooner in their search results.
 

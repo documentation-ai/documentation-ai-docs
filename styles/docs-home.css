@@ -546,208 +546,239 @@
 }
 
 /*
- * The hero's actions, as the website's hero has them: two buttons, then the
- * setup prompt (the platform's CodeGroup, for its copy button), "Open in"
- * links that start each coding agent with the prompt typed in, what the agent
- * will do, and the way in for Claude and ChatGPT.
+ * The hero, laid out as Mintlify's: under the description, a Quickstart
+ * button, then "Set up with your AI agent" as the website's hero sets it
+ * (src/components/site/agent-setup.tsx there): the agents' marks and a line
+ * that opens the setup prompt, with one button that copies it
+ * (scripts/copy-prompt.js). A plain <details>, so it opens without script.
+ * The drawing sits beside them from 1280px and below them under that.
  */
 
 .dh-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
   margin-top: 4px;
 }
 
 .dh-button {
   display: inline-flex;
+  gap: 6px;
   align-items: center;
-  justify-content: center;
-  padding: 12px 24px;
+  padding: 9px 18px;
   border-radius: 999px;
-  font: 500 16px/24px var(--da-sans);
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.dh-button-primary {
   background: #09090b;
   color: #fff !important;
+  font: 500 15px/22px var(--da-sans);
+  transition: background-color 150ms ease;
 }
 
-.dh-button-primary:hover {
+.dh-button:hover {
   background: #27272a;
 }
 
-.dark .dh-button-primary {
+.dark .dh-button {
   background: #fff;
   color: #09090b !important;
 }
 
-.dark .dh-button-primary:hover {
+.dark .dh-button:hover {
   background: #e4e4e7;
 }
 
-.dh-button-soft {
-  background: var(--da-card);
-  color: var(--heading) !important;
+.dh-button svg {
+  width: 16px;
+  height: 16px;
 }
 
-.dh-button-soft:hover {
-  background: #09090b;
-  color: #fff !important;
+.dh-setup {
+  max-width: 30rem;
+  margin-top: 18px;
 }
 
-.dark .dh-button-soft {
-  background: rgba(255, 255, 255, 0.1);
+.dh-setup summary {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font: 500 14px/24px var(--da-sans);
+  color: var(--heading);
+  list-style: none;
+  cursor: pointer;
 }
 
-.dark .dh-button-soft:hover {
-  background: #fff;
-  color: #09090b !important;
+.dh-setup summary::-webkit-details-marker {
+  display: none;
 }
 
-/* The prompt's URL has no spaces, so a narrow box breaks it anywhere rather than scrolling. */
-.dai-article .mdx-container:has(> .dh-hero-art) > [data-component="CodeGroup"] pre {
-  overflow-wrap: anywhere;
+.dh-setup-label {
+  text-decoration: underline;
+  text-decoration-color: var(--border-muted);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.dh-setup summary:hover .dh-setup-label,
+.dh-setup[open] .dh-setup-label {
+  text-decoration-color: currentColor;
+}
+
+.dh-marks {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dh-mark {
+  width: 16px;
+  height: 16px;
+}
+
+.dh-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--da-muted);
+  transition: transform 200ms ease;
+}
+
+.dh-setup[open] .dh-chevron {
+  transform: rotate(180deg);
+}
+
+.dh-setup-panel {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--border-muted);
+  border-radius: 16px;
+  background: var(--background);
+  box-shadow: 0 16px 40px -16px rgba(23, 23, 26, 0.22);
+}
+
+.dark .dh-setup-panel {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: none;
 }
 
 .dh-caption {
-  display: block;
   font: 500 12px/18px var(--da-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--da-muted);
 }
 
-.dh-agent-setup {
-  display: grid;
-  gap: 20px;
-}
-
-.dh-open-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.dh-open-row a {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 12px;
-  border-radius: 999px;
+/* The website's prompt box: mono on the card ground, a round copy button in its corner. */
+.dh-prompt {
+  position: relative;
+  padding: 12px 52px 12px 14px;
+  border-radius: 10px;
   background: var(--da-card);
-  font: 500 14px/20px var(--da-sans);
+}
+
+.dark .dh-prompt {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dh-prompt-text {
+  display: block;
+  font: 400 13px/20px var(--da-mono);
   color: var(--heading);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.dh-prompt-text a {
+  color: inherit !important;
+  border-bottom: 0 !important;
+  font-weight: inherit !important;
+}
+
+.dh-prompt-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--border-muted);
+  color: var(--heading);
+  cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
-.dh-open-row a:hover {
+.dh-prompt-copy:hover {
   background: #09090b;
   color: #fff;
 }
 
-.dark .dh-open-row a {
-  background: rgba(255, 255, 255, 0.1);
+.dark .dh-prompt-copy {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
 }
 
-.dark .dh-open-row a:hover {
+.dark .dh-prompt-copy:hover {
   background: #fff;
   color: #09090b;
 }
 
-.dh-mark {
-  flex: none;
-  width: 14px;
-  height: 14px;
+.dh-prompt-copy:focus-visible,
+.dh-setup summary:focus-visible {
+  outline: 2px solid var(--da-coral);
+  outline-offset: 3px;
 }
 
-/* Desktop apps, so not on a phone, where the copy button is the way. */
-@media (max-width: 767px) {
-  .dh-open {
-    display: none;
-  }
+.dh-prompt-copy svg {
+  width: 16px;
+  height: 16px;
 }
 
-.dh-will {
-  display: grid;
-  gap: 6px;
-  padding-top: 16px;
-  border-top: 1px solid var(--da-rule);
+.dh-prompt-copy .dh-icon-check,
+.dh-prompt-copy[data-copied] .dh-icon-copy {
+  display: none;
 }
 
-.dh-will .dh-caption {
-  margin-bottom: 2px;
+.dh-prompt-copy[data-copied] .dh-icon-check {
+  display: block;
 }
 
-.dh-will-step {
-  display: flex;
-  gap: 12px;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--heading);
-}
-
-.dh-will-n {
-  flex: none;
-  padding-top: 1px;
-  font: 500 12px/18px var(--da-mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--da-coral-text);
-}
-
-.dh-hosted {
-  padding-top: 16px;
-  border-top: 1px solid var(--da-rule);
-  font-size: 14px;
+.dh-prompt-note {
+  font-size: 13px;
   line-height: 20px;
   color: var(--da-muted);
 }
 
-.dh-hosted a {
-  font-weight: 500;
-  color: var(--heading);
-  text-decoration: underline !important;
-  text-decoration-color: var(--border-muted) !important;
-  text-underline-offset: 4px;
-}
-
-.dh-hosted a:hover {
-  text-decoration-color: currentColor !important;
+/* Below 1280px the drawing follows the prompt, across the column. */
+.dai-article:has(.dh-home) .dh-hero-art {
+  margin-top: 36px;
 }
 
 /*
- * From 1280px the hero is two columns: the actions on the left, the drawing
- * on the right. The grid is the MDX container, not the article: the platform
- * keeps every ancestor of its branding footer at display: block, and this
- * container is not one. Everything after the hero spans both columns.
+ * From 1280px the drawing sits at the top right, level with the title, as
+ * Mintlify sets its code panel; the title, description and setup line keep
+ * the left half. The drawing is positioned against the article: the platform keeps
+ * the article and the MDX container at display: block (they wrap its
+ * branding footer), so neither can be a grid. The drawing ends about where
+ * the left column does, and the next heading's 64px top margin clears it.
  */
 @media (min-width: 1280px) {
-  .dai-article .mdx-container:has(> .dh-hero-art) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    column-gap: 40px;
-    align-items: start;
+  .dai-article:has(.dh-home) {
+    position: relative;
   }
 
-  .dai-article .mdx-container:has(> .dh-hero-art) > * {
-    grid-column: 1 / -1;
+  .dai-article:has(.dh-home) > :is(.page-title, .page-description),
+  .dai-article:has(.dh-home) .dh-setup {
+    max-width: 51%;
   }
 
-  .dai-article .mdx-container:has(> .dh-hero-art) > :is(.dh-actions, [data-component="CodeGroup"]:nth-child(-n + 3), .dh-agent-setup) {
-    grid-column: 1;
-  }
-
-  .dai-article .mdx-container:has(> .dh-hero-art) > .dh-hero-art {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: stretch;
-    height: auto;
-    min-height: 440px;
-    margin-top: 4px;
+  .dai-article:has(.dh-home) .dh-hero-art {
+    position: absolute;
+    top: 51px;
+    right: 0;
+    width: 45%;
+    height: 264px;
+    margin: 0;
   }
 }
 
@@ -926,97 +957,126 @@
 }
 
 /*
- * The hero drawing, on a painting like the migration row's: an agent
- * session doing the setup in glass, and the site it published overlapping
- * its right edge and bleeding off the foot.
+ * The hero drawing, on a painting like the migration row's: the published
+ * Acme site dominates, running off the right and bottom edges, and the agent
+ * session that made it sits in front of its left edge: the prompt, and the
+ * last step, live. One element leads, the other overlaps it, neither sits in
+ * a frame of even margins.
  */
 
 .dh-hero-art {
   height: 380px;
-  margin-top: 32px;
   border-radius: 16px;
-}
-
-.dh-session {
-  position: absolute;
-  top: 40px;
-  left: 40px;
-  width: min(540px, 60%);
-}
-
-.dh-session-body {
-  padding: 14px 16px 18px;
-}
-
-.dh-session-prompt {
-  display: flex;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--dh-fill);
-  font: 400 12px/1.5 var(--da-mono);
-}
-
-.dh-session-caret {
-  color: var(--dh-ink-2);
-}
-
-.dh-session-log {
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
-  padding-left: 2px;
-}
-
-.dh-log-row {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  font-size: 12px;
 }
 
 .dh-site {
   position: absolute;
-  top: 112px;
-  right: 40px;
-  width: min(360px, 40%);
+  top: 48px;
+  left: 34%;
+  width: 620px;
 }
 
 .dh-site .dh-face {
-  height: 320px;
+  height: 420px;
 }
 
 .dh-site-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border-bottom: 1px solid var(--dh-hair);
+}
+
+.dh-site-bar .dh-lights {
+  left: 12px;
+  gap: 5px;
+}
+
+.dh-site-bar .dh-lights i {
+  width: 8px;
+  height: 8px;
+}
+
+.dh-site-url {
+  padding: 3px 12px;
+  border-radius: 6px;
+  background: var(--dh-fill);
+  font: 500 11px/1 var(--da-mono);
+  color: var(--dh-ink-2);
+}
+
+.dh-site-head {
   display: flex;
   gap: 8px;
   align-items: center;
-  height: 30px;
-  padding: 0 12px;
+  height: 44px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--dh-hair);
-  font: 500 11px/1 var(--da-mono);
+}
+
+.dh-site-logo {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #09090b;
+  color: #fff;
+  font: 600 11px/1 var(--da-sans);
+}
+
+.dark .dh-site-logo {
+  background: #fff;
+  color: #09090b;
+}
+
+.dh-site-brand {
+  font: 600 13px/1 var(--da-sans);
+}
+
+.dh-site-search {
+  width: 180px;
+  margin-left: 28px;
+  padding: 6px 10px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--dh-ink-2);
 }
 
 .dh-site-body {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 18px;
-  padding: 18px 16px;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 24px;
+  padding: 20px 16px;
 }
 
 .dh-site-nav,
 .dh-site-page {
   display: grid;
-  gap: 9px;
+  gap: 10px;
   align-content: start;
 }
 
+.dh-site-nav-on {
+  margin: -5px -8px 2px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--dh-fill);
+  font: 500 12px/1.2 var(--da-sans);
+  white-space: nowrap;
+}
+
 .dh-site-page {
-  gap: 10px;
+  max-width: 340px;
 }
 
 .dh-site-title {
   margin-bottom: 4px;
-  font: 500 18px/1.2 var(--da-sans);
+  font: 500 20px/1.2 var(--da-sans);
   letter-spacing: -0.015em;
 }
 
@@ -1024,60 +1084,106 @@
   display: grid;
   gap: 7px;
   margin: 4px 0;
-  padding: 10px 12px;
-  border-left: 2px solid var(--dh-hair);
-  border-radius: 6px;
+  padding: 12px 14px;
+  border-radius: 8px;
   background: var(--dh-fill);
 }
 
-.dh-site-code {
-  display: block;
-  margin-bottom: 4px;
-  padding: 9px 12px;
-  border: 1px solid var(--dh-hair);
-  border-radius: 6px;
+.dh-agent-card {
+  position: absolute;
+  z-index: 1;
+  top: 132px;
+  left: 6%;
+  width: 280px;
 }
 
-.dh-site-code-line {
-  font: 400 11px/1 var(--da-mono);
+.dh-agent-card .dh-face {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+
+.dh-agent-card-head {
+  font: 500 11px/1 var(--da-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--dh-ink-2);
 }
 
-/* In the hero's right column: the session across, the site below it, bleeding off the corner. */
-@container dh-tile (max-width: 640px) {
-  .dh-session {
+.dh-agent-card-prompt {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--dh-fill);
+  font: 400 12px/1.5 var(--da-mono);
+  overflow-wrap: anywhere;
+}
+
+.dh-agent-card-done {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  font: 500 12px/1.2 var(--da-sans);
+}
+
+.dh-log-time {
+  font: 400 11px/1 var(--da-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--dh-ink-2);
+}
+
+/*
+ * Beside the title (and on a phone), a smaller ground: the site leads, its
+ * page title clear of the card, and the card shrinks to a status in the
+ * corner: the prompt's first sentence and the step that put the site live.
+ */
+@container dh-tile (max-width: 560px) {
+  .dh-site {
     top: 28px;
-    left: 24px;
-    width: auto;
-    right: 56px;
+    left: 30%;
+    width: 460px;
   }
 
-  .dh-site {
-    top: 292px;
-    right: -32px;
-    width: 54%;
+  .dh-site-body {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .dh-site-search {
+    width: 120px;
+    margin-left: 16px;
   }
 
   .dh-site-title {
-    font-size: 15px;
+    font-size: 16px;
+  }
+
+  .dh-agent-card {
+    top: auto;
+    bottom: 16px;
+    left: 16px;
+    width: 204px;
+  }
+
+  .dh-agent-card .dh-face {
+    gap: 9px;
+    padding: 12px 12px 13px;
+  }
+
+  .dh-agent-card-prompt {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .dh-agent-card-rest {
+    display: none;
   }
 }
 
-/* A narrow ground shows the session alone, as the website's stages do on a phone. */
+/* A phone's ground: a fixed height for the overlap to read. */
 @container dh (max-width: 720px) {
   .dh-hero-art {
-    height: auto;
-    padding: 24px 16px;
-  }
-
-  .dh-session {
-    position: relative;
-    inset: auto;
-    width: auto;
-  }
-
-  .dh-site {
-    display: none;
+    height: 300px;
   }
 }
 

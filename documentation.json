@@ -983,6 +983,11 @@
       "src": "styles/docs-home.css"
     }
   ],
+  "scripts": [
+    {
+      "src": "scripts/copy-prompt.js"
+    }
+  ],
   "ai": {},
   "integrations": {
     "gtm": {

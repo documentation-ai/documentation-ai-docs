@@ -7,7 +7,7 @@
  * the stable `dai-*` class names. The homepage adds its own layer on top in
  * styles/docs-home-v6.css, and that file reads the tokens defined here.
  *
- * The number in each name (-v6 here, -v6 on the home file) is a cache key.
+ * The number in each name (-v7 here, -v6 on the home file) is a cache key.
  * The site serves custom CSS through Cloudflare for four hours (max-age=14400) at a URL with no version in it,
  * and a publish does not purge it, so a changed file under the same name goes
  * live up to four hours after the page that needs it. A change that must ship
@@ -145,28 +145,6 @@
 
 .dai-theme-toggle {
   border-radius: 999px;
-}
-
-/*
- * The Ask AI mark: three filled sparkles, big, medium and small, in place of
- * the platform's hook-and-star. The platform draws its mark as an inline SVG
- * on the Ask AI button and the Ask AI bar; this matches that SVG by its first
- * path wherever it appears, hides its paths and paints the sparkles through
- * a mask in the same colour, so the swap follows the theme and each
- * control's own grey. Drawn at 16px, where the main sparkle reads as a star
- * rather than a dot.
- */
-
-svg:has(> path[d^="M4.4 0H9.5"]) {
-  width: 16px;
-  height: 16px;
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.6 4.6Q11.52 12.28 19.2 14.2Q11.52 16.12 9.6 23.8Q7.68 16.12 0 14.2Q7.68 12.28 9.6 4.6ZM19.8 0.3Q20.6 3.5 23.8 4.3Q20.6 5.1 19.8 8.3Q19 5.1 15.8 4.3Q19 3.5 19.8 0.3ZM21 17Q21.52 19.08 23.6 19.6Q21.52 20.12 21 22.2Q20.48 20.12 18.4 19.6Q20.48 19.08 21 17Z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.6 4.6Q11.52 12.28 19.2 14.2Q11.52 16.12 9.6 23.8Q7.68 16.12 0 14.2Q7.68 12.28 9.6 4.6ZM19.8 0.3Q20.6 3.5 23.8 4.3Q20.6 5.1 19.8 8.3Q19 5.1 15.8 4.3Q19 3.5 19.8 0.3ZM21 17Q21.52 19.08 23.6 19.6Q21.52 20.12 21 22.2Q20.48 20.12 18.4 19.6Q20.48 19.08 21 17Z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
-svg:has(> path[d^="M4.4 0H9.5"]) > path {
-  display: none;
 }
 
 /* The active page in the sidebar sits on the website's soft fill. */

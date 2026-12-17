@@ -5,9 +5,9 @@
  * It changes grounds, hairlines, greys and type, and nothing about layout or
  * behaviour. Most of it is the platform's own CSS variables; the rest targets
  * the stable `dai-*` class names. The homepage adds its own layer on top in
- * styles/docs-home-v4.css, and that file reads the tokens defined here.
+ * styles/docs-home-v5.css, and that file reads the tokens defined here.
  *
- * The number in each name (-v3 here, -v4 on the home file) is a cache key.
+ * The number in each name (-v3 here, -v5 on the home file) is a cache key.
  * The site serves custom CSS through Cloudflare for four hours (max-age=14400) at a URL with no version in it,
  * and a publish does not purge it, so a changed file under the same name goes
  * live up to four hours after the page that needs it. A change that must ship

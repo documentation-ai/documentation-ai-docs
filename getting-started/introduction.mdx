@@ -1,17 +1,18 @@
 ---
 title: Documentation.AI docs
-description: Set up, write, and publish docs from your AI agent, your IDE, or the web editor.
+description: Write from your AI agent, your IDE, or the web editor, and publish docs that both people and AI agents can read.
 ---
 {/* A hub, not a tutorial. The hero is laid out as Mintlify's: title,
   * description, then a Quickstart button and "Set up with your AI agent" side
-  * by side, on the left; a drawing of an agent doing the setup on the right. The agent
+  * by side. No drawing: the copy takes the column, and the description says
+  * what the product is and who reads what it publishes. The agent
   * line opens the setup prompt with its copy button, as the website's hero
   * does: a plain <details>, so it opens without script. The copy button runs
   * on scripts/copy-prompt.js.
   * Then one grid of drawn cards per job, the Topics index and the
   * migration row. Each section's detail lives on the page it links
   * to. The drawings, cards and migration row are plain HTML, styled by
-  * styles/docs-home-v4.css, so they render on the server and follow the theme;
+  * styles/docs-home-v5.css, so they render on the server and follow the theme;
   * their `dh-home` class scopes those styles to this page. Text stays on the
   * same line as its tag: MDX wraps text on a line of its own in a paragraph.
   * The drawings are aria-hidden, since each card's title and description
@@ -30,34 +31,6 @@ description: Set up, write, and publish docs from your AI agent, your IDE, or th
 <span className="dh-prompt-note">Works in Claude Code, Codex, Cursor, VS Code, Claude, and ChatGPT.</span>
 </div>
 </details>
-</div>
-
-<div className="dh-hero-art dh-painting dh-painting-sunrise dh-home" aria-hidden="true">
-<div className="dh-glass dh-site">
-<div className="dh-face">
-<div className="dh-site-bar"><span className="dh-lights"><i /><i /><i /></span><span className="dh-site-url">acme.documentation.ai</span></div>
-<div className="dh-site-head"><span className="dh-site-logo">A</span><span className="dh-site-brand">Acme</span><span className="dh-site-search">Search</span></div>
-<div className="dh-site-body">
-<div className="dh-site-nav"><span className="dh-site-nav-on">Getting started</span><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /></div>
-<div className="dh-site-page">
-<span className="dh-site-title">Getting started</span>
-<span className="dh-bar dh-w100" />
-<span className="dh-bar dh-w80" />
-<span className="dh-site-callout"><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /></span>
-<span className="dh-bar dh-w100" />
-<span className="dh-bar dh-w60" />
-</div>
-</div>
-</div>
-</div>
-
-<div className="dh-glass dh-glass-sm dh-agent-card">
-<div className="dh-face">
-<span className="dh-agent-card-head">Claude Code</span>
-<span className="dh-agent-card-prompt">Set up Documentation.AI for me.<span className="dh-agent-card-rest"> Follow the instructions at documentation.ai/docs/setup.md</span></span>
-<span className="dh-agent-card-done"><i className="dh-live" /><span>Published Getting started</span><span className="dh-log-time">1:14</span></span>
-</div>
-</div>
 </div>
 
 ## Get started

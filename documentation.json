@@ -297,6 +297,11 @@
                 "icon": "file-down"
               },
               {
+                "title": "Agents Guide",
+                "path": "write-and-publish/agents-guide",
+                "icon": "bot-message-square"
+              },
+              {
                 "title": "Using Cursor",
                 "path": "write-and-publish/cursor",
                 "icon": "lucide-text-cursor"
@@ -1263,6 +1268,10 @@
     {
       "source": "/write-and-publish/publish-approvals",
       "destination": "/write-and-publish/review-and-approval-workflow"
+    },
+    {
+      "source": "/write-and-publish/ai-agent-guide",
+      "destination": "/write-and-publish/agents-guide"
     }
   ]
 }

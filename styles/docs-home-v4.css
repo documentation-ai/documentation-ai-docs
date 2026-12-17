@@ -6,8 +6,8 @@
  * carry `dh-home`, so the other docs pages get the theme alone.
  *
  * The page, top to bottom:
- *   1. The hero, left-aligned: title, description, then "Set up with your
- *      AI agent" and the Quickstart button.
+ *   1. The hero, left-aligned: title, description, then the Quickstart
+ *      button and "Set up with your AI agent".
  *   2. "Get started", "Work with agents", "Write and publish": grids of
  *      cards, each led by a small drawing of the idea its page explains.
  *   3. "Topics": a Columns block drawn as a lattice, its cells sharing
@@ -83,7 +83,7 @@
 }
 
 /*
- * "Set up with your AI agent": a soft pill beside the Quickstart button. It
+ * "Set up with your AI agent": a soft pill after the Quickstart button. It
  * carries the agents' marks, as the website's hero does
  * (src/components/site/agent-setup.tsx there), and opens the setup prompt
  * with one button that copies it (scripts/copy-prompt.js). A plain

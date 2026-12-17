@@ -68,6 +68,16 @@ Front matter is a block of YAML configuration placed at the very top of an MDX f
   Hide from search engines. Set to `true` to keep the page out of search engines, `sitemap.xml`, and `llms.txt`. The page stays in the navigation, and who can open it does not change. See [Hide from search engines](/seo-and-geo/metadata#hide-from-search-engines).
 </ParamField>
 
+<ParamField path="related" param-type="array | boolean" required="false" deprecated="false" show-location="false">
+  The page's own list of related pages, shown at the foot of the page in the order written. Each item is a page path from the root of your site (`/authentication`, or `/authentication#api-keys` for a heading), an `https://` address, or `Title: link` to set the text the link shows. The list replaces the automatic picks on this page and is cut to the site's `related-pages.limit`. Set `related: false` to hide the list on this page. It shows only while `related-pages.enabled` is `true` in the [site configuration](/customize/site-configuration#related-pages-configuration). See [Related Pages](/customize/navigation-and-sidebar#related-pages).
+
+  ```yaml
+  related:
+    - /authentication
+    - OAuth 2.0 spec: https://oauth.net/2/
+  ```
+</ParamField>
+
 <ParamField path="jsonLd" param-type="object | array" required="false" deprecated="false" show-location="false">
   Adds JSON-LD structured data for rich search results, conforming to [Schema.org](https://schema.org/) vocabulary. The key can also be `jsonld` (lowercase).
 

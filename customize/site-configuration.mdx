@@ -415,6 +415,34 @@ Render math written in LaTeX between dollar signs on your published site.
   When `true`, `$…$` in text and `$$…$$` on their own lines render as inline math and block math, and a dollar sign that is not math is written `\$`. Pairs of prices, such as `$20/month and $50/month`, stay text. When `false` or omitted, dollar signs are plain text. Default: `false`. Also set under **Site Config** → **Brand & Theme** → **Math**. See [Math Components](/components/math) for the syntax.
 </ParamField>
 
+### Related Pages Configuration
+
+Show a list of related pages at the foot of each page, between the content and **Was this page helpful?**.
+
+```json
+{
+  "related-pages": {
+    "enabled": true,
+    "mode": "automatic",
+    "limit": 5
+  }
+}
+```
+
+<ParamField path="enabled" param-type="boolean" required="false" deprecated="false" show-location="true">
+  When `true`, pages show related pages. When `false` or omitted, no page shows them, including pages with their own `related` list. Default: `false`.
+</ParamField>
+
+<ParamField path="mode" param-type="string" required="false" deprecated="false" show-location="true">
+  `automatic` or `manual`. In `automatic`, a page without its own list shows the pages closest to it in content, from the same product, version and language. In `manual`, only pages with their own `related` list show related pages. Default: `automatic`.
+</ParamField>
+
+<ParamField path="limit" param-type="integer" required="false" deprecated="false" show-location="true">
+  How many related pages each page shows, from `1` to `10`, its own list included. A page shows fewer when fewer pages qualify. Default: `5`.
+</ParamField>
+
+Also set under **Site Config** → **Brand & Theme** → **Related pages**. A page sets its own list, or hides the list, with `related` in its [frontmatter](/customize/page-configuration#properties). See [Navigation and Sidebar](/customize/navigation-and-sidebar#related-pages) for details.
+
 ### Footer Configuration
 
 Add link groups, social icons, and a copyright notice to the bottom of every page. Each part shows only when it has content. A language item in `navigation` can carry its own `footer`, which replaces this one on that language's pages. See [Footer](/customize/footer) for link formats, language footers, and styling.
@@ -831,7 +859,7 @@ You can nest multiple dimensions to create sophisticated organizational structur
 <Callout kind="note" collapsed="false">
   **Dimension Order Matters**: The order of nested dimensions affects user
   experience. Consider what users will select first. For example, `products →
-                  versions` works well when users first choose a product, then its version. Use
+                    versions` works well when users first choose a product, then its version. Use
   `versions → products` if version selection is more important for your use
   case.
 </Callout>
@@ -2164,4 +2192,3 @@ Full example with all features including dimensions, views, OpenAPI integration,
   }
 }
 ```
-

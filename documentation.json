@@ -5,12 +5,12 @@
     "light": {
       "brand": "#1a1a1a",
       "heading": "#09090b",
-      "text": "#2a2422"
+      "text": "#1d1d1f"
     },
     "dark": {
       "brand": "#f2f2f2",
       "heading": "#ffffff",
-      "text": "#ebe9e6"
+      "text": "#e4e4e7"
     }
   },
   "navbar": {
@@ -180,6 +180,10 @@
                     "icon": "star"
                   },
                   {
+                    "title": "Tooltip",
+                    "path": "components/tooltip"
+                  },
+                  {
                     "title": "Code and Groups",
                     "path": "components/code-blocks-and-groups",
                     "icon": "code"
@@ -267,6 +271,16 @@
                 "icon": "git-branch"
               },
               {
+                "title": "Review & Approval Workflow",
+                "path": "write-and-publish/review-and-approval-workflow",
+                "icon": "badge-check"
+              },
+              {
+                "title": "Audit Logs",
+                "path": "account-and-billing/audit-logs",
+                "icon": "scroll-text"
+              },
+              {
                 "title": "Linting",
                 "path": "write-and-publish/linting",
                 "icon": "spell-check"
@@ -275,6 +289,11 @@
                 "title": "Media Library",
                 "path": "write-and-publish/media-library",
                 "icon": "images"
+              },
+              {
+                "title": "PDF Export",
+                "path": "write-and-publish/pdf-export",
+                "icon": "file-down"
               },
               {
                 "title": "Using Cursor",
@@ -290,6 +309,10 @@
                 "title": "Helpful Prompts",
                 "path": "write-and-publish/prompts",
                 "icon": "check-circle"
+              },
+              {
+                "title": "Search Indexing",
+                "path": "write-and-publish/search-indexing"
               }
             ]
           },
@@ -512,6 +535,16 @@
                 "icon": "file-code"
               },
               {
+                "title": "AsyncAPI",
+                "path": "api-documentation-and-playground/asyncapi",
+                "icon": "radio"
+              },
+              {
+                "title": "GraphQL",
+                "path": "api-documentation-and-playground/graphql",
+                "icon": "share-2"
+              },
+              {
                 "title": "Organize API Reference",
                 "path": "api-documentation-and-playground/organize-api-reference",
                 "icon": "folder-open"
@@ -609,6 +642,11 @@
                 "title": "External Sources",
                 "path": "ai/external-sources",
                 "icon": "external-link"
+              },
+              {
+                "title": "Assistant Skills",
+                "path": "ai/assistant-skills",
+                "icon": "book-marked"
               },
               {
                 "group": "MCP Servers",
@@ -913,13 +951,18 @@
             "icon": "mail"
           },
           {
+            "title": "Inactive Accounts and Data Retention",
+            "path": "help/data-retention",
+            "icon": "archive"
+          },
+          {
             "title": "Community",
             "path": "help/community",
             "icon": "users"
           },
           {
             "title": "Roadmap",
-            "href": "https://documentationai.featurebase.app/roadmap",
+            "href": "https://documentation.ai/docs/roadmap",
             "icon": "globe"
           }
         ]
@@ -938,10 +981,18 @@
   "logo-light": "https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1767703565522-24h54tbc4tf-logo_light_mode.svg?q=85&fm=auto&auto=compress%2Cformat",
   "customCss": [
     {
-      "src": "styles/docs-theme.css"
+      "src": "styles/docs-theme-v3.css"
     },
     {
-      "src": "styles/docs-home.css"
+      "src": "styles/docs-home-v3.css"
+    }
+  ],
+  "scripts": [
+    {
+      "src": "scripts/copy-prompt.js"
+    },
+    {
+      "src": "scripts/home-links.js"
     }
   ],
   "ai": {},
@@ -951,6 +1002,10 @@
     }
   },
   "redirects": [
+    {
+      "source": "/api-documentation-and-playground/graphql-support",
+      "destination": "/api-documentation-and-playground/graphql"
+    },
     {
       "source": "/ai/assistant-api-reference",
       "destination": "/api-reference/assistant-api/overview"
@@ -1202,6 +1257,10 @@
     {
       "source": "/customize/access-control/documentation-ai",
       "destination": "/customize/access-control/documentation-ai-auth"
+    },
+    {
+      "source": "/write-and-publish/publish-approvals",
+      "destination": "/write-and-publish/review-and-approval-workflow"
     }
   ]
 }

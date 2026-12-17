@@ -98,9 +98,13 @@ Configure logo variants for different themes and sizes. All logo fields are opti
 {
   "logo-dark": "https://example.com/logo-dark.svg",
   "logo-light": "https://example.com/logo-light.svg",
-  "logo-small-dark": "https://example.com/favicon-dark.svg",
-  "logo-small-light": "https://example.com/favicon-light.svg",
-  "logo-href": "https://example.com"
+  "logo-small-dark": "https://example.com/logo-small-dark.svg",
+  "logo-small-light": "https://example.com/logo-small-light.svg",
+  "logo-href": "https://example.com",
+  "favicon": {
+    "light": "https://example.com/favicon.svg",
+    "dark": "https://example.com/favicon-dark.svg"
+  }
 }
 ```
 
@@ -113,15 +117,19 @@ Configure logo variants for different themes and sizes. All logo fields are opti
 </ParamField>
 
 <ParamField path="logo-small-dark" param-type="string" required="false" deprecated="false" show-location="true">
-  Small logo/favicon for dark theme. Used in browser tabs and mobile view.
+  Small logo for the dark theme, shown in the header on narrow screens. The browser-tab icon is `favicon`.
 </ParamField>
 
 <ParamField path="logo-small-light" param-type="string" required="false" deprecated="false" show-location="true">
-  Small logo/favicon for light theme.
+  Small logo for the light theme, shown in the header on narrow screens.
 </ParamField>
 
 <ParamField path="logo-href" param-type="string" required="false" deprecated="false" show-location="true">
   Where clicking the header logo takes readers: a full URL such as `https://example.com`, or a page path in your docs such as `/quickstart`. The link opens in the same tab. When unset, the logo links to your documentation home page.
+</ParamField>
+
+<ParamField path="favicon" param-type="string | object" required="false" deprecated="false" show-location="true">
+  The icon in the browser tab: one image URL, or a `light` and a `dark` image URL so browsers in dark mode show their own icon. The object form needs both. Chrome switches to the dark favicon when the reader's system is in dark mode; Firefox always shows the light one.
 </ParamField>
 
 ### Brand Colors
@@ -181,6 +189,36 @@ Customize your site's color scheme with automatic contrast optimization.
 
     <ParamField path="text" param-type="string" required="false" deprecated="false" show-location="true">
       Body text color for dark mode readability. Default: `#c1c1c1`.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+### Background
+
+Set a page background color for each theme, and an optional pattern drawn faintly in your brand color at the top of each page. See [Set a Background](/customize/colors-and-typography#set-a-background).
+
+```json
+{
+  "background": {
+    "color": {
+      "light": "#f3eee4",
+      "dark": "#0f1b2d"
+    },
+    "decoration": "grid"
+  }
+}
+```
+
+<ParamField path="background" param-type="object" required="false" deprecated="false" show-location="true">
+  Page background color for each theme and an optional pattern. In the Classic template the color fills the whole page; in Atlas it fills the content card.
+
+  <Expandable title="Background Options" default-open="false">
+    <ParamField path="color" param-type="object" required="false" deprecated="false" show-location="true">
+      Hex colors for `light` and `dark`, such as `#f3eee4` or `#fff`. A theme without one keeps its default background.
+    </ParamField>
+
+    <ParamField path="decoration" param-type="string" required="false" deprecated="false" show-location="true">
+      The pattern at the top of each page: `gradient`, `grid` or `windows`. Leave it out for no pattern.
     </ParamField>
   </Expandable>
 </ParamField>
@@ -315,6 +353,52 @@ Control how long page titles and group labels fit in the sidebar of your publish
   When `true` or omitted, long page titles and group labels wrap onto as many lines as they need. When `false`, they stay on one line and are cut off with an ellipsis, and hovering an item shows its full title. Default: `true`. See [Navigation and Sidebar](/customize/navigation-and-sidebar#long-titles-in-the-sidebar) for details.
 </ParamField>
 
+### Sidebar Anchors
+
+Pin links at the top of the sidebar on every page, in every tab, product, version and language, below any pickers and above the page groups. `global` is a top-level object, next to `navigation`. Also set under **Site Config** → **Header & Routing** → **Sidebar anchors**. See [Navigation and Sidebar](/customize/navigation-and-sidebar#sidebar-anchors) for how anchors look and how to add them in the Editor.
+
+```json
+{
+  "global": {
+    "anchors": [
+      {
+        "title": "Changelog",
+        "href": "/changelog",
+        "icon": "newspaper"
+      },
+      {
+        "title": "Community",
+        "href": "https://discord.gg/your-server",
+        "icon": "fa-brands:discord",
+        "target": "_blank"
+      }
+    ]
+  }
+}
+```
+
+<ParamField path="anchors" param-type="array" required="false" deprecated="false" show-location="true">
+  Links shown at the top of the sidebar, in the order written.
+
+  <Expandable title="Anchor Configuration" default-open="false">
+    <ParamField path="title" param-type="string" required="true" deprecated="false" show-location="true">
+      Text shown in the anchor's row.
+    </ParamField>
+
+    <ParamField path="href" param-type="string" required="true" deprecated="false" show-location="true">
+      Where the anchor links: a full URL, such as `https://discord.gg/your-server` or `mailto:team@example.com`, or the path of a page of your docs, such as `/changelog`.
+    </ParamField>
+
+    <ParamField path="icon" param-type="string" required="false" deprecated="false" show-location="true">
+      Icon in the anchor's tile, which fills with your brand color on hover. See [Icons](/customize/icons) for the forms it takes. Default: an open book.
+    </ParamField>
+
+    <ParamField path="target" param-type="string" required="false" deprecated="false" show-location="true">
+      `_blank` opens the anchor in a new tab, `_self` in the same tab. When omitted, links to other sites open in a new tab and pages of your docs in the same tab.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
 ### Math Configuration
 
 Render math written in LaTeX between dollar signs on your published site.
@@ -330,6 +414,34 @@ Render math written in LaTeX between dollar signs on your published site.
 <ParamField path="latex" param-type="boolean" required="false" deprecated="false" show-location="true">
   When `true`, `$…$` in text and `$$…$$` on their own lines render as inline math and block math, and a dollar sign that is not math is written `\$`. Pairs of prices, such as `$20/month and $50/month`, stay text. When `false` or omitted, dollar signs are plain text. Default: `false`. Also set under **Site Config** → **Brand & Theme** → **Math**. See [Math Components](/components/math) for the syntax.
 </ParamField>
+
+### Related Pages Configuration
+
+Show a list of related pages at the foot of each page, between the content and **Was this page helpful?**.
+
+```json
+{
+  "related-pages": {
+    "enabled": true,
+    "mode": "automatic",
+    "limit": 5
+  }
+}
+```
+
+<ParamField path="enabled" param-type="boolean" required="false" deprecated="false" show-location="true">
+  When `true`, pages show related pages. When `false` or omitted, no page shows them, including pages with their own `related` list. Default: `false`.
+</ParamField>
+
+<ParamField path="mode" param-type="string" required="false" deprecated="false" show-location="true">
+  `automatic` or `manual`. In `automatic`, a page without its own list shows the pages closest to it in content, from the same product, version and language. In `manual`, only pages with their own `related` list show related pages. Default: `automatic`.
+</ParamField>
+
+<ParamField path="limit" param-type="integer" required="false" deprecated="false" show-location="true">
+  How many related pages each page shows, from `1` to `10`, its own list included. A page shows fewer when fewer pages qualify. Default: `5`.
+</ParamField>
+
+Also set under **Site Config** → **Brand & Theme** → **Related pages**. A page sets its own list, or hides the list, with `related` in its [frontmatter](/customize/page-configuration#properties). See [Navigation and Sidebar](/customize/navigation-and-sidebar#related-pages) for details.
 
 ### Footer Configuration
 
@@ -747,7 +859,7 @@ You can nest multiple dimensions to create sophisticated organizational structur
 <Callout kind="note" collapsed="false">
   **Dimension Order Matters**: The order of nested dimensions affects user
   experience. Consider what users will select first. For example, `products →
-                  versions` works well when users first choose a product, then its version. Use
+                    versions` works well when users first choose a product, then its version. Use
   `versions → products` if version selection is more important for your use
   case.
 </Callout>
@@ -993,7 +1105,7 @@ For straightforward documentation without version or product variants, start dir
 
 ### Groups Configuration
 
-Groups organize related pages into collapsible sections within your sidebar navigation.
+Groups organize related pages into sections within your sidebar navigation.
 
 ```json
 {
@@ -1040,7 +1152,12 @@ Groups organize related pages into collapsible sections within your sidebar navi
 </ParamField>
 
 <ParamField path="expandable" param-type="boolean" required="false" deprecated="false" show-location="true">
-  Whether users can collapse/expand this group. Default: `true`.
+  Whether readers can collapse and expand this group. The default depends on the group's level:
+
+  - **Top-level group**: default `false`, a fixed section heading with its pages always shown. With `true` it gets an arrow and starts expanded.
+  - **Nested group**: default `true`. It starts collapsed unless it holds the page being read. With `false` its pages are always shown.
+
+  You can also set this with the **Expandable** switch in the group's settings in the Web Editor. See [Expandable groups](/organize/groups#expandable-groups).
 </ParamField>
 
 <ParamField path="public" param-type="boolean" required="false" deprecated="false" show-location="true">
@@ -1055,6 +1172,30 @@ Groups organize related pages into collapsible sections within your sidebar navi
 <ParamField path="hidden-apis" param-type="array" required="false" deprecated="false" show-location="true">
   Array of endpoint identifiers to exclude from automatic generation when using `openapi`.
   Each entry must use the exact format `"METHOD /path"` with uppercase method (e.g., `"DELETE /users/{id}"`).
+</ParamField>
+
+<ParamField path="asyncapi" param-type="string" required="false" deprecated="false" show-location="true">
+  Path to an AsyncAPI 3.0 spec (`.json`, `.yaml` or `.yml`), or the http(s) URL of a hosted one. Each channel gets a page. See [AsyncAPI](/api-documentation-and-playground/asyncapi).
+</ParamField>
+
+<ParamField path="hidden-channels" param-type="array" required="false" deprecated="false" show-location="true">
+  Ids of channels to leave out when using `asyncapi`, as the keys under `channels` in the spec (e.g., `"internalStatus"`).
+</ParamField>
+
+<ParamField path="asyncapi-output" param-type="string" required="false" deprecated="false" show-location="true">
+  Folder for the pages of a hosted AsyncAPI spec. Default: `asyncapi-reference`.
+</ParamField>
+
+<ParamField path="graphql" param-type="string" required="false" deprecated="false" show-location="true">
+  Path to a GraphQL schema file (`.graphql`, `.graphqls` or `.gql`), or the http(s) URL of a hosted one. Each query, mutation, subscription and type gets a page. See [GraphQL](/api-documentation-and-playground/graphql).
+</ParamField>
+
+<ParamField path="graphql-endpoint" param-type="string" required="false" deprecated="false" show-location="true">
+  Your GraphQL API's address, used by Try it and the cURL examples when using `graphql`. Without it there is no Try it.
+</ParamField>
+
+<ParamField path="graphql-output" param-type="string" required="false" deprecated="false" show-location="true">
+  Folder for the pages of a hosted GraphQL schema. Default: `graphql-reference`.
 </ParamField>
 
 <ParamField path="pages" param-type="array" required="true" deprecated="false" show-location="true">
@@ -1415,7 +1556,7 @@ Hide an endpoint from automatic generation and create a custom page for it:
 ### OpenAPI File Requirements
 
 <Callout kind="info" collapsed="false">
-  All OpenAPI specification files must be placed in the `api-reference` folder within your documentation project. When you add OpenAPI specs via the dashboard (Editor > OpenAPI Specs tab or Navigation section), this folder structure is created automatically.
+  All OpenAPI specification files must be placed in the `api-reference` folder within your documentation project. When you add a spec in the dashboard (the editor's API Reference tab or a group's + menu in the Navigation tab), this folder is created automatically.
 </Callout>
 
 ```typescript
@@ -1438,14 +1579,34 @@ You can view and manage your OpenAPI specifications from the Documentation.AI da
     Navigate to your project in the Documentation.AI dashboard and open the **Editor** section.
   </Step>
 
-  <Step title="Access OpenAPI Specs tab" icon="file-code" title-type="p">
-    Click on the **OpenAPI Specs** tab to view all available OpenAPI files detected in your `api-reference` folder.
+  <Step title="Open the API Reference tab" icon="file-code" title-type="p">
+    Click the **API Reference** tab to see the specs in your project, in a section for each kind: OpenAPI, AsyncAPI and GraphQL.
   </Step>
 
   <Step title="Review and configure" icon="settings" title-type="p">
     From this view, you can see which specs are connected to groups in your navigation and manage your API documentation configuration.
   </Step>
 </Steps>
+
+## AsyncAPI and GraphQL
+
+Generate reference pages from an AsyncAPI 3.0 spec or a GraphQL schema the way they are generated from OpenAPI: add `asyncapi` or `graphql` to a group.
+
+```json
+{
+  "group": "API Reference",
+  "openapi": "api-reference/openapi.yaml",
+  "asyncapi": "api-reference/asyncapi.yaml",
+  "graphql": "api-reference/schema.graphql",
+  "graphql-endpoint": "https://api.example.com/graphql",
+  "pages": []
+}
+```
+
+A group holds at most one spec of each kind. Their pages follow the group's own pages: OpenAPI's first, then AsyncAPI's, then GraphQL's.
+
+- [AsyncAPI](/api-documentation-and-playground/asyncapi): a page per channel, with a WebSocket Try it for channels on `ws` and `wss` servers.
+- [GraphQL](/api-documentation-and-playground/graphql): a page per query, mutation, subscription and type, with Try it when `graphql-endpoint` is set.
 
 ## Integrations
 
@@ -1588,15 +1749,26 @@ Configure search engine optimization and meta tag behavior.
 
 ## Search Configuration
 
-Configure AI assistant retrieval behavior to control how search results are scoped across documentation dimensions.
+Configure the search box on your docs site, and how search results are scoped across documentation dimensions.
 
 ```json
 {
   "search": {
+    "results-per-query": 8,
     "strict-dimensions": true
   }
 }
 ```
+
+<ParamField path="results-per-query" param-type="integer" required="false" deprecated="false" show-location="true">
+  How many results the search box on your docs site shows for each search, from the reader's current product, version, and language. A whole number from `1` to `20`. Default: `5`. On a project with [Dimensions](/organize/dimensions), up to 3 more results from other products, versions, or languages show below them under **Also in**, unless `strict-dimensions` is `true`. Higher values suit sites with broad topic coverage, where readers expect to scan many matches. Lower values keep the list short and point readers to the best match.
+</ParamField>
+
+You can also set it in the Editor: open **Site Config**, choose **Search**, and set **Results per query**. The change goes live when you publish.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796904765116-dlycbcwfbb-site-config-search-results-per-query-framed.png?fm=auto&auto=compress%2Cformat" width="1800" height="704" alt="The Search section of Site Config with Results per query set to 8" caption="Results per query in the Editor's Site Config" />
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796904760674-lqoeun8m7t-search-box-results-per-query-framed.png?fm=auto&auto=compress%2Cformat" width="1712" height="1432" alt="The docs site search box listing results for api, then three more under Also in Cloud Platform, v1, en" caption="The reader's results, then up to 3 from another version under Also in" />
 
 <ParamField path="strict-dimensions" param-type="boolean" required="false" deprecated="false" show-location="true">
   When `true`, the AI assistant only answers from the reader's current product, version, and language. When `false` or omitted, the assistant searches across all dimensions and indicates where the answer came from. The setting also applies to filtered searches through the [Reader MCP Server](/ai/reader-mcp-server#versions-languages-and-products). See [AI Assistant](/ai/ai-assistant#strict-dimensions) for behavioral details.
@@ -2020,4 +2192,3 @@ Full example with all features including dimensions, views, OpenAPI integration,
   }
 }
 ```
-

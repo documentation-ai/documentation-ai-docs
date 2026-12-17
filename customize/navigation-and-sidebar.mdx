@@ -1,9 +1,9 @@
 ---
 title: Set Up Navigation and Sidebar
-description: Create an organized navigation structure for your documentation site using the optimal hierarchy for your content and users.
+description: >-
+  Create an organized navigation structure for your documentation site using the
+  optimal hierarchy for your content and users.
 ---
-
-
 Create a well-organized navigation structure for your documentation site. The Documentation.AI platform offers multiple navigation patterns - choose the one that best fits your content structure and user needs.
 
 ## How Navigation Is Layered
@@ -20,7 +20,7 @@ Small sites need only groups and pages. Add views when your docs cover several d
 
 - Your content structure planned out
 - List of your documentation pages and their organization
-- Access to your `documentation.json` file  
+- Access to your `documentation.json` file
 - Understanding of your user navigation patterns
 
 ## Choose Your Navigation Pattern
@@ -28,7 +28,7 @@ Small sites need only groups and pages. Add views when your docs cover several d
 Select the structure that matches your content complexity:
 
 - **Pages**: Simple flat list (5-10 pages)
-- **Groups**: Section-based organization (10-50 pages)  
+- **Groups**: Section-based organization (10-50 pages)
 - **Tabs**: Multiple product areas (50+ pages)
 - **Menus**: Complex hierarchical structure
 - **Versions**: Multiple product versions
@@ -41,7 +41,7 @@ Select the structure that matches your content complexity:
 Before configuring navigation, organize your content:
 
 1. List all your documentation pages (each should be an MDX file)
-2. Group related topics together  
+2. Group related topics together
 3. Determine logical user paths through your content
 4. Choose appropriate icons from your site's [icon library](/customize/icons)
 
@@ -72,19 +72,19 @@ For sites with fewer than 10 pages, use a simple pages structure:
 
 For each page in your navigation, configure:
 
-<ParamField path="title" param-type="string" required="true" showLocation="false">
+<ParamField path="title" param-type="string" required="true" deprecated="false" show-location="false">
   Display name shown in navigation and browser title.
 </ParamField>
 
-<ParamField path="path" param-type="string" required="false" showLocation="false">
+<ParamField path="path" param-type="string" required="false" deprecated="false" show-location="false">
   Relative path to your MDX file. Specify the path without the `.mdx` extension.
 </ParamField>
 
-<ParamField path="icon" param-type="string" required="false" showLocation="false">
+<ParamField path="icon" param-type="string" required="false" deprecated="false" show-location="false">
   Page icon. See [Icons](/customize/icons) for the forms it takes.
 </ParamField>
 
-<ParamField path="href" param-type="string" required="false" showLocation="false">
+<ParamField path="href" param-type="string" required="false" deprecated="false" show-location="false">
   Where a link leads: a website's address, or the path of a page of your docs such as `/changelog`. Use instead of `path`. A website opens in a new tab and a page in the same tab.
 </ParamField>
 
@@ -144,7 +144,7 @@ For multiple product areas or distinct sections:
 
 ### Step 6: Configure expandable groups
 
-Control which sections can collapse:
+Top-level groups are fixed section headings by default. Add `expandable: true` to let readers collapse one. It starts expanded:
 
 ```json
 {
@@ -154,7 +154,9 @@ Control which sections can collapse:
 }
 ```
 
-Set `expandable: false` for sections you want always visible.
+Nested groups can be collapsed by default, and start collapsed unless they hold the page being read. Set `expandable: false` on a nested group to keep its pages always visible.
+
+You can also set this with the **Expandable** switch in a group's settings in the Web Editor. See [Expandable groups](/organize/groups#expandable-groups).
 
 ### Step 7: Add external links
 
@@ -199,6 +201,7 @@ For automatic API documentation generation:
 ```
 
 The `openapi` property accepts:
+
 - JSON files (`.json`)
 - YAML files (`.yaml`, `.yml`)
 - Relative paths within your project
@@ -222,6 +225,56 @@ The `openapi` property accepts:
 - Add icons to improve visual scanning
 - Test navigation on mobile devices
 
+## Sidebar Anchors
+
+Sidebar anchors are links pinned at the top of the sidebar, such as a changelog, a status page or a community chat. They show on every page of your site, in every tab, product, version and language. They sit below any pickers at the top of the sidebar and above the page groups, in both templates and in the sidebar menu on phones.
+
+Each anchor is a row with its icon in a small tile. When a reader hovers over the row, the tile fills with your brand color and the icon turns white.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905443644-ojitz0d89g-docs-site-sidebar-anchors-framed.png?fm=auto&auto=compress%2Cformat" width="808" height="922" alt="A docs site sidebar with two anchors, Get started and Community, above the Start here group" caption="Two anchors at the top of the sidebar, above the page groups" />
+
+### Add an anchor in the Editor
+
+1. In the Editor, open the **Navigation** tab and choose **Add new > New anchor**.
+2. Enter a **Title**, the text shown in the row.
+3. In **Link**, search for a page of your docs, or paste a URL such as `https://discord.gg/your-server` or `mailto:team@example.com`.
+4. Choose an **Icon** (optional). Without one, the row shows an open book.
+5. Leave **Open in a new tab** as it is, or change it. It turns on by itself for a link to another site and stays off for a page of your docs.
+6. Select **Add anchor**, then publish.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905436296-1ftvq2378p4-docs-new-anchor-dialog-framed.png?fm=auto&auto=compress%2Cformat" width="1128" height="998" alt="The New anchor dialog with Title, Link, Icon and Open in a new tab filled in for a Changelog anchor" caption="The New anchor dialog, for a link to another site" />
+
+Anchors appear in their own block at the top of the Navigation tab. Drag a row to change the order, or hover it and open its menu for **Anchor settings** and **Remove**. Anchors stay in that block: an anchor dropped on the page tree goes back to its place.
+
+The same list is also under **Site Config > Header & Routing > Sidebar anchors**, where each anchor is a card you can edit, reorder or delete. A change in one place shows in the other.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796905440151-7rg6ic5ab5-docs-site-config-sidebar-anchors-framed.png?fm=auto&auto=compress%2Cformat" width="1600" height="1010" alt="Site Config, Header and Routing, Sidebar anchors: two anchor cards with Title, Link, Icon and Open in a new tab" caption="Sidebar anchors in Site Config" />
+
+### Configure anchors in documentation.json
+
+Anchors are the `anchors` list of the top-level `global` object, next to `navigation`. They show in the order written:
+
+```json
+{
+  "global": {
+    "anchors": [
+      {
+        "title": "Changelog",
+        "href": "/changelog",
+        "icon": "newspaper"
+      },
+      {
+        "title": "Community",
+        "href": "https://discord.gg/your-server",
+        "icon": "fa-brands:discord"
+      }
+    ]
+  }
+}
+```
+
+Links to other sites open in a new tab and pages of your docs in the same tab. Add `"target": "_blank"` or `"target": "_self"` to an anchor to choose for yourself. See the [site configuration reference](/customize/site-configuration#sidebar-anchors) for every field.
+
 ## Long Titles in the Sidebar
 
 By default, a page title or group label too long for the sidebar wraps onto as many lines as it needs, so the full title is always visible. This applies to both templates and to the sidebar menu on phones.
@@ -240,6 +293,45 @@ In `documentation.json`, the same setting is `title-wrap` in the `sidebar` objec
 
 Omit it, or set it to `true`, to wrap. See the [site configuration reference](/customize/site-configuration#sidebar-configuration).
 
+## Related Pages
+
+Related pages is a short list of links at the foot of each page, above **Was this page helpful?**. It is off by default and available on every plan. Readers see only the pages they can open.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797226833928-8gpqxzdlol4-related-pages-on-a-page-framed.png?fm=auto&auto=compress%2Cformat" width="1768" height="1392" alt="The foot of a docs page with a Related pages list of four pages and one external link, above Was this page helpful? and the previous and next links" caption="Related pages at the foot of a page, above the feedback row." style="width: 884px; height: auto; margin: 0 auto;" />
+
+### Turn on related pages
+
+In the Editor, open **Site Config > Brand & Theme > Related pages**. Turn on **Show related pages**, choose a **Mode** and the number of **Pages listed** (1 to 10, default 5), then publish.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797226843451-ruwl08b6la-related-pages-site-config-framed.png?fm=auto&auto=compress%2Cformat" width="1736" height="654" alt="Site Config, Brand and Theme, Related pages section with the Show related pages switch on, Mode set to Manual and Pages listed set to 5" caption="The Related pages setting in Site Config." style="width: 868px; height: auto; margin: 0 auto;" />
+
+- **Automatic** (default): each page lists the pages closest to it in content, from the same product, version and language.
+- **Manual**: only pages with their own list show related pages.
+
+### Choose the related pages for one page
+
+In the navigation sidebar, click the three-dot menu (⋮) next to the page and select **Page settings**. Under **Display options**, keep **Show related pages** on and add one link per row: a page, a heading such as `/authentication#api-keys`, or an `https://` address. Click **Save**, then publish.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797226839557-tkl3odrq3zj-related-pages-page-settings-framed.png?fm=auto&auto=compress%2Cformat" width="1128" height="1510" alt="Page settings, Display options, with Show related pages on and a list of five links, each with a Link and an optional Title, and an Add page button" caption="A page's own related pages in Page settings." style="width: 564px; height: auto; margin: 0 auto;" />
+
+This list replaces the automatic picks on that page, in both modes, and holds up to the site's **Pages listed** number. To hide related pages on one page, turn off **Show related pages** there instead.
+
+### Set related pages in frontmatter
+
+A page's own list is the `related` field in its frontmatter. Use `Title: link` to change a link's text, and `related: false` to hide the list:
+
+```yaml
+---
+title: Webhooks guide
+related:
+  - /authentication
+  - /guides/webhooks#retries
+  - OAuth 2.0 spec: https://oauth.net/2/
+---
+```
+
+See the [page configuration reference](/customize/page-configuration#properties). The site setting is the `related-pages` object in the [site configuration reference](/customize/site-configuration#related-pages-configuration).
+
 ## Troubleshooting Navigation Issues
 
 **Missing pages**: Verify file paths match your MDX files (without `.mdx` extension)
@@ -250,15 +342,19 @@ Omit it, or set it to `true`, to wrap. See the [site configuration reference](/c
 
 **Unclear hierarchy**: Use more descriptive group and page names
 
+**Anchor opens in the wrong tab**: Change **Open in a new tab** in its **Anchor settings**, or set `target` on the anchor in `documentation.json`, and publish.
+
 **Titles cut off on one line**: `sidebar.title-wrap` is set to `false`. Turn on **Wrap long titles** under **Site Config > Brand & Theme > Sidebar**, or remove the setting, and publish.
+
+**No related pages on a page**: Check that **Show related pages** is on under **Site Config > Brand & Theme > Related pages**. In **Manual** mode, only pages with their own list show one, and a page with `related: false` never shows one.
 
 ## What's Next
 
 - [Customize your site branding](branding)
-- [Set up header and navbar elements](header-and-navbar) 
+- [Set up header and navbar elements](header-and-navbar)
 - [Configure colors and typography](colors-and-typography)
 - [See complete site configuration reference](site-configuration)
 
-<Callout type="info">
-Navigation configuration is completely flexible. You can mix and match structures as your content grows. Start simple and add complexity only as needed for better user experience.
+<Callout kind="note" collapsed="false">
+  Navigation configuration is completely flexible. You can mix and match structures as your content grows. Start simple and add complexity only as needed for better user experience.
 </Callout>

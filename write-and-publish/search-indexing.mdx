@@ -1,0 +1,74 @@
+---
+title: Search indexing
+description: >-
+  Check whether search indexing picked up your latest publish, see how many
+  pages weren't indexed, and retry it.
+---
+## Overview
+
+Every publish to your live site also runs search indexing. New pages are added, edited pages are refreshed, deleted pages are removed, and pages whose access changed get their new access rules. Readers and the AI assistant find pages through your site's search, so a page that wasn't indexed stays hard to find or out of date for them, even though the page itself is live.
+
+The dashboard shows how search indexing went for each live deployment, says how many pages weren't indexed, and lets you retry it.
+
+## Check a deployment's search indexing
+
+<Steps>
+  <Step title="Open your publishing history" icon="list" title-type="p">
+    In the dashboard, open **Activity**. Each publish is listed under **Publishing history**.
+
+    A live deployment whose search indexing failed shows **Search indexing failed** in place of **Ready**.
+  </Step>
+
+  <Step title="Expand the deployment" icon="chevron-down" title-type="p">
+    Click a live deployment. The last line of its **Deployment Logs** is its search indexing line.
+  </Step>
+
+  <Step title="Read the search indexing line" icon="search" title-type="p">
+    - **Search indexing in progress: updating 12 pages…** while search indexing runs. The dashboard checks every few seconds and changes the line when it finishes.
+    - **Search indexing completed** when every page is up to date in search.
+    - **Search indexing failed: 2 of 12 pages not indexed** when some pages weren't indexed.
+  </Step>
+</Steps>
+
+Preview deployments don't change your site's search, so they have no search indexing line. Deployments published before the dashboard started showing search indexing have no search indexing line either.
+
+## Pages not indexed
+
+When search indexing fails, the search indexing line says how many pages weren't indexed. Search hasn't caught up with those pages yet:
+
+- New pages can't be found in search.
+- Deleted pages still show in search.
+- Edited pages show in search as they were before this publish.
+- Pages whose access you changed keep their old access in search.
+
+<Callout kind="info" collapsed="false">
+  The pages themselves are published. Only search is behind, until you retry search indexing.
+</Callout>
+
+## Retry search indexing
+
+Admins and editors can retry search indexing on the deployment your live site is serving. Retry indexes only the pages that weren't indexed.
+
+<Steps>
+  <Step title="Click Retry" icon="rotate-cw" title-type="p">
+    Under the search indexing line, click **Retry**. The button spins while the request is sent.
+  </Step>
+
+  <Step title="Wait for search indexing" icon="loader" title-type="p">
+    A **Search indexing started** notification appears and the line changes to **Search indexing in progress…**.
+  </Step>
+
+  <Step title="Check the result" icon="check-circle" title-type="p">
+    When search indexing finishes, a **Search indexing completed** notification appears and the line reads **Search indexing completed**. If some pages fail again, the line shows how many and you can retry.
+  </Step>
+</Steps>
+
+<Callout kind="tip" collapsed="false">
+  If Retry says it isn't available for this deployment, the pages that weren't indexed are indexed the next time you edit and publish them.
+</Callout>
+
+Retry appears only on the deployment your live site is serving. Pages an older deployment didn't index are indexed the next time you edit and publish them.
+
+## Notifications
+
+If search indexing fails while you have the dashboard open, a **Search indexing failed** notification appears with **View details**, which opens **Activity**. It stays until you close it, switch to another site, or a later search indexing succeeds.

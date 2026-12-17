@@ -10,9 +10,10 @@
  *      agent" and the Quickstart button.
  *   2. "Get started", "Work with agents", "Write and publish": grids of
  *      cards, each led by a small drawing of the idea its page explains.
- *   3. "Topics" and "Migrate from another platform": Columns blocks of
- *      bordered cards, the migration one followed by a line with the guide
- *      and the free-migration offer.
+ *   3. "Topics": a Columns block of bordered cards.
+ *   4. "Migrate from another platform": an intro with the guide and the
+ *      free offer on the left, one compact tile per platform on the right,
+ *      on the Topics cards' border, radius and gaps.
  *
  * The card drawings follow the website's rules for drawn product (the
  * design-system skill there, stages.md): panels with hairlines on the card
@@ -290,10 +291,10 @@
 }
 
 /*
- * 3. Topics and migration: Columns blocks as separate bordered cards with
- * the icon beside the text, so they read as an index. Their bottom border
- * is set in the utilities layer below: the platform strips it from card
- * links with an `!important` class.
+ * 3. Topics: the page's Columns block, as separate bordered cards with the
+ * icon beside the text, so it reads as an index. Its bottom border is set
+ * in the utilities layer below: the platform strips it from card links
+ * with an `!important` class.
  */
 
 .dai-article:has(.dh-home) [data-component="Columns"] {
@@ -367,23 +368,105 @@
   margin-top: 4px;
 }
 
-/* Under the migration cards: the guide and the free offer, one muted line. */
+/*
+ * 4. Migration: the intro takes a third, the tiles two thirds, 32px apart as
+ * the drawn cards' columns are. Stacked under 860px.
+ */
 
-.dh-migrate-note {
+.dh-migrate {
+  display: grid;
+  gap: 24px 32px;
   margin-top: 24px;
+}
+
+@container dh (min-width: 860px) {
+  .dh-migrate {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+.dh-migrate-copy p {
+  margin: 0;
   font-size: 15px;
   line-height: 22px;
   color: var(--da-muted);
 }
 
-.dh-migrate-note a {
+.dh-migrate-guide {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 20px;
+  font: 500 16px/24px var(--da-sans);
+  color: var(--heading);
+}
+
+.dh-migrate-guide svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.dh-migrate-guide:hover svg {
+  transform: translateX(3px);
+  color: var(--da-coral-text);
+}
+
+.dh-migrate-copy .dh-migrate-offer {
+  margin-top: 12px;
+}
+
+.dh-migrate-offer a {
   color: var(--heading);
   text-decoration: underline !important;
   text-decoration-color: var(--da-coral) !important;
   text-underline-offset: 3px;
 }
 
-.dh-migrate-note a:hover {
+.dh-migrate-offer a:hover {
+  color: var(--da-coral-text);
+}
+
+/* The tiles: Topics cards cut to one line, icon and name. */
+
+.dh-tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-content: start;
+}
+
+@container dh (min-width: 600px) {
+  .dh-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dh-tile {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 20px;
+  border: 1px solid var(--da-rule);
+  border-radius: 12px;
+  background: var(--content-bg);
+  font: 500 16px/24px var(--da-sans);
+  color: var(--heading);
+  transition: background-color 150ms ease;
+}
+
+.dh-tile:hover {
+  background: var(--da-card);
+}
+
+.dh-tile svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--da-muted);
+}
+
+.dh-tile:hover svg {
   color: var(--da-coral-text);
 }
 
@@ -1163,8 +1246,12 @@
     font-weight: 400 !important;
   }
 
-  .dai-article:has(.dh-home) .dh-button {
+  .dai-article:has(.dh-home) :is(.dh-button, .dh-migrate-guide, .dh-tile) {
     font-weight: 500 !important;
+  }
+
+  .dai-article:has(.dh-home) .dh-migrate-offer a {
+    font-weight: 400 !important;
   }
 
   .dai-article:has(.dh-home) [data-component="Columns"] > a {

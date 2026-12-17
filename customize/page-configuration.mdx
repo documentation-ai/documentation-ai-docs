@@ -69,10 +69,6 @@ Front matter is a block of YAML configuration placed at the very top of an MDX f
   Hide from search engines. Set to `true` to keep the page out of search engines, `sitemap.xml`, and `llms.txt`. The page stays in the navigation, and who can open it does not change. See [Hide from search engines](/seo-and-geo/metadata#hide-from-search-engines).
 </ParamField>
 
-<ParamField path="boost" param-type="number" required="false" deprecated="false" show-location="false">
-  Moves the page up or down in your site's search. A number from `0.1` to `10` that multiplies how well the page matches a search: `1` is no change, `3` lifts the page, and a value below `1` pushes it down. Applies to the search box, the AI Assistant, and the Reader MCP Server. See [Search ranking](#search-ranking).
-</ParamField>
-
 <ParamField path="jsonLd" param-type="object | array" required="false" deprecated="false" show-location="false">
   Adds JSON-LD structured data for rich search results, conforming to [Schema.org](https://schema.org/) vocabulary. The key can also be `jsonld` (lowercase).
 
@@ -93,6 +89,10 @@ Front matter is a block of YAML configuration placed at the very top of an MDX f
       An object defining the author, with `@type` (e.g., `Person` or `Organization`) and `name`.
     </ParamField>
   </Expandable>
+</ParamField>
+
+<ParamField path="boost" param-type="number" required="false" deprecated="false" show-location="false">
+  Moves the page up or down in your site's search. A number from `0.1` to `10` that multiplies how well the page matches a search: `1` is no change, `3` lifts the page, and a value below `1` pushes it down. Applies to the search box, the AI Assistant, and the Reader MCP Server. See [Search ranking](#search-ranking).
 </ParamField>
 
 <Callout kind="note" collapsed="false">

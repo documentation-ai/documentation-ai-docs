@@ -1,5 +1,5 @@
 /*
- * Docs homepage. Loads after styles/docs-theme-v5.css and reads its tokens
+ * Docs homepage. Loads after styles/docs-theme-v6.css and reads its tokens
  * (--da-*) and fonts.
  *
  * Every rule is scoped to getting-started/introduction.mdx, whose own blocks
@@ -633,7 +633,7 @@
 
 /*
  * Overrides of the platform's `!important` utility classes go in its
- * `utilities` layer; styles/docs-theme-v5.css explains why.
+ * `utilities` layer; styles/docs-theme-v6.css explains why.
  */
 
 @layer utilities {

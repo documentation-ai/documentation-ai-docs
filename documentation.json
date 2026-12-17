@@ -39,7 +39,7 @@
         "groups": [
           {
             "group": "Getting Started",
-            "expandable": false,
+            "expandable": true,
             "pages": [
               {
                 "title": "Introduction",
@@ -356,7 +356,8 @@
                 "path": "organize/pages",
                 "icon": "file-text"
               }
-            ]
+            ],
+            "expandable": true
           },
           {
             "group": "Customize",

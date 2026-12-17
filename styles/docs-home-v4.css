@@ -10,9 +10,9 @@
  *      agent" and the Quickstart button.
  *   2. "Get started", "Work with agents", "Write and publish": grids of
  *      cards, each led by a small drawing of the idea its page explains.
- *   3. "Topics": a Columns block of bordered cards.
- *   4. "Migrate from another platform": a section like the others, its
- *      platforms as pill buttons and the guide as the dark button.
+ *   3. "Topics" and "Migrate from another platform": Columns blocks of
+ *      bordered cards, the migration one followed by a line with the guide
+ *      and the free-migration offer.
  *
  * The card drawings follow the website's rules for drawn product (the
  * design-system skill there, stages.md): panels with hairlines on the card
@@ -47,6 +47,7 @@
   font-size: 18px;
   line-height: 1.6;
   text-align: center;
+  text-wrap: balance;
 }
 
 .dh-actions {
@@ -88,11 +89,7 @@
   height: 16px;
 }
 
-/*
- * The soft pill: "Set up with your AI agent" in the hero, and each platform
- * in the migration section. One look for every secondary action on the page.
- */
-.dh-pill,
+/* "Set up with your AI agent": a soft pill beside the Quickstart button. */
 .dh-setup summary {
   display: inline-flex;
   gap: 8px;
@@ -105,32 +102,18 @@
   transition: background-color 150ms ease;
 }
 
-.dh-pill:hover,
 .dh-setup summary:hover,
 .dh-setup[open] summary {
   background: color-mix(in srgb, var(--da-card), #09090b 6%);
 }
 
-.dark .dh-pill,
 .dark .dh-setup summary {
   background: rgba(255, 255, 255, 0.1);
 }
 
-.dark .dh-pill:hover,
 .dark .dh-setup summary:hover,
 .dark .dh-setup[open] summary {
   background: rgba(255, 255, 255, 0.15);
-}
-
-.dh-pill svg {
-  width: 15px;
-  height: 15px;
-  color: var(--da-muted);
-  transition: transform 150ms ease;
-}
-
-.dh-pill:hover svg {
-  transform: translateX(2px);
 }
 
 /*
@@ -281,7 +264,6 @@
 
 .dh-prompt-copy:focus-visible,
 .dh-setup summary:focus-visible,
-.dh-pill:focus-visible,
 .dh-button:focus-visible {
   outline: 2px solid var(--da-coral);
   outline-offset: 3px;
@@ -307,24 +289,18 @@
   color: var(--da-muted);
 }
 
-/* Section text below each h2. */
-
-.dai-article:has(.dh-home) h2 + p {
-  margin-top: 8px;
-  max-width: 40rem;
-  color: var(--da-muted);
-}
-
 /*
- * 3. Topics: the page's one Columns block, as separate bordered cards with
- * the icon beside the text, so twelve topics read as an index.
+ * 3. Topics and migration: Columns blocks as separate bordered cards with
+ * the icon beside the text, so they read as an index. Their bottom border
+ * is set in the utilities layer below: the platform strips it from card
+ * links with an `!important` class.
  */
 
 .dai-article:has(.dh-home) [data-component="Columns"] {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px !important;
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 @container dh (min-width: 600px) {
@@ -359,7 +335,7 @@
 }
 
 .dai-article:has(.dh-home) [data-component="Columns"] [data-component="Card"] > div:last-child {
-  padding: 16px 20px;
+  padding: 20px;
 }
 
 .dai-article:has(.dh-home) [data-component="Columns"] [data-component="Card"] > div:last-child > div {
@@ -391,35 +367,23 @@
   margin-top: 4px;
 }
 
-/* 4. Migration: the platforms as pills, then the guide and the free offer. */
+/* Under the migration cards: the guide and the free offer, one muted line. */
 
-.dh-providers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.dh-migrate-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  align-items: center;
-  margin-top: 28px;
-}
-
-.dh-note {
+.dh-migrate-note {
+  margin-top: 24px;
   font-size: 15px;
+  line-height: 22px;
   color: var(--da-muted);
 }
 
-.dh-note a {
+.dh-migrate-note a {
   color: var(--heading);
   text-decoration: underline !important;
+  text-decoration-color: var(--da-coral) !important;
   text-underline-offset: 3px;
 }
 
-.dh-note a:hover {
+.dh-migrate-note a:hover {
   color: var(--da-coral-text);
 }
 
@@ -632,7 +596,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 52px 32px;
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 @container dh (min-width: 600px) {
@@ -673,7 +637,7 @@
   gap: 6px;
   align-items: center;
   margin-top: 16px;
-  font: 500 16px/1.4 var(--da-sans);
+  font: 500 16px/24px var(--da-sans);
   letter-spacing: -0.01em;
   color: var(--heading);
 }
@@ -1199,19 +1163,25 @@
     font-weight: 400 !important;
   }
 
-  .dai-article:has(.dh-home) :is(.dh-button, .dh-pill) {
+  .dai-article:has(.dh-home) .dh-button {
     font-weight: 500 !important;
   }
 
+  .dai-article:has(.dh-home) [data-component="Columns"] > a {
+    border-bottom: 1px solid var(--da-rule) !important;
+  }
+
+  /* Every card on the page shares one text scale: title 16/24, description 15/22. */
   .dai-article:has(.dh-home) .dai-card-title {
-    font-size: 15px !important;
+    font-size: 16px !important;
+    line-height: 24px !important;
     font-weight: 500 !important;
   }
 
   .dai-article:has(.dh-home) .dai-card-description,
   .dai-article:has(.dh-home) .dai-card-description p {
-    font-size: 14px !important;
-    line-height: 20px !important;
+    font-size: 15px !important;
+    line-height: 22px !important;
     color: var(--da-muted) !important;
   }
 }

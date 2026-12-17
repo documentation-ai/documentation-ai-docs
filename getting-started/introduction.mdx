@@ -227,26 +227,36 @@ description: Set up, write, and publish docs from your AI agent, your IDE, or th
   </Card>
 </Columns>
 
-{/* Migration: a section like the others, its platforms as pill buttons and
-  * the guide as the dark button. The contact page lives on the website, not
-  * under /docs. */}
+{/* Migration: the same bordered cards as Topics, one per platform with the
+  * sidebar's icon for it, then one line with the guide and the free offer.
+  * The contact page lives on the website, not under /docs. */}
 
 ## Migrate from another platform
 
-The migrator copies your pages word for word, rebuilds your sidebar, and moves your images into the media library. You check a preview before anything goes live.
+<Columns cols="3">
+  <Card title="Mintlify" href="/migrations/mintlify" icon="leaf" horizontal="false">
+    From a Mintlify site.
+  </Card>
 
-<div className="dh-home">
-<div className="dh-providers">
-<a className="dh-pill" href="/docs/migrations/mintlify">Mintlify<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-<a className="dh-pill" href="/docs/migrations/gitbook">GitBook<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-<a className="dh-pill" href="/docs/migrations/readme">ReadMe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-<a className="dh-pill" href="/docs/migrations/document360">Document360<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-<a className="dh-pill" href="/docs/migrations/docusaurus">Docusaurus, Nextra, Fern<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-<a className="dh-pill" href="/docs/migrations/markdown">Any other platform<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-</div>
+  <Card title="GitBook" href="/migrations/gitbook" icon="book-marked" horizontal="false">
+    From a GitBook site.
+  </Card>
 
-<div className="dh-migrate-foot">
-<a className="dh-button" href="/docs/migrations/overview">Read the migration guide<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-<span className="dh-note">Want us to do it for you? Migration is free: just <a href="https://documentation.ai/contact">contact us</a>.</span>
-</div>
-</div>
+  <Card title="ReadMe" href="/migrations/readme" icon="book-open-text" horizontal="false">
+    From a ReadMe project.
+  </Card>
+
+  <Card title="Document360" href="/migrations/document360" icon="library" horizontal="false">
+    From a Document360 knowledge base.
+  </Card>
+
+  <Card title="Docusaurus, Nextra, or Fern" href="/migrations/docusaurus" icon="square-code" horizontal="false">
+    From a docs repository.
+  </Card>
+
+  <Card title="Any other platform" href="/migrations/markdown" icon="file-text" horizontal="false">
+    Any live site, or Markdown, MDX, or HTML files.
+  </Card>
+</Columns>
+
+<div className="dh-migrate-note dh-home">Read the <a href="/docs/migrations/overview">migration guide</a>, or have us do it for you: migration is free, just <a href="https://documentation.ai/contact">contact us</a>.</div>

@@ -75,7 +75,7 @@ You can turn the proxy off so the reader's browser calls your API directly. Do t
   <Step title="Open API Playground in Site Config" icon="settings" title-type="p">
     In the editor, click **Site Config** at the bottom of the sidebar, then select **API Playground**. **Send requests through Documentation.AI** is on by default.
 
-    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1794811633445-6cg3cr0jotf-api-playground-proxy-on.png?fm=auto&auto=compress%2Cformat" width="2590" height="1372" alt="Site Config open in the editor with API Playground selected in the list. The Playground Requests section shows Send requests through Documentation.AI switched on." caption="By default, playground requests go through Documentation.AI." />
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1794811633445-6cg3cr0jotf-api-playground-proxy-on.png?fm=auto&auto=compress%2Cformat" width="2590" height="1372" alt="Site Config open in the editor with API Playground selected in the list. The API Playground section shows Send requests through Documentation.AI switched on." caption="By default, playground requests go through Documentation.AI." />
   </Step>
 
   <Step title="Turn off Send requests through Documentation.AI" icon="toggle-left" title-type="p">
@@ -135,6 +135,58 @@ You can turn the proxy off so the reader's browser calls your API directly. Do t
 | File upload size | Up to 4 MB | No playground limit |
 
 The keys match Mintlify's `api.playground.proxy` and `api.playground.credentials`, so sites migrated from Mintlify keep their setting.
+
+## Prefill from examples
+
+By default, the Try it form opens filled with the example values from your OpenAPI spec: each parameter's `example` or `examples`, and the request body's example. Readers can send a request without typing anything.
+
+Turn **Prefill from examples** off when those values should not be sent as they are:
+
+- Example IDs do not exist in readers' accounts, so the prefilled request returns a 404.
+
+- Every reader would send the same value for a field that must be unique, such as an `Idempotency-Key` header.
+
+With it off, each field opens empty, or at its schema `default`. The examples still show on the reference page and in the [example picker](#parameter-example-pickers), and a field's `example` shows as its input's placeholder.
+
+### Change it in the dashboard
+
+<Steps>
+  <Step title="Open API Playground in Site Config" icon="settings" title-type="p">
+    In the editor, click **Site Config** at the bottom of the sidebar, then select **API Playground**. **Prefill from examples** is on by default.
+  </Step>
+
+  <Step title="Turn off Prefill from examples" icon="toggle-left" title-type="p">
+    The Try it form on every endpoint page then opens empty, apart from schema defaults.
+  </Step>
+
+  <Step title="Publish your changes" icon="rocket" title-type="p">
+    Click **Publish**, as for any other site setting.
+  </Step>
+</Steps>
+
+### Change it in documentation.json
+
+```json
+{
+  "api": {
+    "playground": {
+      "prefill": false
+    }
+  }
+}
+```
+
+<ParamField path="api.playground.prefill" param-type="boolean" required="false">
+
+  Fill the Try it form from the spec's examples. Set to `false` to open it empty, apart from schema defaults. Defaults to `true`.
+
+</ParamField>
+
+Prefill from examples is on unless you turn it off, so existing sites keep the prefilled form they have today. Mintlify calls this setting `api.examples.prefill` and leaves it off unless set. If your site came from Mintlify and relied on the empty form, set `api.playground.prefill` to `false`.
+
+### Change it in the spec
+
+To turn it off for one OpenAPI file, one endpoint or one field while the rest of the site keeps the setting, add `x-prefill` to the spec. See [Prefill from examples in the spec](/api-documentation-and-playground/openapi-import#prefill-from-examples-in-the-spec).
 
 ## Authentication Configuration
 
@@ -402,7 +454,7 @@ The server selector:
 
 ### Parameter Example Pickers
 
-When an OpenAPI parameter defines multiple `examples`, the playground renders a dropdown picker instead of a plain text input. Readers can select from the provided examples or type a custom value, making it faster to send realistic test requests without looking up valid values.
+When an OpenAPI parameter defines multiple `examples`, the playground renders a dropdown picker instead of a plain text input. Readers can select from the provided examples or type a custom value, making it faster to send realistic test requests without looking up valid values. The picker lists the examples whether or not [Prefill from examples](#prefill-from-examples) is on.
 
 ### Request History
 

@@ -121,6 +121,32 @@
   }
 }
 
+/*
+ * Navbar controls take the Ask AI bar's shape: full pills, 36px tall, so the
+ * search field, Ask AI, Login, Book a Demo, Get Started and the theme toggle
+ * read as one set with the bar at the foot of the page.
+ */
+
+.dai-search,
+.dai-navbar-search > button,
+.dai-navbar-buttons a {
+  height: 36px;
+  border-radius: 999px;
+}
+
+.dai-search {
+  padding-inline: 16px 12px;
+}
+
+.dai-navbar-search > button,
+.dai-navbar-buttons a {
+  padding-inline: 16px;
+}
+
+.dai-theme-toggle {
+  border-radius: 999px;
+}
+
 /* The active page in the sidebar sits on the website's soft fill. */
 
 .dai-sidebar-page-active {

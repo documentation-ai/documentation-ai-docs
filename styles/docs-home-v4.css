@@ -42,12 +42,12 @@
 
 .dai-article:has(.dh-home) .page-description,
 .dai-article:has(.dh-home) .page-description p {
-  max-width: 38rem;
+  max-width: 44rem;
   margin-inline: auto;
   font-size: 18px;
   line-height: 1.6;
   text-align: center;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .dh-actions {

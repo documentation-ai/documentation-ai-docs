@@ -11,10 +11,9 @@
  *   2. "Get started", "Work with agents", "Write and publish": grids of
  *      cards, each led by a small drawing of the idea its page explains.
  *   3. "Topics": a Columns block drawn as a lattice, its cells sharing
- *      single hairlines.
- *   4. "Migrate from another platform": an intro with the guide and the
- *      free offer on the left, the platforms on the right in the same
- *      lattice as Topics.
+ *      single hairlines, each led by its icon.
+ *   4. "Migrate from another platform": one lattice like Topics, the intro
+ *      in its left cell and a cell per platform on the right.
  *
  * Card spacing: 32px between columns and 52px between rows of drawn cards
  * (32 x 1.618), so each card reads as its own block.
@@ -455,16 +454,19 @@
 
 /*
  * 3. Topics: the page's Columns block as a lattice. The cells sit on the
- * rule colour 1px apart, so the gaps draw single shared hairlines, with
- * the icon beside the text so it reads as an index.
+ * rule colour 1px apart, so the gaps draw single shared hairlines; the
+ * corners take the drawn cards' 12px radius. Each cell leads with its icon,
+ * as the drawn cards lead with their drawing.
  */
 
 .dai-article:has(.dh-home) [data-component="Columns"] {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1px !important;
+  overflow: hidden;
   margin-top: 24px;
   border: 1px solid var(--da-rule);
+  border-radius: 12px;
   background: var(--da-rule);
 }
 
@@ -501,15 +503,9 @@
   padding: 20px;
 }
 
-.dai-article:has(.dh-home) [data-component="Columns"] [data-component="Card"] > div:last-child > div {
-  flex-direction: row;
-  gap: 12px;
-}
-
 .dai-article:has(.dh-home) [data-component="Columns"] [data-component="Card"] svg.lucide {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
+  width: 20px;
+  height: 20px;
   stroke-width: 1.5;
   color: var(--da-muted);
 }
@@ -531,20 +527,30 @@
 }
 
 /*
- * 4. Migration: the intro takes a third, the platforms two thirds, 32px
- * apart as the drawn cards' columns are. Stacked under 860px.
+ * 4. Migration: one lattice, as Topics is. The intro is its left cell, a
+ * third wide; the platforms fill the right two thirds, their rows sharing
+ * the intro's height. Stacked under 860px.
  */
 
 .dh-migrate {
   display: grid;
-  gap: 24px 32px;
+  gap: 1px;
+  overflow: hidden;
   margin-top: 24px;
+  border: 1px solid var(--da-rule);
+  border-radius: 12px;
+  background: var(--da-rule);
 }
 
 @container dh (min-width: 860px) {
   .dh-migrate {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
+}
+
+.dh-migrate-copy {
+  padding: 24px;
+  background: var(--content-bg);
 }
 
 .dh-migrate-copy p {
@@ -589,15 +595,13 @@
   color: var(--da-coral-text);
 }
 
-/* The platforms: the Topics lattice, one line per cell, icon and name. */
+/* The platforms: one cell each, icon and name, the rows stretched to the intro. */
 
 .dh-tiles {
   display: grid;
   grid-template-columns: 1fr;
+  grid-auto-rows: 1fr;
   gap: 1px;
-  align-content: start;
-  border: 1px solid var(--da-rule);
-  background: var(--da-rule);
 }
 
 @container dh (min-width: 600px) {

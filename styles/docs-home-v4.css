@@ -1254,7 +1254,8 @@
     font-weight: 400 !important;
   }
 
-  .dai-article:has(.dh-home) [data-component="Columns"] > a {
+  /* Card links: the platform and the page's own link rule strip the bottom border. */
+  .dai-article:has(.dh-home) :is([data-component="Columns"] > a, .dh-tile) {
     border-bottom: 1px solid var(--da-rule) !important;
   }
 

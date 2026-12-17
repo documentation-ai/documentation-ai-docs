@@ -544,7 +544,7 @@
 }
 
 .dh-migrate-copy {
-  padding: 24px;
+  padding: 20px;
   background: var(--content-bg);
 }
 
@@ -559,7 +559,7 @@
   display: inline-flex;
   gap: 6px;
   align-items: center;
-  margin-top: 24px;
+  margin-top: 16px;
   font: 500 16px/24px var(--da-sans);
   color: var(--heading);
 }
@@ -609,7 +609,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  padding: 20px;
+  padding: 14px 20px;
   background: var(--content-bg);
   font: 500 16px/24px var(--da-sans);
   color: var(--heading);

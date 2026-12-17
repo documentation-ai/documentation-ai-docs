@@ -1289,250 +1289,184 @@
 }
 
 /*
- * Set up with an AI agent: the step a person takes. The agent has added the
- * server and waits; the sign-in window overlaps it, bleeding off the corner,
- * the cursor on Continue. The coral is Documentation.AI's mark in that window.
+ * Get started: lighter than the other rows, as the first thing a reader
+ * meets. One flat element per card on the ground, hairlines and no lift or
+ * cursor, and one coral mark each at most.
  */
 
-.dh-s1-chat {
-  position: absolute;
-  top: 18px;
-  left: 14px;
-  display: grid;
-  gap: 9px;
-  width: 60%;
-  padding: 12px;
-}
+/* Set up with an AI agent: the one message a person sends, the caret coral. */
 
-.dh-s1-you {
-  justify-self: stretch;
-  padding: 7px 10px;
-  border-radius: 10px 10px 3px 10px;
-  background: var(--dh-fill);
-  font-size: 12px;
-  line-height: 1.35;
-}
-
-.dh-s1-row {
-  display: flex;
-  gap: 7px;
+.dh-g1 {
+  display: inline-flex;
+  gap: 10px;
   align-items: center;
-  font-size: 12px;
+  font: 400 15px/1 var(--da-mono);
+  color: var(--heading);
   white-space: nowrap;
 }
 
-.dh-s1-wait {
+.dh-g1-sign {
   color: var(--dh-ink-2);
 }
 
-.dh-s1-dots {
-  display: inline-flex;
-  flex: none;
-  gap: 2px;
-  width: 13px;
-  justify-content: center;
+.dh-g1-caret {
+  width: 8px;
+  height: 17px;
+  margin-left: -6px;
+  background: var(--da-coral);
 }
 
-.dh-s1-dots i {
-  width: 3px;
-  height: 3px;
-  border-radius: 999px;
-  background: currentColor;
+/* Quickstart: a docs site in wireframe, live. */
+
+.dh-g2 {
+  width: 216px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 8px;
+  background: var(--dh-face);
+  overflow: hidden;
 }
 
-.dh-s1-signin {
-  position: absolute;
-  top: 84px;
-  right: -12px;
-  display: grid;
-  gap: 8px;
-  width: 164px;
-  padding: 12px 24px 14px 12px;
-}
-
-.dh-s1-brand {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  font: 500 11px/1 var(--da-mono);
-  color: var(--dh-ink-2);
-}
-
-.dh-s1-title {
-  font: 500 13px/1.2 var(--da-sans);
-}
-
-.dh-s1-signin .dh-cursor {
-  right: 40px;
-  bottom: 2px;
-}
-
-/*
- * Quickstart: the first edit going out. The editor bleeds off the right and
- * the foot, the cursor on Publish; the published toast sits in front of it.
- */
-
-.dh-s2-editor {
-  position: absolute;
-  top: 22px;
-  right: -24px;
-  bottom: -30px;
-  left: 56px;
-}
-
-.dh-s2-head {
-  position: relative;
+.dh-g2-head {
   display: flex;
   gap: 8px;
   align-items: center;
-  height: 34px;
-  padding: 0 34px 0 52px;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 8px 0 10px;
   border-bottom: 1px solid var(--dh-hair);
 }
 
-.dh-s2-head .dh-lights {
-  left: 11px;
-  gap: 5px;
-}
-
-.dh-s2-head .dh-lights i {
-  width: 8px;
-  height: 8px;
-}
-
-.dh-s2-path {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font: 400 11px/1 var(--da-mono);
-  color: var(--dh-ink-2);
-}
-
-.dh-s2-publish {
-  flex: none;
-  height: 22px;
-  margin-left: auto;
-  padding: 0 10px;
-  border-radius: 6px;
-}
-
-.dh-s2-body {
-  display: grid;
-  gap: 8px;
-  max-width: 220px;
-  padding: 14px 16px;
-}
-
-.dh-s2-title {
-  margin-bottom: 2px;
-  font: 500 14px/1.2 var(--da-sans);
-}
-
-.dh-s2-editor .dh-cursor {
-  top: 20px;
-  right: 34px;
-}
-
-.dh-s2-toast {
-  position: absolute;
-  bottom: 18px;
-  left: 14px;
-}
-
-/*
- * Core concepts: two ways to write, always in sync. The web editor's page and
- * the same callout as MDX overlap, joined by the sync mark, the coral.
- */
-
-.dh-s3-page {
-  position: absolute;
-  top: 18px;
-  left: 14px;
-  width: 58%;
-  height: 150px;
-  overflow: hidden;
-}
-
-.dh-s3-body {
-  display: grid;
-  gap: 8px;
-  padding: 12px;
-}
-
-.dh-s3-title {
-  margin-bottom: 2px;
-  font: 500 13px/1.2 var(--da-sans);
-}
-
-.dh-s3-callout {
+.dh-g2-search {
   display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-top: 2px;
-  padding: 8px 10px;
-  border-radius: 7px;
-  background: var(--dh-fill);
-}
-
-.dh-s3-callout svg {
-  flex: none;
-  width: 13px;
-  height: 13px;
-  color: var(--dh-ink-2);
-}
-
-.dh-s3-callout .dh-bar {
-  flex: 1;
-}
-
-.dh-s3-code {
-  position: absolute;
-  right: -14px;
-  bottom: -14px;
-  width: 60%;
-  height: 120px;
-  overflow: hidden;
-}
-
-.dh-s3-lines {
-  display: grid;
   gap: 6px;
-  padding: 12px;
-  font: 400 11px/1.3 var(--da-mono);
-  white-space: nowrap;
-}
-
-.dh-s3-indent {
-  padding-left: 14px;
+  align-items: center;
   color: var(--dh-ink-2);
 }
 
-.dh-s3-tag {
-  font-weight: 500;
+.dh-g2-search svg {
+  width: 11px;
+  height: 11px;
 }
 
-.dh-s3-attr {
-  color: var(--dh-ink-2);
+.dh-g2-search .dh-bar {
+  width: 44px;
+  height: 4px;
 }
 
-.dh-s3-sync {
+.dh-g2-live {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 5px;
+  font: 500 11px/1 var(--da-mono);
+  color: var(--heading);
+}
+
+.dh-g2-live .dh-live {
+  width: 6px;
+  height: 6px;
+}
+
+.dh-g2-body {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  height: 96px;
+}
+
+.dh-g2-nav,
+.dh-g2-page {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  padding: 12px 10px;
+}
+
+.dh-g2-nav {
+  border-right: 1px solid var(--dh-hair);
+}
+
+.dh-g2-nav .dh-bar,
+.dh-g2-page .dh-bar,
+.dh-g3-page .dh-bar {
+  height: 4px;
+}
+
+.dh-g2-on {
+  width: 80%;
+  background: var(--dh-ink-2);
+  opacity: 0.55;
+}
+
+.dh-g2-page .dh-g2-title,
+.dh-g3-page .dh-g2-title {
+  width: 56%;
+  height: 6px;
+  margin-bottom: 3px;
+  background: var(--dh-ink-2);
+  opacity: 0.55;
+}
+
+/* Core concepts: AI, the web editor and MDX meet in one page. */
+
+.dh-g3 {
+  position: relative;
+  width: 224px;
+  height: 120px;
+}
+
+.dh-g3-lines {
   position: absolute;
-  z-index: 1;
-  top: 58px;
-  left: calc(40% - 13px);
+  inset: 0;
+  width: 224px;
+  height: 120px;
+  stroke: var(--dh-ink-2);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+}
+
+.dh-g3-node {
+  fill: var(--da-coral);
+  stroke: none;
+}
+
+.dh-g3-tile {
+  position: absolute;
+  left: 0;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  background: var(--da-coral);
-  color: #fff;
-  box-shadow: var(--dh-lift);
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 8px;
+  background: var(--dh-face);
+  color: var(--heading);
 }
 
-.dh-s3-sync svg {
-  width: 13px;
-  height: 13px;
+.dh-g3-tile svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dh-g3-t1 { top: 0; }
+.dh-g3-t2 { top: 42px; }
+.dh-g3-t3 { top: 84px; }
+
+.dh-g3-page {
+  position: absolute;
+  top: 20px;
+  left: 144px;
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  width: 80px;
+  height: 80px;
+  padding: 12px 10px;
+  border: 1px solid var(--dh-hair);
+  border-radius: 8px;
+  background: var(--dh-face);
 }
 
 /*

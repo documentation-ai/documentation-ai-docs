@@ -181,7 +181,8 @@
                   },
                   {
                     "title": "Tooltip",
-                    "path": "components/tooltip"
+                    "path": "components/tooltip",
+                    "icon": "message-square-text"
                   },
                   {
                     "title": "Code and Groups",
@@ -312,7 +313,8 @@
               },
               {
                 "title": "Search Indexing",
-                "path": "write-and-publish/search-indexing"
+                "path": "write-and-publish/search-indexing",
+                "icon": "file-search"
               }
             ]
           },

@@ -61,11 +61,6 @@
                 "icon": "zap"
               },
               {
-                "title": "Set up with an AI agent",
-                "path": "setup",
-                "icon": "bot"
-              },
-              {
                 "group": "Migration guide",
                 "path": "migrations/overview",
                 "icon": "arrow-right-left",
@@ -295,11 +290,6 @@
                 "title": "PDF Export",
                 "path": "write-and-publish/pdf-export",
                 "icon": "file-down"
-              },
-              {
-                "title": "Agents Guide",
-                "path": "write-and-publish/agents-guide",
-                "icon": "bot-message-square"
               },
               {
                 "title": "Using Cursor",
@@ -1274,5 +1264,22 @@
       "source": "/write-and-publish/ai-agent-guide",
       "destination": "/write-and-publish/agents-guide"
     }
-  ]
+  ],
+  "hidden": {
+    "pages": [
+      {
+        "title": "Agents Guide",
+        "path": "write-and-publish/agents-guide",
+        "icon": "bot-message-square"
+      },
+      {
+        "title": "Set up with an AI agent",
+        "path": "setup",
+        "icon": "bot"
+      }
+    ]
+  },
+  "search": {
+    "hidden-pages:searchable": true
+  }
 }

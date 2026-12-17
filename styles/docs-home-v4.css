@@ -6,8 +6,8 @@
  * carry `dh-home`, so the other docs pages get the theme alone.
  *
  * The page, top to bottom:
- *   1. The hero, centred: title, description, then "Set up with your AI
- *      agent" and the Quickstart button.
+ *   1. The hero, left-aligned: title, description, then "Set up with your
+ *      AI agent" and the Quickstart button.
  *   2. "Get started", "Work with agents", "Write and publish": grids of
  *      cards, each led by a small drawing of the idea its page explains.
  *   3. "Topics": a Columns block drawn as a lattice, its cells sharing
@@ -34,15 +34,13 @@
   text-decoration: none;
 }
 
-/* 1. The hero, centred. The title's size is set in the utilities layer below. */
+/* 1. The hero, left-aligned. The title's size is set in the utilities layer below. */
 
 .dai-article:has(.dh-home) .page-description,
 .dai-article:has(.dh-home) .page-description p {
-  max-width: 44rem;
-  margin-inline: auto;
+  max-width: 40rem;
   font-size: 18px;
   line-height: 1.6;
-  text-align: center;
   text-wrap: pretty;
 }
 
@@ -51,7 +49,6 @@
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
-  justify-content: center;
   margin-top: 4px;
 }
 
@@ -163,14 +160,14 @@
 }
 
 /*
- * The prompt panel drops below its own pill, centred on it, over what
+ * The prompt panel drops below its own pill, from its left edge, over what
  * follows, as a menu does.
  */
 .dh-setup-panel {
   position: absolute;
   z-index: 20;
   top: calc(100% + 10px);
-  left: 50%;
+  left: 0;
   display: grid;
   gap: 8px;
   width: min(30rem, calc(100vw - 32px));
@@ -179,8 +176,6 @@
   border-radius: 16px;
   background: var(--background);
   box-shadow: 0 16px 40px -16px rgba(23, 23, 26, 0.28);
-  text-align: left;
-  transform: translateX(-50%);
 }
 
 .dark .dh-setup-panel {
@@ -642,12 +637,11 @@
  */
 
 @layer utilities {
-  /* The title, centred: 28px on a phone, 32px from a laptop up. */
+  /* The title: 28px on a phone, 32px from a laptop up. */
   .dai-article:has(.dh-home) .page-title {
     font-size: clamp(1.75rem, 1.5rem + 0.6vw, 2rem) !important;
     line-height: 1.2 !important;
     margin-bottom: 16px !important;
-    text-align: center !important;
   }
 
   /* The section h2s: the theme's Inter 500, a step under the title, with room above. */

@@ -557,7 +557,7 @@ components:
 In this spec, no endpoint prefills except `GET /customers/{id}`, whose `id` fills with `cus_12345` while its `Idempotency-Key` stays empty. A request body built from `Charge` opens with `currency` set to `usd` and `customer_id` empty, with `cus_12345` shown as its placeholder.
 
 <ParamField body="x-prefill" param-type="boolean" required="false" show-location="false">
-  Whether the Try it form fills this part of the spec from its examples. Unset, the nearest enclosing `x-prefill` applies, then the site's `api.examples.prefill`, which is on by default.
+  Whether the Try it form fills this part of the spec from its examples. Unset, the nearest enclosing `x-prefill` applies, then the site's `api.playground.prefill`, which is on by default.
 </ParamField>
 
 ## Common Patterns

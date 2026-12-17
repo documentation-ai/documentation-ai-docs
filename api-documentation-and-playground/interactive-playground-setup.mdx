@@ -169,20 +169,20 @@ With it off, each field opens empty, or at its schema `default`. The examples st
 ```json
 {
   "api": {
-    "examples": {
+    "playground": {
       "prefill": false
     }
   }
 }
 ```
 
-<ParamField path="api.examples.prefill" param-type="boolean" required="false">
+<ParamField path="api.playground.prefill" param-type="boolean" required="false">
 
   Fill the Try it form from the spec's examples. Set to `false` to open it empty, apart from schema defaults. Defaults to `true`.
 
 </ParamField>
 
-The key matches Mintlify's `api.examples.prefill`. Mintlify leaves it off unless set; Documentation.AI leaves it on, so a migrated site that never set it keeps the prefilled form it has today.
+Prefill from examples is on unless you turn it off, so existing sites keep the prefilled form they have today. Mintlify calls this setting `api.examples.prefill` and leaves it off unless set. If your site came from Mintlify and relied on the empty form, set `api.playground.prefill` to `false`.
 
 ### Change it in the spec
 

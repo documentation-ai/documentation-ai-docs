@@ -1,0 +1,681 @@
+/*
+ * Docs homepage. Loads after styles/docs-theme-v7.css and reads its tokens
+ * (--da-*) and fonts.
+ *
+ * Every rule is scoped to getting-started/introduction.mdx, whose own blocks
+ * carry `dh-home`, so the other docs pages get the theme alone.
+ *
+ * The page, top to bottom:
+ *   1. The hero, left-aligned: title, description, then the Quickstart
+ *      button and "Set up with your AI agent".
+ *   2. "Get started", "Work with agents", "Write and publish": grids of
+ *      cards, each led by a small drawing of the idea its page explains.
+ *   3. "Topics": a Columns block drawn as a lattice, its cells sharing
+ *      single hairlines, each led by its icon.
+ *   4. "Migrate from another platform": one lattice like Topics, the intro
+ *      in its left cell and a cell per platform on the right.
+ *
+ * Card spacing: 32px between columns and 52px between rows of drawn cards
+ * (32 x 1.618), so each card reads as its own block.
+ */
+
+.dai-article:has(.dh-home) {
+  max-width: 960px !important;
+  container: dh / inline-size;
+}
+
+/* The homepage has no table of contents, so its column takes the room. */
+.dai-page:has(.dh-home) .dai-page-aside {
+  display: none;
+}
+
+.dai-article:has(.dh-home) .dh-home a {
+  border-bottom: 0;
+  text-decoration: none;
+}
+
+/* 1. The hero, left-aligned. The title's size is set in the utilities layer below. */
+
+.dai-article:has(.dh-home) .page-description,
+.dai-article:has(.dh-home) .page-description p {
+  max-width: 40rem;
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.dh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.dh-button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #09090b;
+  color: #fff !important;
+  font: 500 15px/22px var(--da-sans);
+  transition: background-color 150ms ease;
+}
+
+.dh-button:hover {
+  background: #27272a;
+}
+
+.dark .dh-button {
+  background: #fff;
+  color: #09090b !important;
+}
+
+.dark .dh-button:hover {
+  background: #e4e4e7;
+}
+
+.dh-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/*
+ * "Set up with your AI agent": a soft pill after the Quickstart button. It
+ * carries the agents' marks, as the website's hero does
+ * (src/components/site/agent-setup.tsx there), and opens the setup prompt
+ * with one button that copies it (scripts/copy-prompt.js). A plain
+ * <details>, so it opens without script.
+ */
+.dh-setup {
+  position: relative;
+}
+
+.dh-setup summary {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 14px 9px 16px;
+  border-radius: 999px;
+  background: var(--da-card);
+  font: 500 15px/22px var(--da-sans);
+  color: var(--heading);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.dh-setup summary::-webkit-details-marker {
+  display: none;
+}
+
+.dh-setup summary:hover,
+.dh-setup[open] summary {
+  background: color-mix(in srgb, var(--da-card), #09090b 6%);
+}
+
+.dark .dh-setup summary {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dark .dh-setup summary:hover,
+.dark .dh-setup[open] summary {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.dh-marks {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dh-mark {
+  width: 15px;
+  height: 15px;
+}
+
+.dh-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--da-muted);
+  transition: transform 200ms ease;
+}
+
+.dh-setup[open] .dh-chevron {
+  transform: rotate(180deg);
+}
+
+/* The narrowest phones: the pill keeps one line by dropping the marks. */
+@media (max-width: 400px) {
+  .dh-setup summary {
+    padding: 9px 12px 9px 14px;
+    font-size: 14px;
+  }
+
+  .dh-setup .dh-marks {
+    display: none;
+  }
+}
+
+/*
+ * The prompt panel drops below its own pill, from its left edge, over what
+ * follows, as a menu does.
+ */
+.dh-setup-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 10px);
+  left: 0;
+  display: grid;
+  gap: 8px;
+  width: min(30rem, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--border-muted);
+  border-radius: 16px;
+  background: var(--background);
+  box-shadow: 0 16px 40px -16px rgba(23, 23, 26, 0.28);
+}
+
+.dark .dh-setup-panel {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.8);
+}
+
+.dh-caption {
+  font: 500 12px/18px var(--da-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--da-muted);
+}
+
+/* The website's prompt box: mono on the card ground, a round copy button in its corner. */
+.dh-prompt {
+  position: relative;
+  padding: 12px 52px 12px 14px;
+  border-radius: 10px;
+  background: var(--da-card);
+}
+
+.dark .dh-prompt {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dh-prompt-text {
+  display: block;
+  font: 400 13px/20px var(--da-mono);
+  color: var(--heading);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.dh-prompt-text a {
+  color: inherit !important;
+  border-bottom: 0 !important;
+  font-weight: inherit !important;
+}
+
+.dh-prompt-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--border-muted);
+  color: var(--heading);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.dh-prompt-copy:hover {
+  background: #09090b;
+  color: #fff;
+}
+
+.dark .dh-prompt-copy {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.dark .dh-prompt-copy:hover {
+  background: #fff;
+  color: #09090b;
+}
+
+.dh-prompt-copy:focus-visible,
+.dh-setup summary:focus-visible,
+.dh-button:focus-visible {
+  outline: 2px solid var(--da-coral);
+  outline-offset: 3px;
+}
+
+.dh-prompt-copy svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dh-prompt-copy .dh-icon-check,
+.dh-prompt-copy[data-copied] .dh-icon-copy {
+  display: none;
+}
+
+.dh-prompt-copy[data-copied] .dh-icon-check {
+  display: block;
+}
+
+.dh-prompt-note {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--da-muted);
+}
+
+/*
+ * 2. Cards: a drawing on the ground, then the title and one line.
+ *
+ * The first card is one line of mono: the prompt a person sends. The other
+ * eight are Spotkit drawings (github.com/Devesh-Shirsath/spotkit), each on a
+ * different one of its layouts, with Lucide line icons in place of its
+ * Phosphor fills so they match the sidebar. They share one set of
+ * definitions (the fade, the panel gradient, two shadows) in the hidden
+ * `dh-defs` SVG at the top of the first grid, and take their colours from
+ * the --il-* tokens here; the accent is our coral.
+ */
+
+.dai-article:has(.dh-home) {
+  --dh-ink-2: #5b5b63;
+  --il-ghost: #eae7e2;
+  --il-panel: #f7f5f2;
+  --il-panel-top: #fcfbf9;
+  --il-line: #b9b1a4;
+  --il-surface: #ffffff;
+  --il-stroke: #35322d;
+  --il-stroke-soft: #9b948a;
+  --il-fill: #dcd6ce;
+  --il-fill-soft: #e9e4dc;
+  --il-accent: var(--da-coral);
+  --il-shadow-c: #4a3f33;
+  --il-shadow-o: 0.16;
+}
+
+.dark .dai-article:has(.dh-home) {
+  --dh-ink-2: rgba(255, 255, 255, 0.7);
+  --il-ghost: #1f1e1c;
+  --il-panel: #262523;
+  --il-panel-top: #2e2c29;
+  --il-line: #5c564d;
+  --il-surface: #322f2b;
+  --il-stroke: #ddd9d3;
+  --il-stroke-soft: #877f74;
+  --il-fill: #4a463e;
+  --il-fill-soft: #35322d;
+  --il-shadow-c: #000000;
+  --il-shadow-o: 0.55;
+}
+
+/* Holds the shared definitions; display: none would switch them off. */
+.dh-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.dh-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 52px 32px;
+  margin-top: 24px;
+}
+
+@container dh (min-width: 600px) {
+  .dh-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container dh (min-width: 860px) {
+  .dh-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dh-card {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+}
+
+/* The ground: the card colour with the website's field of square marks. */
+.dh-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background: var(--da-card);
+}
+
+.dh-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Crect x='8' y='8' width='2' height='2' fill='rgba(9,9,11,0.14)'/%3E%3C/svg%3E") 0 0 / 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, #000 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, #000 100%);
+  pointer-events: none;
+}
+
+.dark .dh-art::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Crect x='8' y='8' width='2' height='2' fill='rgba(255,255,255,0.14)'/%3E%3C/svg%3E");
+}
+
+.dh-art > * {
+  position: relative;
+  transition: transform 300ms ease;
+}
+
+.dh-card:hover .dh-art > * {
+  transform: translateY(-2px);
+}
+
+/* A drawing stands at the foot of its ground, its panel fading into it. */
+.dh-art svg {
+  width: auto;
+  height: 90%;
+  align-self: end;
+}
+
+/* Icon lines keep 1.25px whatever size their icon is drawn at. */
+.dh-art svg g[stroke-linecap] * {
+  vector-effect: non-scaling-stroke;
+}
+
+.dh-card-title {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 16px;
+  font: 500 16px/24px var(--da-sans);
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+
+.dh-card-title svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.dh-card:hover .dh-card-title svg {
+  transform: translateX(3px);
+  color: var(--da-coral-text);
+}
+
+.dh-card-desc {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--da-muted);
+}
+
+/* Set up with an AI agent: the one message a person sends, the caret coral. */
+
+.dh-g1 {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font: 400 15px/1 var(--da-mono);
+  color: var(--heading);
+  white-space: nowrap;
+}
+
+.dh-g1-sign {
+  color: var(--dh-ink-2);
+}
+
+.dh-g1-caret {
+  width: 8px;
+  height: 17px;
+  margin-left: -6px;
+  background: var(--da-coral);
+}
+
+/*
+ * 3. Topics: the page's Columns block as a lattice. The cells sit on the
+ * rule colour 1px apart, so the gaps draw single shared hairlines; the
+ * corners take the drawn cards' 12px radius. Each cell leads with its icon,
+ * as the drawn cards lead with their drawing.
+ */
+
+.dai-article:has(.dh-home) [data-component="Columns"] {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px !important;
+  overflow: hidden;
+  margin-top: 24px;
+  border: 1px solid var(--da-rule);
+  border-radius: 12px;
+  background: var(--da-rule);
+}
+
+@container dh (min-width: 600px) {
+  .dai-article:has(.dh-home) [data-component="Columns"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container dh (min-width: 860px) {
+  .dai-article:has(.dh-home) [data-component="Columns"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dai-article:has(.dh-home) [data-component="Columns"] > a {
+  display: block;
+  background: var(--content-bg);
+  transition: background-color 150ms ease;
+}
+
+.dai-article:has(.dh-home) [data-component="Columns"] > a:hover {
+  background: var(--da-card);
+}
+
+.dai-article:has(.dh-home) [data-component="Columns"] [data-component="Card"] {
+  height: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.dai-article:has(.dh-home) [data-component="Columns"] [data-component="Card"] > div:last-child {
+  padding: 20px;
+}
+
+.dai-article:has(.dh-home) [data-component="Columns"] [data-component="Card"] svg.lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+  color: var(--da-muted);
+}
+
+.dai-article:has(.dh-home) [data-component="Columns"] > a:hover svg.lucide {
+  color: var(--da-coral-text);
+}
+
+.dai-article:has(.dh-home) .dai-card-title {
+  font-family: var(--da-sans);
+}
+
+.dai-article:has(.dh-home) .dai-card-description {
+  display: block;
+}
+
+.dai-article:has(.dh-home) .dai-card-description p {
+  margin-top: 4px;
+}
+
+/*
+ * 4. Migration: one lattice, as Topics is. The intro is its left cell, a
+ * third wide; the platforms fill the right two thirds, their rows sharing
+ * the intro's height. Stacked under 860px.
+ */
+
+.dh-migrate {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  margin-top: 24px;
+  border: 1px solid var(--da-rule);
+  border-radius: 12px;
+  background: var(--da-rule);
+}
+
+@container dh (min-width: 860px) {
+  .dh-migrate {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+.dh-migrate-copy {
+  padding: 20px;
+  background: var(--content-bg);
+}
+
+.dh-migrate-copy p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--da-muted);
+}
+
+.dh-migrate-guide {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 16px;
+  font: 500 16px/24px var(--da-sans);
+  color: var(--heading);
+}
+
+.dh-migrate-guide svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.dh-migrate-guide:hover svg {
+  transform: translateX(3px);
+  color: var(--da-coral-text);
+}
+
+.dh-migrate-copy .dh-migrate-offer {
+  margin-top: 8px;
+}
+
+.dh-migrate-offer a {
+  color: var(--heading);
+  text-decoration: underline !important;
+  text-decoration-color: var(--da-coral) !important;
+  text-underline-offset: 3px;
+}
+
+.dh-migrate-offer a:hover {
+  color: var(--da-coral-text);
+}
+
+/* The platforms: one cell each, icon and name, the rows stretched to the intro. */
+
+.dh-tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: 1fr;
+  gap: 1px;
+}
+
+@container dh (min-width: 600px) {
+  .dh-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dh-tile {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--content-bg);
+  font: 500 16px/24px var(--da-sans);
+  color: var(--heading);
+  transition: background-color 150ms ease;
+}
+
+.dh-tile:hover {
+  background: var(--da-card);
+}
+
+.dh-tile svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--da-muted);
+}
+
+.dh-tile:hover svg {
+  color: var(--da-coral-text);
+}
+
+/*
+ * Overrides of the platform's `!important` utility classes go in its
+ * `utilities` layer; styles/docs-theme-v7.css explains why.
+ */
+
+@layer utilities {
+  /* The title: 28px on a phone, 32px from a laptop up. */
+  .dai-article:has(.dh-home) .page-title {
+    font-size: clamp(1.75rem, 1.5rem + 0.6vw, 2rem) !important;
+    line-height: 1.2 !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* The section h2s: the theme's Inter 500, a step under the title, with room above. */
+  .dai-article:has(.dh-home) h2 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+    margin-top: 64px !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* The platform sets links in running text at 600. */
+  .dai-article:has(.dh-home) .dh-card {
+    font-weight: 400 !important;
+  }
+
+  .dai-article:has(.dh-home) :is(.dh-button, .dh-migrate-guide, .dh-tile) {
+    font-weight: 500 !important;
+  }
+
+  .dai-article:has(.dh-home) .dh-migrate-offer a {
+    font-weight: 400 !important;
+  }
+
+  /* Every card on the page shares one text scale: title 16/24, description 15/22. */
+  .dai-article:has(.dh-home) .dai-card-title {
+    font-size: 16px !important;
+    line-height: 24px !important;
+    font-weight: 500 !important;
+  }
+
+  .dai-article:has(.dh-home) .dai-card-description,
+  .dai-article:has(.dh-home) .dai-card-description p {
+    font-size: 15px !important;
+    line-height: 22px !important;
+    color: var(--da-muted) !important;
+  }
+}

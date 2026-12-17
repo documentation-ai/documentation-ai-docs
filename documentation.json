@@ -5,12 +5,12 @@
     "light": {
       "brand": "#1a1a1a",
       "heading": "#09090b",
-      "text": "#2a2422"
+      "text": "#1d1d1f"
     },
     "dark": {
       "brand": "#f2f2f2",
       "heading": "#ffffff",
-      "text": "#ebe9e6"
+      "text": "#e4e4e7"
     }
   },
   "navbar": {
@@ -39,7 +39,7 @@
         "groups": [
           {
             "group": "Getting Started",
-            "expandable": false,
+            "expandable": true,
             "pages": [
               {
                 "title": "Introduction",
@@ -181,7 +181,8 @@
                   },
                   {
                     "title": "Tooltip",
-                    "path": "components/tooltip"
+                    "path": "components/tooltip",
+                    "icon": "message-square-text"
                   },
                   {
                     "title": "Code and Groups",
@@ -296,6 +297,11 @@
                 "icon": "file-down"
               },
               {
+                "title": "Agents Guide",
+                "path": "write-and-publish/agents-guide",
+                "icon": "bot-message-square"
+              },
+              {
                 "title": "Using Cursor",
                 "path": "write-and-publish/cursor",
                 "icon": "lucide-text-cursor"
@@ -312,7 +318,8 @@
               },
               {
                 "title": "Search Indexing",
-                "path": "write-and-publish/search-indexing"
+                "path": "write-and-publish/search-indexing",
+                "icon": "file-search"
               }
             ]
           },
@@ -349,7 +356,8 @@
                 "path": "organize/pages",
                 "icon": "file-text"
               }
-            ]
+            ],
+            "expandable": true
           },
           {
             "group": "Customize",
@@ -981,10 +989,18 @@
   "logo-light": "https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1767703565522-24h54tbc4tf-logo_light_mode.svg?q=85&fm=auto&auto=compress%2Cformat",
   "customCss": [
     {
-      "src": "styles/docs-theme.css"
+      "src": "styles/docs-theme-v7.css"
     },
     {
-      "src": "styles/docs-home.css"
+      "src": "styles/docs-home-v6.css"
+    }
+  ],
+  "scripts": [
+    {
+      "src": "scripts/copy-prompt.js"
+    },
+    {
+      "src": "scripts/home-links.js"
     }
   ],
   "ai": {},
@@ -1253,6 +1269,10 @@
     {
       "source": "/write-and-publish/publish-approvals",
       "destination": "/write-and-publish/review-and-approval-workflow"
+    },
+    {
+      "source": "/write-and-publish/ai-agent-guide",
+      "destination": "/write-and-publish/agents-guide"
     }
   ]
 }

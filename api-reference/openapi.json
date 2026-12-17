@@ -1232,23 +1232,43 @@
     "/analytics/pages": {
       "get": {
         "operationId": "getAnalyticsPages",
-        "summary": "Most viewed pages",
-        "description": "Pages ranked by view count, highest first. This is a top-N list: it takes a `limit` but cannot be paged, and returns no total.",
+        "summary": "Views per page by audience",
+        "description": "Every page viewed in the range, with its views split by audience: people on the docs site, AI agents, and other bots. Search it with `pathContains`, sort it with `sortBy` and `sortOrder`, and page through it with `limit` and `offset`; `total` counts the pages with a view in the range.",
         "tags": ["Analytics"],
         "parameters": [
           { "$ref": "#/components/parameters/StartDate" },
           { "$ref": "#/components/parameters/EndDate" },
+          { "$ref": "#/components/parameters/Limit" },
+          { "$ref": "#/components/parameters/Offset" },
           {
-            "name": "limit",
+            "name": "pathContains",
             "in": "query",
-            "description": "Number of pages to return",
+            "description": "Return only pages whose path contains this text. Case-insensitive substring match on the path only.",
             "required": false,
-            "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 }
+            "schema": { "type": "string", "minLength": 1 }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "Column to sort by",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["totalViews", "humanViews", "agentViews", "otherBotViews"],
+              "default": "totalViews"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "description": "Sort direction",
+            "required": false,
+            "schema": { "type": "string", "enum": ["asc", "desc"], "default": "desc" }
           }
         ],
         "responses": {
           "200": {
-            "description": "Page ranking returned",
+            "description": "Pages returned",
             "content": {
               "application/json": {
                 "schema": {
@@ -1263,11 +1283,31 @@
                         "properties": {
                           "pagePath": { "type": "string", "example": "/getting-started/introduction" },
                           "pageTitle": { "type": "string" },
-                          "pageViews": { "type": "integer", "example": 2447 },
-                          "sessions": { "type": "integer", "example": 624 }
+                          "pageViews": {
+                            "type": "integer",
+                            "description": "Views from every audience",
+                            "example": 2447
+                          },
+                          "sessions": { "type": "integer", "example": 624 },
+                          "humanViews": {
+                            "type": "integer",
+                            "description": "Views by people on the docs site",
+                            "example": 1810
+                          },
+                          "agentViews": {
+                            "type": "integer",
+                            "description": "Views by AI agents, such as ChatGPT, Claude or Cursor",
+                            "example": 592
+                          },
+                          "otherBotViews": {
+                            "type": "integer",
+                            "description": "Views by other bots, such as search engine crawlers",
+                            "example": 45
+                          }
                         }
                       }
-                    }
+                    },
+                    "total": { "type": "integer", "description": "Pages with a view in the range", "example": 212 }
                   }
                 }
               }

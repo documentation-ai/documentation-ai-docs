@@ -25,13 +25,17 @@ Available callout kinds:
 
 - `info`: Neutral information.
 
+- `note`: Something readers should keep in mind.
+
 - `tip`: Helpful suggestions and best practices.
 
 - `success`: Positive confirmations and results.
 
-- `alert`: Warnings and cautions.
+- `alert`: Warnings and cautions. The Web Editor calls it **Warning**.
 
 - `danger`: Critical errors and destructive actions.
+
+`warning` and `check` work too. They look exactly like `alert` and `success`.
 
 ## Using with Web Editor
 
@@ -41,7 +45,7 @@ In the Web Editor, you can insert callouts without writing any code.
 
 2. Type <kbd>/</kbd> to open the block menu.
 
-3. Search for **Callout** and choose the style you want (Info, Tip, Alert, Danger, or Success).
+3. Search for **Callout** and choose the style you want (Info, Note, Tip, Warning, Danger, or Success).
 
 4. Start typing inside the callout block to add or edit content like a normal paragraph.
 
@@ -49,6 +53,10 @@ In the Web Editor, you can insert callouts without writing any code.
 
 <Callout kind="info" collapsed="false">
   This is an info callout for neutral notes or clarifications in your docs.
+</Callout>
+
+<Callout kind="note" collapsed="false">
+  This is a note callout for something readers should keep in mind.
 </Callout>
 
 <Callout kind="tip" collapsed="false">
@@ -77,7 +85,7 @@ If you need to keep long disclaimers or edge cases out of the main flow, conside
 
 ## Using with Code Editor
 
-In MDX, use the `Callout` component with a `kind` attribute to control the visual style. The `kind` value must be one of `info`, `tip`, `success`, `alert`, or `danger`.
+In MDX, use the `Callout` component with a `kind` attribute to control the visual style. The `kind` value is one of `info`, `note`, `tip`, `success`, `alert`, or `danger`. `warning` and `check` work too, as `alert` and `success`.
 
 ### Basic syntax
 
@@ -101,6 +109,20 @@ Use for neutral notes or clarifications.
   Configure your API key in the settings before making requests.
 </Callout>
 
+### Note
+
+Use for something readers should keep in mind while they follow the page.
+
+```jsx
+<Callout kind="note">
+  Changes reach your live site only after you publish them.
+</Callout>
+```
+
+<Callout kind="note" collapsed="false">
+  Changes reach your live site only after you publish them.
+</Callout>
+
 ### Tip
 
 Use for recommendations, shortcuts, or best practices.
@@ -117,7 +139,7 @@ Use for recommendations, shortcuts, or best practices.
 
 ### Alert
 
-Use for warnings that require extra attention but are not strictly fatal.
+Use for warnings that require extra attention but are not strictly fatal. `kind="warning"` looks the same.
 
 ```jsx
 <Callout kind="alert">
@@ -145,7 +167,7 @@ Use for destructive or high-risk actions.
 
 ### Success
 
-Use for confirmations and positive outcomes.
+Use for confirmations and positive outcomes. `kind="check"` looks the same.
 
 ```jsx
 <Callout kind="success">
@@ -160,7 +182,7 @@ Use for confirmations and positive outcomes.
 ### Attributes
 
 <ParamField path="kind" param-type="string" required="false" deprecated="false">
-  Visual style and icon for the callout. One of: `info` (default), `tip`, `success`, `alert`, `danger`.
+  Visual style and icon for the callout. One of: `info` (default), `note`, `tip`, `success`, `alert`, `danger`. `warning` looks like `alert`, and `check` like `success`.
 </ParamField>
 
 <ParamField path="icon" param-type="string" required="false" deprecated="false">

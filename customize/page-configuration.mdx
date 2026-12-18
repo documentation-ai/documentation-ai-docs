@@ -148,3 +148,13 @@ boost: 3
 Use a number from `0.1` to `10`. `1` is no change, `2` to `5` lifts a key page above similar matches, and a value below `1` pushes the page down. In frontmatter, a value outside that range counts as the nearest limit.
 
 Search ranking only reorders results: a page still has to match the search. In the search box, results whose title or heading contains the searched words still list above other matches, so to make a page come first for a term, put the term in its title or a heading.
+
+## Hide from the search
+
+Turn on **Hide from the search** in a page's **Page settings** so your site's search box, the [AI Assistant](/ai/ai-assistant) and the [Reader MCP Server](/ai/reader-mcp-server) don't find it. Use it for landing, legal or duplicate pages. The page stays in the sidebar, `sitemap.xml`, `llms.txt` and search engines. To keep a page out of search engines instead, use [Hide from search engines](/seo-and-geo/metadata#hide-from-search-engines).
+
+The switch sets [`searchable`](/customize/site-configuration#pages-configuration) to `false` on the page's entry in `documentation.json`:
+
+```json
+{ "title": "Terms of service", "path": "legal/terms-of-service", "searchable": false }
+```

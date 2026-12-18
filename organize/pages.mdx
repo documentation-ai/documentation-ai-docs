@@ -200,6 +200,18 @@ Use unpublished pages to:
 
 - Restore previously removed pages without recreating them.
 
+### Hidden page
+
+A **Hidden Page** opens at its URL but never shows in the sidebar. Use it for a page you only link to, such as legal terms or a beta guide.
+
+- To hide a page, open its <kbd>⋯</kbd> menu in the **Navigation** tab and choose **Move to hidden**. The <kbd>+</kbd> next to **Hidden pages** adds a new or unpublished page there.
+
+- To bring it back, choose **Move to navigation…** in its menu.
+
+- Hidden pages are left out of the search box, the AI Assistant, the sitemap, llms.txt and search engines. To include them everywhere but the sidebar, turn on **Include hidden pages in search** in **Site Config › Search**.
+
+In `documentation.json`, hidden pages are listed in [`hidden.pages`](/customize/site-configuration#hidden-pages).
+
 ## How pages are referenced
 
 Whether you configure navigation in the Web Editor or via code, each page entry uses a small set of core properties.

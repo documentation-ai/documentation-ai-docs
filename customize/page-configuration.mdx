@@ -105,6 +105,14 @@ Front matter is a block of YAML configuration placed at the very top of an MDX f
   Moves the page up or down in your site's search. A number from `0.1` to `10` that multiplies how well the page matches a search: `1` is no change, `3` lifts the page, and a value below `1` pushes it down. Applies to the search box, the AI Assistant, and the Reader MCP Server. See [Search ranking](#search-ranking).
 </ParamField>
 
+<ParamField path="keywords" param-type="array | string" required="false" deprecated="false" show-location="false">
+  Extra words readers might search for, such as `sso` on a page titled "SAML authentication". After the next publish, the search box, the AI Assistant, and the Reader MCP Server find the page by them, and the page gets a `keywords` meta tag. A keyword match counts for less than a title match. Readers don't see the words on the page. Write a list, or one string with the words separated by commas. In the web editor, this is **Keywords** in **Page settings**, under **Search**.
+
+  ```yaml
+  keywords: [sso, single sign-on, okta]
+  ```
+</ParamField>
+
 <Callout kind="note" collapsed="false">
   You can also include any other custom key-value pairs in your front matter. This data is not used by default but can be accessed for custom component or theme logic.
 </Callout>

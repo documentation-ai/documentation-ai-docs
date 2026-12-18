@@ -136,6 +136,50 @@ You can turn the proxy off so the reader's browser calls your API directly. Do t
 
 The keys match Mintlify's `api.playground.proxy` and `api.playground.credentials`, so sites migrated from Mintlify keep their setting.
 
+## Prefill the Try it form
+
+By default, the Try it form opens filled with example values from your OpenAPI specification. Turn off prefilling to open the form empty. Examples still appear on the page and as placeholders.
+
+### Change it in the dashboard
+
+<Steps>
+  <Step title="Open API Playground in Site Config" icon="settings" title-type="p">
+
+    In the editor, click **Site Config** at the bottom of the sidebar, then select **API Playground**.
+
+  </Step>
+
+  <Step title="Turn off Prefill from examples" title-type="p">
+
+    Turn off **Prefill from examples** to open the Try it form empty. The switch is on by default.
+
+  </Step>
+
+  <Step title="Publish your changes" icon="rocket" title-type="p">
+
+    Click **Publish** to apply the setting to your published site.
+
+  </Step>
+</Steps>
+
+### Change it in documentation.json
+
+```json
+{
+  "api": {
+    "playground": {
+      "prefill": false
+    }
+  }
+}
+```
+
+<ParamField path="api.playground.prefill" param-type="boolean" required="false">
+
+  Fill the Try it form with example values from your OpenAPI specification. Set to `false` to open the form empty. Defaults to `true`; removing the key also restores the default.
+
+</ParamField>
+
 ## Authentication Configuration
 
 ### API Key Authentication

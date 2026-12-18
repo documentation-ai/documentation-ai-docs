@@ -1,0 +1,126 @@
+---
+title: Badge
+description: Add inline status labels to text with the Badge component and configure their colour, size, shape, border, icon, and disabled state.
+type: reference
+---
+
+## Overview
+
+Use `<Badge>` in MDX to add a short label such as <Badge color="orange">Beta</Badge> or <Badge color="red">Deprecated</Badge> inside running text. A badge sits on the text baseline, does not wrap, and uses medium-weight text.
+
+The Badge component is separate from the sidebar badge on a navigation page entry. See [Page configuration](/customize/page-configuration) for navigation settings.
+
+## Using with Code Editor
+
+### Basic usage
+
+Write a Badge component with its label between the opening and closing tags:
+
+```mdx
+This feature is <Badge color="orange" size="sm">Beta</Badge>.
+```
+
+This feature is <Badge color="orange" size="sm">Beta</Badge>.
+
+### Props
+
+<ParamField body="children" required="true" show-location="false">
+
+The words displayed inside the badge.
+
+```mdx
+<Badge>New</Badge>
+```
+
+<Badge>New</Badge>
+
+</ParamField>
+
+<ParamField body="color" param-type="string" show-location="false">
+
+The badge colour. Accepts `grey`, `blue`, `green`, `orange`, `red`, `yellow`, `purple`, `white`, `surface`, `white-destructive`, `surface-destructive`, or a hex value. The default is `grey`; an unrecognised value also draws grey.
+
+The `grey`, `blue`, `green`, `orange`, and `red` colours use the site's palette and follow its colours and dark mode. A hex value supplies its own tint and text colour.
+
+```mdx
+<Badge color="green">Available</Badge>
+<Badge color="#7c3aed">Preview</Badge>
+```
+
+<Badge color="green">Available</Badge> <Badge color="#7c3aed">Preview</Badge>
+
+</ParamField>
+
+<ParamField body="size" param-type="string" show-location="false">
+
+The badge size relative to the surrounding text. Accepts `xs`, `sm`, `md`, or `lg`. The default is `md`.
+
+With surrounding text at 16px, `md` uses 14px text in a badge 24px tall.
+
+```mdx
+<Badge size="xs">Extra small</Badge>
+<Badge size="sm">Small</Badge>
+<Badge size="md">Medium</Badge>
+<Badge size="lg">Large</Badge>
+```
+
+<Badge size="xs">Extra small</Badge> <Badge size="sm">Small</Badge> <Badge size="md">Medium</Badge> <Badge size="lg">Large</Badge>
+
+</ParamField>
+
+<ParamField body="shape" param-type="string" show-location="false">
+
+The badge shape. Accepts `rounded` or `pill`. The default is `rounded`.
+
+```mdx
+<Badge shape="rounded">Rounded</Badge>
+<Badge shape="pill">Pill</Badge>
+```
+
+<Badge shape="rounded">Rounded</Badge> <Badge shape="pill">Pill</Badge>
+
+</ParamField>
+
+<ParamField body="stroke" param-type="boolean or string" show-location="false">
+
+Adds a thin border when enabled. The border is off by default. Enable it with `stroke`, `stroke="true"`, or `stroke={true}`.
+
+```mdx
+<Badge color="blue" stroke>Bordered</Badge>
+```
+
+<Badge color="blue" stroke>Bordered</Badge>
+
+</ParamField>
+
+<ParamField body="disabled" param-type="boolean or string" show-location="false">
+
+Draws the badge faded with a not-allowed cursor when enabled. The badge is not disabled by default. Enable this setting with `disabled`, `disabled="true"`, or `disabled={true}`.
+
+```mdx
+<Badge disabled>Unavailable</Badge>
+```
+
+<Badge disabled>Unavailable</Badge>
+
+</ParamField>
+
+<ParamField body="icon" param-type="string" show-location="false">
+
+An icon drawn before the words at the height of the text. No icon is shown by default. For accepted icon values, see [Icons](/customize/icons#icon-values).
+
+```mdx
+<Badge color="green" icon="check">Available</Badge>
+```
+
+<Badge color="green" icon="check">Available</Badge>
+
+</ParamField>
+
+## Advanced options
+
+### Specifications
+
+- **Layout:** A badge stays on one line and sits on the surrounding text's baseline.
+- **Editor and published page:** Badge settings render the same way in both.
+- **PDF export:** Badges are included in the export.

@@ -1,0 +1,63 @@
+---
+title: Prompt
+description: Add a Prompt card to your documentation so readers can copy ready-made prompts or open them in an AI tool.
+type: reference
+---
+
+## Overview
+
+Prompt cards present text that readers can copy or open in an AI tool. Use them alongside instructions where a ready-made prompt helps readers complete a task.
+
+## Using with Code Editor
+
+Add a `Prompt` component with the prompt text between its opening and closing tags.
+
+```jsx
+<Prompt description="Plan a webhook integration" actions="open-in">
+  Create a checklist for integrating webhooks into a Node.js application.
+</Prompt>
+```
+
+<Prompt description="Plan a webhook integration" actions="open-in">
+
+Create a checklist for integrating webhooks into a Node.js application.
+
+</Prompt>
+
+The prompt text keeps its line breaks and spacing and is not rendered as Markdown. To include a literal brace, escape it with a backslash, as in `\{`.
+
+### Attributes
+
+<ParamField body="description" param-type="string" required="false" show-location="false">
+
+Optional text shown above the buttons. Supports paragraph text, bold, italic, inline code, and links.
+
+</ParamField>
+
+<ParamField body="actions" required="false" show-location="false">
+
+Controls the buttons shown. Omit it or use `"copy"` for Copy prompt only. Use `"open-in"` to add the Open in menu. Other values also turn on the menu, including tool names and arrays such as `['copy', 'cursor']`.
+
+</ParamField>
+
+<ParamField body="className" param-type="string" required="false" show-location="false">
+
+Optional CSS class for the card.
+
+</ParamField>
+
+<ParamField body="children" required="false" show-location="false">
+
+The prompt text displayed in the card and sent to the clipboard or AI tool.
+
+</ParamField>
+
+## Buttons and long prompts
+
+**Copy prompt** copies the prompt text. The button reads **Copied** for two seconds after copying.
+
+When enabled, the Open in menu appears beside Copy prompt. It lists the AI tools enabled in the site's page actions settings, in their configured order. If the site has no such setting, the menu lists Claude, ChatGPT, Perplexity, and Grok. Selecting a tool opens it in a new tab with the prompt in its message box when the tool accepts a prompt in the address. If the prompt is too long to send that way, the card copies it and opens the tool.
+
+The card clamps prompt text to four lines. For prompts longer than five lines, **Show more** expands the text and **Show less** collapses it. Scrolling the prompt block also expands it.
+
+Printed pages and PDF exports show the full prompt text without the buttons.

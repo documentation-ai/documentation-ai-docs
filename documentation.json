@@ -175,6 +175,10 @@
                     "icon": "star"
                   },
                   {
+                    "title": "Badge",
+                    "path": "components/badge"
+                  },
+                  {
                     "title": "Tooltip",
                     "path": "components/tooltip",
                     "icon": "message-square-text"
@@ -233,6 +237,10 @@
                     "title": "Update",
                     "path": "components/update",
                     "icon": "clock"
+                  },
+                  {
+                    "title": "Prompt",
+                    "path": "components/prompt"
                   },
                   {
                     "title": "Param Field",

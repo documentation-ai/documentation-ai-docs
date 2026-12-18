@@ -148,3 +148,11 @@ boost: 3
 Use a number from `0.1` to `10`. `1` is no change, `2` to `5` lifts a key page above similar matches, and a value below `1` pushes the page down. In frontmatter, a value outside that range counts as the nearest limit.
 
 Search ranking only reorders results: a page still has to match the search. In the search box, results whose title or heading contains the searched words still list above other matches, so to make a page come first for a term, put the term in its title or a heading.
+
+## Hide a page from site search
+
+To keep a single page out of the search box, AI Assistant, and Reader MCP Server, open its **Page settings**, expand **Search**, and turn on **Hide from the search**. Save and publish your documentation. The switch writes `"searchable": false` on the page's navigation entry in `documentation.json`.
+
+This setting does not change the page's place in navigation or Hidden, or remove it from `sitemap.xml`, `llms.txt`, or search engines. To keep a page out of search engines, use [`noindex`](#properties) instead.
+
+If the page is in Hidden and hidden pages are excluded from search, the switch appears on and locked because those pages are already left out of the search box. Saving still writes the page's own setting.

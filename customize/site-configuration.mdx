@@ -1363,6 +1363,24 @@ This example demonstrates:
 - **Nested group items** (`Layout Components`) with their own page collections
 - All coexisting within the same `pages` array
 
+### Hidden Pages
+
+Pages listed in `hidden.pages` open at their URL but never show in the sidebar. `hidden` sits at the top level, next to `navigation`.
+
+```json
+{
+  "hidden": {
+    "pages": [
+      { "title": "Privacy policy", "path": "legal/privacy-policy" }
+    ]
+  }
+}
+```
+
+<ParamField path="hidden.pages" param-type="array" required="false" deprecated="false" show-location="true">
+  Page entries with the same fields as pages in `navigation`; `path` is required. Only pages can be hidden, not groups or links. A hidden page opens with the site's default product, version and language. A page listed in both `navigation` and `hidden.pages` shows in the sidebar. See [Hidden page](/organize/pages#hidden-page).
+</ParamField>
+
 ## OpenAPI Integration
 
 Generate comprehensive API documentation automatically from OpenAPI specifications. Documentation.AI supports two connection types: group-level for automatic endpoint generation, and page-level for injecting OpenAPI content into custom pages. Below is the list of feature that are supported.&#x20;
@@ -1769,6 +1787,10 @@ You can also set it in the Editor: open **Site Config**, choose **Search**, and 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796904765116-dlycbcwfbb-site-config-search-results-per-query-framed.png?fm=auto&auto=compress%2Cformat" width="1800" height="704" alt="The Search section of Site Config with Results per query set to 8" caption="Results per query in the Editor's Site Config" />
 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796904760674-lqoeun8m7t-search-box-results-per-query-framed.png?fm=auto&auto=compress%2Cformat" width="1712" height="1432" alt="The docs site search box listing results for api, then three more under Also in Cloud Platform, v1, en" caption="The reader's results, then up to 3 from another version under Also in" />
+
+<ParamField path="hidden-pages:searchable" param-type="boolean" required="false" deprecated="false" show-location="true">
+  When `true`, [hidden pages](#hidden-pages) show in the search box, the AI Assistant, the Reader MCP Server, sitemap.xml, llms.txt and search engines, though never in the sidebar. Default: `false`. In the Editor, it is **Include hidden pages in search** under **Site Config › Search**.
+</ParamField>
 
 <ParamField path="strict-dimensions" param-type="boolean" required="false" deprecated="false" show-location="true">
   When `true`, the AI assistant only answers from the reader's current product, version, and language. When `false` or omitted, the assistant searches across all dimensions and indicates where the answer came from. The setting also applies to filtered searches through the [Reader MCP Server](/ai/reader-mcp-server#versions-languages-and-products). See [AI Assistant](/ai/ai-assistant#strict-dimensions) for behavioral details.

@@ -1807,6 +1807,10 @@ You can also set it in the Editor: open **Site Config**, choose **Search**, and 
   Strict dimensions only applies to documentation projects that use [Dimensions](/organize/dimensions). If your project has no dimensions, this setting has no effect.
 </Callout>
 
+<ParamField path="dimension-filters" param-type="boolean" required="false" deprecated="false" show-location="true">
+  When `true`, the search box on a site with more than one product or version shows a filter button. Readers pick a product and a version there, and search lists results from that choice only. The filters start at the reader's current page, and each has an **All** choice. Language always follows the reader. **Also in** results don't show while this is on. Default: `false`. In the Editor, it is **Search filters** under **Site Config › Search**.
+</ParamField>
+
 ## AI Assistant Configuration
 
 Set the text the AI Assistant's inputs show on your docs site.

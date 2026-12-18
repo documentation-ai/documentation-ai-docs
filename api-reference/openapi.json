@@ -124,6 +124,27 @@
             "description": "Balance between semantic and keyword search. 0 = pure keyword, 1 = pure semantic.",
             "required": false,
             "schema": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.75 }
+          },
+          {
+            "name": "product",
+            "in": "query",
+            "description": "Only pages in this product, by its exact name. A name that matches no product returns no results.",
+            "required": false,
+            "schema": { "type": "string", "minLength": 1, "maxLength": 200 }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "description": "Only pages in this version, by its exact name. A name that matches no version returns no results.",
+            "required": false,
+            "schema": { "type": "string", "minLength": 1, "maxLength": 200 }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "description": "Only pages in this language, by its exact code, such as `fr`. A code that matches no language returns no results.",
+            "required": false,
+            "schema": { "type": "string", "minLength": 1, "maxLength": 200 }
           }
         ],
         "responses": {

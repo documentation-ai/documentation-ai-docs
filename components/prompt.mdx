@@ -1,0 +1,94 @@
+---
+title: Prompt
+description: >-
+  Reference for the Prompt component, a card with a ready-made prompt that
+  readers copy or open in an AI tool.
+type: reference
+---
+## Overview
+
+Use `<Prompt>` to give readers a prompt they can paste into an AI assistant: one that sets up your SDK, drafts a page or reviews their code. The card shows a one-line description, the prompt below it, and a **Copy prompt** button. Turn on the **Open in** menu and readers can send the prompt straight to Claude, ChatGPT, Perplexity or Grok.
+
+Try it:
+
+<Prompt description="Turns your notes into a **getting started** page." actions="open-in">
+  You are a technical writer. Turn the notes I paste below into a getting started page.
+
+  Write in second person, with active verbs. Start with what the reader will have working at the end, and put every command in a code block.
+</Prompt>
+
+## Using with Web Editor
+
+### Add a prompt
+
+1. On an empty line, type `/prompt` and press <kbd>Enter</kbd>.
+
+2. Type the description on the first line of the card. Bold, italic, code and links work here.
+
+3. Click the box below it and write the prompt readers copy.
+
+### Add the Open in menu
+
+1. Point at the card and click the settings icon in its top-right corner.
+
+2. In **Prompt Properties**, turn on **Open in AI Tools**.
+
+To remove a prompt, point at the card and click the trash icon.
+
+## Using with Code Editor
+
+### Basic usage
+
+```mdx
+<Prompt description="Sets up the SDK in **your** project.">
+  Install `@acme/sdk`, then add your API key to `.env`.
+</Prompt>
+```
+
+### With the Open in menu
+
+```mdx
+<Prompt description="Drafts a **getting started** page from your notes." actions="open-in">
+  You are a technical writer for Acme. Turn the notes I paste below into a getting started page.
+
+  Write in second person, with active verbs, and put every command in a code block.
+</Prompt>
+```
+
+### Props
+
+<ParamField path="description" param-type="string" required="false" deprecated="false">
+  One line above the prompt. Bold, italic, inline code and links render.
+</ParamField>
+
+<ParamField path="actions" param-type="string" required="false" deprecated="false">
+  Set to `open-in` to add the **Open in** menu next to **Copy prompt**.
+</ParamField>
+
+### Braces and tags
+
+In MDX, a brace starts code. To show a brace in the prompt, put a backslash before it. Inside backticks, braces need no backslash. The web editor adds the backslash for you.
+
+Tags such as `<instructions>` stay in the prompt as written, so you can use them to structure what the model reads.
+
+```mdx
+<Prompt description="Reviews a draft against your style guide.">
+  Review the draft below for \{product_name}. Use `{feature}` in code as written.
+
+  <instructions>
+  List each sentence that breaks the style guide, with a fix.
+  </instructions>
+</Prompt>
+```
+
+Readers see and copy `{product_name}` without the backslash, and the `<instructions>` tags as written.
+
+## Advanced options
+
+### Specifications
+
+- **Long prompts:** A prompt longer than five lines shows its first four, with **Show more** under them. Copy and the **Open in** menu always use the whole prompt.
+
+- **Open in menu:** Lists the AI tools turned on in [Page Actions](/ai/page-actions), in the same order. With none of them on, the card shows **Copy prompt** only.
+
+- **Opening a tool:** The tool opens in a new tab with the prompt filled in. A prompt too long for a link is copied instead, and the tool opens empty for readers to paste.

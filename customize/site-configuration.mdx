@@ -1754,11 +1754,18 @@ Configure the search box on your docs site, and how search results are scoped ac
 ```json
 {
   "search": {
+    "placeholder": "Search the Starter Kit docs...",
     "results-per-query": 8,
     "strict-dimensions": true
   }
 }
 ```
+
+<ParamField path="placeholder" param-type="string" required="false" deprecated="false" show-location="true">
+  The text the search box and the search dialog on your docs site show before a reader types. Default: `Search` in the search box and `Search documentation...` in the search dialog. An empty value keeps the default.
+</ParamField>
+
+You can also set it in the Editor: open **Site Config**, choose **Search**, and set **Placeholder text**. The change goes live when you publish.
 
 <ParamField path="results-per-query" param-type="integer" required="false" deprecated="false" show-location="true">
   How many results the search box on your docs site shows for each search, from the reader's current product, version, and language. A whole number from `1` to `20`. Default: `5`. On a project with [Dimensions](/organize/dimensions), up to 3 more results from other products, versions, or languages show below them under **Also in**, unless `strict-dimensions` is `true`. Higher values suit sites with broad topic coverage, where readers expect to scan many matches. Lower values keep the list short and point readers to the best match.
@@ -1777,6 +1784,24 @@ You can also set it in the Editor: open **Site Config**, choose **Search**, and 
 <Callout kind="info" collapsed="false">
   Strict dimensions only applies to documentation projects that use [Dimensions](/organize/dimensions). If your project has no dimensions, this setting has no effect.
 </Callout>
+
+## AI Assistant Configuration
+
+Set the text the AI Assistant's inputs show on your docs site.
+
+```json
+{
+  "ai": {
+    "ai-assistant:placeholder": "Ask the Starter Kit docs"
+  }
+}
+```
+
+<ParamField path="ai-assistant:placeholder" param-type="string" required="false" deprecated="false" show-location="true">
+  The text the Ask AI bar and the assistant's chat box show before a reader types. Default: `Ask a question` in the Ask AI bar and `Write a message...` in the chat box. An empty value keeps the default. See [Placeholder text](/ai/ai-assistant#placeholder-text) on the AI Assistant page.
+</ParamField>
+
+You can also set it in the Editor: open **Site Config**, choose **AI Agent**, and set **Placeholder text**. The change goes live when you publish.
 
 ## Navigation Examples
 

@@ -91,6 +91,25 @@ Use `hidden-apis` to exclude specific endpoints from automatic generation:
   The `hidden-apis` format must match exactly: uppercase HTTP method, single space, then the path as defined in your OpenAPI spec. For example, `"GET /users/{id}"` is valid, but `"get /users/{id}"` or `"GET/users/{id}"` will not work.
 </Callout>
 
+### Hiding Endpoints in the Spec
+
+You can also mark an operation in the spec itself:
+
+- `x-excluded: true` gives the endpoint no page, whether or not it is ticked in the endpoint list.
+- `x-hidden: true` gives it a [hidden page](/organize/pages#hidden-page): the page opens at its URL but stays out of the sidebar and search.
+
+```yaml
+paths:
+  /internal/health:
+    get:
+      x-excluded: true
+  /users/{id}:
+    delete:
+      x-hidden: true
+```
+
+The editor's endpoint list marks these endpoints with an `x-excluded` or `x-hidden` badge.
+
 ## Connect a Hosted OpenAPI Spec
 
 If your OpenAPI specification is already hosted at a public URL, connect it directly without uploading or pasting a file. This is useful when your spec is generated dynamically or maintained in a separate repository.

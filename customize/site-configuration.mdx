@@ -1310,6 +1310,10 @@ Pages are the individual documentation files that contain your content.
   Controls the maximum width of the content area on this page. Accepted values: `"narrow"` for focused reading, `"normal"` for standard layout, `"wide"` for full-width content. Default: `"normal"`.
 </ParamField>
 
+<ParamField path="searchable" param-type="boolean" required="false" deprecated="false" show-location="true">
+  Set to `false` so your site's search box, the AI Assistant and the Reader MCP Server don't find this page. The sidebar, `sitemap.xml`, `llms.txt` and search engines still list it. Pages only, not groups. Leave it out to keep the page searchable. In the web editor, this is **Hide from the search** in **Page settings**. See [Hide from the search](/customize/page-configuration#hide-from-the-search).
+</ParamField>
+
 <ParamField path="openapi" param-type="string" required="false" deprecated="false" show-location="true">
   Connects a specific OpenAPI endpoint to this page for content injection.
   Format: `"filepath METHOD /endpoint"` (for example, `"api-reference/openapi.yaml GET /users/{id}"`).
@@ -1362,6 +1366,24 @@ This example demonstrates:
 - **Individual pages** (`Overview`, `External Design System`) appear alongside
 - **Nested group items** (`Layout Components`) with their own page collections
 - All coexisting within the same `pages` array
+
+### Hidden Pages
+
+Pages listed in `hidden.pages` open at their URL but never show in the sidebar. `hidden` sits at the top level, next to `navigation`.
+
+```json
+{
+  "hidden": {
+    "pages": [
+      { "title": "Privacy policy", "path": "legal/privacy-policy" }
+    ]
+  }
+}
+```
+
+<ParamField path="hidden.pages" param-type="array" required="false" deprecated="false" show-location="true">
+  Page entries with the same fields as pages in `navigation`; `path` is required. Only pages can be hidden, not groups or links. A hidden page opens with the site's default product, version and language. A page listed in both `navigation` and `hidden.pages` shows in the sidebar. See [Hidden page](/organize/pages#hidden-page).
+</ParamField>
 
 ## OpenAPI Integration
 
@@ -1754,11 +1776,18 @@ Configure the search box on your docs site, and how search results are scoped ac
 ```json
 {
   "search": {
+    "placeholder": "Search the Starter Kit docs...",
     "results-per-query": 8,
     "strict-dimensions": true
   }
 }
 ```
+
+<ParamField path="placeholder" param-type="string" required="false" deprecated="false" show-location="true">
+  The text the search box and the search dialog on your docs site show before a reader types. Default: `Search` in the search box and `Search documentation...` in the search dialog. An empty value keeps the default.
+</ParamField>
+
+You can also set it in the Editor: open **Site Config**, choose **Search**, and set **Placeholder text**. The change goes live when you publish.
 
 <ParamField path="results-per-query" param-type="integer" required="false" deprecated="false" show-location="true">
   How many results the search box on your docs site shows for each search, from the reader's current product, version, and language. A whole number from `1` to `20`. Default: `5`. On a project with [Dimensions](/organize/dimensions), up to 3 more results from other products, versions, or languages show below them under **Also in**, unless `strict-dimensions` is `true`. Higher values suit sites with broad topic coverage, where readers expect to scan many matches. Lower values keep the list short and point readers to the best match.
@@ -1770,6 +1799,10 @@ You can also set it in the Editor: open **Site Config**, choose **Search**, and 
 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1796904760674-lqoeun8m7t-search-box-results-per-query-framed.png?fm=auto&auto=compress%2Cformat" width="1712" height="1432" alt="The docs site search box listing results for api, then three more under Also in Cloud Platform, v1, en" caption="The reader's results, then up to 3 from another version under Also in" />
 
+<ParamField path="hidden-pages:searchable" param-type="boolean" required="false" deprecated="false" show-location="true">
+  When `true`, [hidden pages](#hidden-pages) show in the search box, the AI Assistant, the Reader MCP Server, sitemap.xml, llms.txt and search engines, though never in the sidebar. Default: `false`. In the Editor, it is **Include hidden pages in search** under **Site Config › Search**.
+</ParamField>
+
 <ParamField path="strict-dimensions" param-type="boolean" required="false" deprecated="false" show-location="true">
   When `true`, the AI assistant only answers from the reader's current product, version, and language. When `false` or omitted, the assistant searches across all dimensions and indicates where the answer came from. The setting also applies to filtered searches through the [Reader MCP Server](/ai/reader-mcp-server#versions-languages-and-products). See [AI Assistant](/ai/ai-assistant#strict-dimensions) for behavioral details.
 </ParamField>
@@ -1777,6 +1810,28 @@ You can also set it in the Editor: open **Site Config**, choose **Search**, and 
 <Callout kind="info" collapsed="false">
   Strict dimensions only applies to documentation projects that use [Dimensions](/organize/dimensions). If your project has no dimensions, this setting has no effect.
 </Callout>
+
+<ParamField path="dimension-filters" param-type="boolean" required="false" deprecated="false" show-location="true">
+  When `true`, the search box on a site with more than one product or version shows a filter button. Readers pick a product and a version there, and search lists results from that choice only. The filters start at the reader's current page, and each has an **All** choice. Language always follows the reader. **Also in** results don't show while this is on. Default: `false`. In the Editor, it is **Search filters** under **Site Config › Search**.
+</ParamField>
+
+## AI Assistant Configuration
+
+Set the text the AI Assistant's inputs show on your docs site.
+
+```json
+{
+  "ai": {
+    "ai-assistant:placeholder": "Ask the Starter Kit docs"
+  }
+}
+```
+
+<ParamField path="ai-assistant:placeholder" param-type="string" required="false" deprecated="false" show-location="true">
+  The text the Ask AI bar and the assistant's chat box show before a reader types. Default: `Ask a question` in the Ask AI bar and `Write a message...` in the chat box. An empty value keeps the default. See [Placeholder text](/ai/ai-assistant#placeholder-text) on the AI Assistant page.
+</ParamField>
+
+You can also set it in the Editor: open **Site Config**, choose **AI Agent**, and set **Placeholder text**. The change goes live when you publish.
 
 ## Navigation Examples
 

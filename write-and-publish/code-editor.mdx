@@ -158,6 +158,10 @@ While they're empty, an agent offers to fill them in with you.
   Claude Code 2.1.277 and later reads `AGENTS.md` when the repository has no `CLAUDE.md`. If you keep a `CLAUDE.md`, put `@AGENTS.md` on its first line so Claude Code reads both. See [Using Claude Code](/write-and-publish/claude-code).
 </Callout>
 
+<Callout kind="info" collapsed="false">
+  OpenAI Codex reads `AGENTS.override.md` in place of `AGENTS.md` in the same folder, and `~/.codex/AGENTS.override.md` in place of the global file. Use overrides to layer temporary or team-specific rules without editing the shared `AGENTS.md`. See [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
+</Callout>
+
 ## Writing docs in MDX
 
 ### MDX fundamentals

@@ -215,6 +215,41 @@ The pattern is faint, so your content stays readable on top of it. Text colors a
   The pattern at the top of each page: `gradient`, `grid` or `windows`. Leave it out for no pattern.
 </ParamField>
 
+## Set the Default Theme
+
+Choose whether new readers see the light theme, dark theme or their system theme. You can also lock the site to the light or dark theme.
+
+### Set the theme from the Editor
+
+1. In the Editor, click **Site Config**, then **Brand & Theme**.
+
+2. In the **Appearance** section, choose **System**, **Light** or **Dark** under **Default theme**.
+
+3. To keep every reader in the selected theme, turn on **Lock theme**. Locking is available only when the default is **Light** or **Dark**.
+
+4. **Publish** your documentation so the theme settings apply to your live site.
+
+When the theme is not locked, readers can switch themes using the navbar switch or the **Appearance** control in the sidebar on phones. These controls disappear when the theme is locked.
+
+### Set the theme in documentation.json
+
+```json
+{
+  "appearance": {
+    "default": "dark",
+    "strict": true
+  }
+}
+```
+
+<ParamField path="appearance.default" param-type="string" required="false" deprecated="false">
+  Default theme for new readers: `system`, `light` or `dark`. When unset or unrecognized, the default is `system`.
+</ParamField>
+
+<ParamField path="appearance.strict" param-type="boolean" required="false" deprecated="false">
+  Set to `true` to lock every reader to the default theme. Locking applies only when `appearance.default` is `light` or `dark`.
+</ParamField>
+
 ## Choose Fonts
 
 Your site uses Inter for text and JetBrains Mono for code until you choose other fonts. You can choose fonts for three parts of your site:

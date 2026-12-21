@@ -21,9 +21,9 @@ Use `CollectionList` to:
 
 You can add the component in two ways:
 
-- **Web Editor** – Insert from the slash menu under the **Dynamic** category.
+- **Web Editor**: Insert from the slash menu under the **Dynamic** category.
 
-- **Code Editor (MDX)** – Use the `<CollectionList>` component directly.
+- **Code Editor (MDX)**: Use the `<CollectionList>` component directly.
 
 <Callout kind="info" collapsed="false">
   Collection components read your live navigation structure. When you add, remove, or reorder pages in a group, the collection updates automatically on your next deploy. Because they resolve against your actual navigation tree, they cannot be previewed as static examples on this page; add one to a page in your own project to see it in action.
@@ -96,11 +96,11 @@ The component resolves the node at render time and displays its direct children.
 
 When using the `cards` layout, you can choose a card style with the `card-variant` attribute:
 
-- **`default`** – Icon on the left, name and page count on the right.
+- **`default`**: Icon on the left, name and page count on the right.
 
-- **`horizontal`** – Wider card with a horizontal layout.
+- **`horizontal`**: Wider card with a horizontal layout.
 
-- **`centered`** – Icon and text centered for a symmetrical look.
+- **`centered`**: Icon and text centered for a symmetrical look.
 
 ```jsx
 <CollectionList node="tabs:Guides" layout="cards" cols={3} card-variant="centered" />

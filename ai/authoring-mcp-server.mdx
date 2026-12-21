@@ -427,7 +427,8 @@ You can also connect with an API key, sent as a Bearer token, instead of signing
 
   - `overview`: views by people and AI agents, feedback, and AI Assistant answers, compared with the period before
   - `traffic`: views per day
-  - `pages` and `referrers`: the most-read pages, and where readers came from
+  - `pages`: every page's views by people, AI agents, and other bots, most read first
+  - `referrers`: where readers came from
   - `agents`: which AI agents and bots read your docs
   - `feedback` and `feedback_comments`: thumbs up and down per page, then one page's comments
   - `search` and `search_queries`: searches on your site, and what readers searched for
@@ -447,11 +448,11 @@ You can also connect with an API key, sent as a Bearer token, instead of signing
   </ParamField>
 
   <ParamField body="audience" param-type="string" required="false" deprecated="false" show-location="false">
-    Whose visits to count: `human`, `agent`, or `other_bot`. Defaults to `human`, or `agent` for the `agents` report. The feedback reports take `human` or `agent`.
+    Whose visits to count: `human`, `agent`, or `other_bot`. Defaults to `human`, or `agent` for the `agents` report. For `pages`, which lists every audience's views side by side, it chooses whose most-read pages come first. The feedback reports take `human` or `agent`.
   </ParamField>
 
   <ParamField body="pagePath" param-type="string" required="false" deprecated="false" show-location="false">
-    For `feedback`, only pages whose path contains this text. For `feedback_comments`, the page to read comments for, which is required.
+    For `pages` and `feedback`, only pages whose path contains this text. For `feedback_comments`, the page to read comments for, which is required.
   </ParamField>
 
   <ParamField body="noResultsOnly" param-type="boolean" required="false" deprecated="false" show-location="false">
@@ -471,7 +472,7 @@ You can also connect with an API key, sent as a Bearer token, instead of signing
   </ParamField>
 
   <ParamField body="offset" param-type="integer" required="false" deprecated="false" show-location="false">
-    Rows to skip, to get the next page of `feedback`, `feedback_comments`, `search_queries`, `ai_questions`, or `ai_answer_feedback`
+    Rows to skip, to get the next page of `pages`, `feedback`, `feedback_comments`, `search_queries`, `ai_questions`, or `ai_answer_feedback`
   </ParamField>
 </Expandable>
 

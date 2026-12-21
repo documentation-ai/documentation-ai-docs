@@ -78,6 +78,7 @@ A typical structure:
 
 ```bash
 docs/
+├── AGENTS.md                # Instructions for AI agents
 ├── documentation.json       # Site configuration and navigation
 ├── getting-started/
 │   ├── introduction.mdx
@@ -138,6 +139,24 @@ Best practices:
 - Update `documentation.json` when you add, rename, or remove pages so navigation stays in sync.
 
 For more advanced organization patterns, see the broader [Organize](/organize/overview) docs.
+
+### AGENTS.md
+
+Every new project starts from a starter kit that includes an `AGENTS.md` file at the documentation root: the root of the repository, or your docs folder in a monorepo. It holds the instructions for AI coding agents such as Claude Code, Codex, Cursor, and GitHub Copilot. It stays short: it sends agents to the [Agents Guide](/write-and-publish/agents-guide) first, which Documentation.AI keeps up to date with every component, `documentation.json` setting, and feature, and it keeps the essentials and rules agents need even without network access. Agents read it before they change anything in the repository. The dashboard's AI Agent doesn't read it: give it your team's rules in Settings, under **Agent Settings** › **Instructions**.
+
+Fill in its last three sections for your product:
+
+- **Terminology**: your product's terms and the words to avoid.
+- **Style preferences**: your voice and formatting rules. It starts with common defaults.
+- **Content boundaries**: what the docs must leave out.
+
+While they're empty, an agent offers to fill them in with you.
+
+`AGENTS.md` isn't published unless you add it to the navigation, like any other file, so you decide whether readers see it. If your repository has no `AGENTS.md`, for example because you connected a repository of your own, copy the one in the [Documentation.AI starter kit](https://raw.githubusercontent.com/documentation-ai/DocumentationAI-Starter-Kit/main/AGENTS.md) to your documentation root.
+
+<Callout kind="info" collapsed="false">
+  Claude Code 2.1.277 and later reads `AGENTS.md` when the repository has no `CLAUDE.md`. If you keep a `CLAUDE.md`, put `@AGENTS.md` on its first line so Claude Code reads both. See [Using Claude Code](/write-and-publish/claude-code).
+</Callout>
 
 ## Writing docs in MDX
 

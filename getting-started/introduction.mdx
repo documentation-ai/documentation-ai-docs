@@ -1,207 +1,688 @@
 ---
 title: Documentation.AI docs
-description: Set up, write, and publish docs from your AI agent, your IDE, or the web editor.
+description: >-
+  Write from your AI agent, your IDE, or the web editor, and publish docs that
+  both people and AI agents can read.
 ---
-{/* A hub, not a tutorial. The hero is laid out as Mintlify's: title,
-  * description, then a Quickstart button and "Set up with your AI agent" side
-  * by side, on the left; a drawing of an agent doing the setup on the right. The agent
-  * line opens the setup prompt with its copy button, as the website's hero
-  * does: a plain <details>, so it opens without script. The copy button runs
-  * on scripts/copy-prompt.js.
+{/* A hub, not a tutorial. The hero is left-aligned: title, description, then
+  * the Quickstart button and "Set up with your AI agent" side by side. The
+  * agent pill opens the setup prompt with its copy button, as the website's
+  * hero does: a plain <details>, so it opens without script. The copy button
+  * runs on scripts/copy-prompt.js.
   * Then one grid of drawn cards per job, the Topics index and the
-  * migration row. Each section's detail lives on the page it links
-  * to. The drawings, cards and migration row are plain HTML, styled by
-  * styles/docs-home-v3.css, so they render on the server and follow the theme;
+  * migration section. Each section's detail lives on the page it links
+  * to. The buttons, cards and migration links are plain HTML, styled by
+  * styles/docs-home-v6.css, so they render on the server and follow the theme;
   * their `dh-home` class scopes those styles to this page. Text stays on the
   * same line as its tag: MDX wraps text on a line of its own in a paragraph.
   * The drawings are aria-hidden, since each card's title and description
   * already say what it shows. */}
 
 <div className="dh-actions dh-home">
-<a className="dh-button" href="/docs/getting-started/quickstart">Quickstart<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-<details className="dh-setup">
-<summary><span className="dh-marks"><svg className="dh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></svg><svg className="dh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></svg><svg className="dh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23" /></svg></span><span className="dh-setup-label">Set up with your AI agent</span><svg className="dh-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
-<div className="dh-setup-panel">
-<span className="dh-caption">Paste into your agent</span>
-<div className="dh-prompt">
-<span className="dh-prompt-text">Set up Documentation.AI for me. Follow the instructions at https://documentation.ai/docs/setup.md</span>
-<button type="button" className="dh-prompt-copy" data-copy="Set up Documentation.AI for me. Follow the instructions at https://documentation.ai/docs/setup.md" aria-label="Copy prompt" data-copied-label="Prompt copied"><svg className="dh-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><svg className="dh-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button>
-</div>
-<span className="dh-prompt-note">Works in Claude Code, Codex, Cursor, VS Code, Claude, and ChatGPT.</span>
-</div>
-</details>
-</div>
+  <a className="dh-button" href="/docs/getting-started/quickstart">Quickstart<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
 
-<div className="dh-hero-art dh-painting dh-painting-sunrise dh-home" aria-hidden="true">
-<div className="dh-glass dh-site">
-<div className="dh-face">
-<div className="dh-site-bar"><span className="dh-lights"><i /><i /><i /></span><span className="dh-site-url">acme.documentation.ai</span></div>
-<div className="dh-site-head"><span className="dh-site-logo">A</span><span className="dh-site-brand">Acme</span><span className="dh-site-search">Search</span></div>
-<div className="dh-site-body">
-<div className="dh-site-nav"><span className="dh-site-nav-on">Getting started</span><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /></div>
-<div className="dh-site-page">
-<span className="dh-site-title">Getting started</span>
-<span className="dh-bar dh-w100" />
-<span className="dh-bar dh-w80" />
-<span className="dh-site-callout"><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /></span>
-<span className="dh-bar dh-w100" />
-<span className="dh-bar dh-w60" />
-</div>
-</div>
-</div>
-</div>
+  <details className="dh-setup">
+    <summary><span className="dh-marks"><svg className="dh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" /></svg><svg className="dh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" /></svg><svg className="dh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23" /></svg></span><span className="dh-setup-label">Set up with your AI agent</span><svg className="dh-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
 
-<div className="dh-glass dh-glass-sm dh-agent-card">
-<div className="dh-face">
-<span className="dh-agent-card-head">Claude Code</span>
-<span className="dh-agent-card-prompt">Set up Documentation.AI for me.<span className="dh-agent-card-rest"> Follow the instructions at documentation.ai/docs/setup.md</span></span>
-<span className="dh-agent-card-done"><i className="dh-live" /><span>Published Getting started</span><span className="dh-log-time">1:14</span></span>
-</div>
-</div>
+    <div className="dh-setup-panel">
+      <span className="dh-caption">Paste into your agent</span>
+
+      <div className="dh-prompt">
+        <span className="dh-prompt-text">Set up Documentation.AI for me. Follow the instructions at [https://documentation.ai/docs/setup.md](https://documentation.ai/docs/setup.md)</span>
+
+        <button type="button" className="dh-prompt-copy" data-copy="Set up Documentation.AI for me. Follow the instructions at https://documentation.ai/docs/setup.md" aria-label="Copy prompt" data-copied-label="Prompt copied">
+          <svg className="dh-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </svg>
+
+          <svg className="dh-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </button>
+      </div>
+
+      <span className="dh-prompt-note">Works in Claude Code, Codex, Cursor, VS Code, Claude, and ChatGPT.</span>
+    </div>
+  </details>
 </div>
 
 ## Get started
 
 <div className="dh-cards dh-home">
-<a className="dh-card" href="/docs/setup">
-<div className="dh-art" aria-hidden="true">
-<span className="dh-g1"><span className="dh-g1-sign">&gt;</span>Set up Documentation.AI<i className="dh-g1-caret" /></span>
-</div>
+  <svg className="dh-defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="dh-fadeG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.7" stopColor="#fff" />
 
-<span className="dh-card-title">Set up with an AI agent<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-<span className="dh-card-desc">One message, and your agent creates your site and publishes its first page.</span>
-</a>
+        <stop offset="0.82" stopColor="#000" />
+      </linearGradient>
 
-<a className="dh-card" href="/docs/getting-started/quickstart">
-<div className="dh-art" aria-hidden="true">
-<div className="dh-g2">
-<div className="dh-g2-head"><span className="dh-g2-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg><span className="dh-bar" /></span><span className="dh-g2-live"><i className="dh-live" />Live</span></div>
-<div className="dh-g2-body">
-<div className="dh-g2-nav"><span className="dh-bar dh-g2-on" /><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /><span className="dh-bar dh-w80" /></div>
-<div className="dh-g2-page"><span className="dh-bar dh-g2-title" /><span className="dh-bar dh-w100" /><span className="dh-bar dh-w80" /><span className="dh-bar dh-w100" /><span className="dh-bar dh-w60" /></div>
-</div>
-</div>
-</div>
+      <mask id="dh-fade">
+        <rect width="160" height="160" fill="url(#dh-fadeG)" />
+      </mask>
 
-<span className="dh-card-title">Quickstart<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-<span className="dh-card-desc">Sign up in the dashboard, choose how you'll write, and publish a first edit.</span>
-</a>
+      <linearGradient id="dh-panelG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="var(--il-panel-top)" />
 
-<a className="dh-card" href="/docs/getting-started/core-concepts">
-<div className="dh-art" aria-hidden="true">
-<div className="dh-g3">
-<svg className="dh-g3-lines" viewBox="0 0 224 120" fill="none"><path d="M40 18H76V102H40" /><path d="M40 60H144" /><rect className="dh-g3-node" x="72" y="56" width="8" height="8" /></svg>
-<span className="dh-g3-tile dh-g3-t1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /></svg></span>
-<span className="dh-g3-tile dh-g3-t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9" /><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" /></svg></span>
-<span className="dh-g3-tile dh-g3-t3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg></span>
-<span className="dh-g3-page"><span className="dh-bar dh-g2-title" /><span className="dh-bar dh-w100" /><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /></span>
-</div>
-</div>
+        <stop offset="1" stopColor="var(--il-panel)" />
+      </linearGradient>
 
-<span className="dh-card-title">Core concepts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-<span className="dh-card-desc">How the AI features, the two ways to write, and components fit together.</span>
-</a>
+      <filter id="dh-lift" x="-60%" y="-60%" width="220%" height="220%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.6" floodColor="var(--il-shadow-c)" floodOpacity="var(--il-shadow-o)" />
+      </filter>
+
+      <filter id="dh-liftL" x="-60%" y="-60%" width="220%" height="220%">
+        <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="var(--il-shadow-c)" floodOpacity="var(--il-shadow-o)" />
+      </filter>
+    </defs>
+  </svg>
+
+  <a className="dh-card" href="/docs/setup">
+    <div className="dh-art" aria-hidden="true">
+      <span className="dh-g1"><span className="dh-g1-sign">></span>Set up Documentation.AI<i className="dh-g1-caret" /></span>
+    </div>
+
+    <span className="dh-card-title">Set up with an AI agent<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+    <span className="dh-card-desc">One message, and your agent creates your site and publishes its first page.</span>
+  </a>
+
+  <a className="dh-card" href="/docs/getting-started/quickstart">
+    <div className="dh-art" aria-hidden="true">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <g mask="url(#dh-fade)">
+          <rect x="36" y="16" width="104" height="152" rx="10" fill="var(--il-ghost)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <path d="M28 18a10 10 0 0 1 10 -10h84a10 10 0 0 1 10 10V160H28z" fill="url(#dh-panelG)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <rect x="44" y="56" width="0.5" height="70" fill="var(--il-line)" opacity="0.7" />
+
+          <circle cx="44.0" cy="56.0" r="3.6" fill="var(--il-accent)" />
+
+          <circle cx="44.0" cy="80.0" r="3.6" fill="var(--il-fill)" />
+
+          <circle cx="44.0" cy="104.0" r="3.6" fill="var(--il-fill)" />
+
+          <rect x="58.0" y="49.0" width="22.0" height="4.2" rx="2.10" fill="var(--il-fill)" />
+
+          <rect x="58.0" y="56.4" width="50.0" height="5.2" rx="2.60" fill="var(--il-fill)" />
+
+          <rect x="58.0" y="73.0" width="22.0" height="4.2" rx="2.10" fill="var(--il-fill)" />
+
+          <rect x="58.0" y="80.4" width="50.0" height="5.2" rx="2.60" fill="var(--il-fill)" />
+
+          <rect x="58.0" y="97.0" width="22.0" height="4.2" rx="2.10" fill="var(--il-fill)" />
+
+          <rect x="58.0" y="104.4" width="50.0" height="5.2" rx="2.60" fill="var(--il-fill)" />
+
+          <rect x="102.0" y="22.0" width="18.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
+
+          <circle cx="124.0" cy="20.9" r="1.15" fill="var(--il-stroke-soft)" />
+
+          <circle cx="124.0" cy="24.5" r="1.15" fill="var(--il-stroke-soft)" />
+
+          <circle cx="124.0" cy="28.1" r="1.15" fill="var(--il-stroke-soft)" />
+        </g>
+
+        <g filter="url(#dh-lift)">
+          <rect x="18.0" y="14.0" width="74.0" height="22.0" rx="8.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <g transform="translate(27.00 19.00) scale(0.50000)" fill="none" stroke="var(--il-stroke)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+        </g>
+
+        <rect x="44.0" y="22.4" width="34.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
+      </svg>
+    </div>
+
+    <span className="dh-card-title">Quickstart<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+    <span className="dh-card-desc">Sign up in the dashboard, choose how you'll write, and publish a first edit.</span>
+  </a>
+
+  <a className="dh-card" href="/docs/getting-started/core-concepts">
+    <div className="dh-art" aria-hidden="true">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <g mask="url(#dh-fade)">
+          <rect x="17" y="12" width="126" height="158" rx="16" fill="var(--il-ghost)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <path d="M24 18a10 10 0 0 1 10 -10h92a10 10 0 0 1 10 10V160H24z" fill="url(#dh-panelG)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <rect x="34" y="60" width="92" height="20" rx="6" fill="var(--il-fill-soft)" />
+
+          <g transform="translate(40.00 65.00) scale(0.41667)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+
+            <path d="M9 18h6" />
+
+            <path d="M10 22h4" />
+          </g>
+
+          <rect x="56.0" y="67.8" width="52.0" height="4.4" rx="2.20" fill="var(--il-fill)" />
+
+          <g>
+            <rect x="34.0" y="86.0" width="92.0" height="24.0" rx="6.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+          </g>
+
+          <rect x="42.0" y="92.4" width="30.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+
+          <rect x="50.0" y="98.4" width="46.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+
+          <rect x="42.0" y="104.4" width="22.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+
+          <rect x="40" y="120" width="0.5" height="30" fill="var(--il-line)" opacity="0.7" />
+
+          <circle cx="40.0" cy="120.0" r="3.2" fill="var(--il-fill)" />
+
+          <circle cx="40.0" cy="138.0" r="3.2" fill="var(--il-fill)" />
+
+          <rect x="52.0" y="118.0" width="50.0" height="4.4" rx="2.20" fill="var(--il-fill)" />
+
+          <rect x="52.0" y="136.0" width="40.0" height="4.4" rx="2.20" fill="var(--il-fill)" />
+        </g>
+
+        <g filter="url(#dh-liftL)">
+          <rect x="11.0" y="24.0" width="138.0" height="24.0" rx="8.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <rect x="22" y="29" width="52" height="14" rx="7" fill="none" stroke="var(--il-line)" strokeWidth="0.5" />
+
+        <rect x="23.5" y="30.5" width="24.5" height="11" rx="5.5" fill="var(--il-fill-soft)" />
+
+        <g transform="translate(32.25 32.50) scale(0.29167)" fill="none" stroke="var(--il-stroke)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+
+          <path d="m15 5 4 4" />
+        </g>
+
+        <g transform="translate(57.75 32.50) scale(0.29167)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m18 16 4-4-4-4" />
+
+          <path d="m6 8-4 4 4 4" />
+
+          <path d="m14.5 4-5 16" />
+        </g>
+
+        <rect x="84" y="30" width="0.5" height="12" fill="var(--il-line)" opacity="0.8" />
+
+        <rect x="92.0" y="33.9" width="28.0" height="4.2" rx="2.10" fill="var(--il-fill)" />
+
+        <g transform="translate(130.00 31.00) scale(0.41667)" fill="none" stroke="var(--il-accent)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+
+          <path d="M20 3v4" />
+
+          <path d="M22 5h-4" />
+        </g>
+      </svg>
+    </div>
+
+    <span className="dh-card-title">Core concepts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+    <span className="dh-card-desc">How the AI features, the two ways to write, and components fit together.</span>
+  </a>
 </div>
 
 ## Work with agents
 
 <div className="dh-cards dh-home">
-<a className="dh-card" href="/docs/ai/authoring-mcp-server">
-<div className="dh-art dh-art-mcp" aria-hidden="true">
-<div className="dh-win dh-calls">
-<div className="dh-win-head"><span className="dh-lights"><i /><i /><i /></span><span className="dh-win-title">documentation-ai</span></div>
-<div className="dh-call"><span className="dh-call-name">create_page</span><span className="dh-call-arg">pricing.mdx</span><svg className="dh-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div>
-<div className="dh-call"><span className="dh-call-name">update_page</span><span className="dh-call-arg">quickstart.mdx</span><svg className="dh-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div>
-<div className="dh-call"><span className="dh-call-name">publish</span><span className="dh-call-arg">live</span><i className="dh-live" /></div>
-</div>
-</div>
+  <a className="dh-card" href="/docs/ai/authoring-mcp-server">
+    <div className="dh-art" aria-hidden="true">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <g mask="url(#dh-fade)">
+          <rect x="36" y="16" width="104" height="152" rx="10" fill="var(--il-ghost)" stroke="var(--il-line)" strokeWidth="0.5" />
 
-<span className="dh-card-title">Authoring MCP Server<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-<span className="dh-card-desc">Write, review, and publish from Claude Code, Cursor, Codex, Claude, or ChatGPT.</span>
-</a>
+          <path d="M28 18a10 10 0 0 1 10 -10h84a10 10 0 0 1 10 10V160H28z" fill="url(#dh-panelG)" stroke="var(--il-line)" strokeWidth="0.5" />
 
-<a className="dh-card" href="/docs/ai/ai-documentation-agent">
-<div className="dh-art dh-art-flow" aria-hidden="true">
-<div className="dh-flow">
-<span className="dh-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M6 21V9a9 9 0 0 0 9 9" /></svg>PR #482 merged</span>
-<span className="dh-vline" />
-<div className="dh-win dh-agent">
-<span className="dh-agent-head"><i className="dh-live" />Agent drafted 2 updates</span>
-<span className="dh-bar dh-w80" />
-<span className="dh-bar dh-w60" />
-</div>
-<span className="dh-vline" />
-<span className="dh-chip">Ready for review</span>
-</div>
-</div>
+          <rect x="96.0" y="20.0" width="18.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
 
-<span className="dh-card-title">AI agent and automations<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-<span className="dh-card-desc">Drafts updates from code changes, changelogs, and user feedback, on merge or a schedule.</span>
-</a>
+          <circle cx="124.0" cy="18.9" r="1.15" fill="var(--il-stroke-soft)" />
 
-<a className="dh-card" href="/docs/ai/reader-mcp-server">
-<div className="dh-art dh-art-ready" aria-hidden="true">
-<div className="dh-fan">
-<svg className="dh-fan-lines" viewBox="0 0 264 132" fill="none"><path d="M96 66C132 66 132 22 168 22" /><path d="M96 66H168" /><path d="M96 66C132 66 132 110 168 110" /></svg>
-<span className="dh-node dh-page"><span className="dh-page-title">Quickstart</span><span className="dh-bar dh-w80" /><span className="dh-bar dh-w60" /><span className="dh-bar dh-w80" /></span>
-<span className="dh-node dh-out dh-n1"><i className="dh-live" />/_mcp</span>
-<span className="dh-node dh-out dh-n2">llms.txt</span>
-<span className="dh-node dh-out dh-n3">quickstart.md</span>
-</div>
-</div>
+          <circle cx="124.0" cy="22.5" r="1.15" fill="var(--il-stroke-soft)" />
 
-<span className="dh-card-title">Agent-ready by default<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-<span className="dh-card-desc">Every site serves its own MCP server, llms.txt, and Markdown pages to your readers' agents.</span>
-</a>
+          <circle cx="124.0" cy="26.1" r="1.15" fill="var(--il-stroke-soft)" />
+
+          <rect x="28" y="34" width="104" height="0.5" fill="var(--il-line)" opacity="0.5" />
+
+          <g transform="translate(38.00 46.00) scale(0.50000)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+
+            <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+
+            <path d="M10 9H8" />
+
+            <path d="M16 13H8" />
+
+            <path d="M16 17H8" />
+          </g>
+
+          <rect x="56.0" y="45.5" width="24.0" height="4.0" rx="2.00" fill="var(--il-fill)" />
+
+          <rect x="56.0" y="52.7" width="52.0" height="5.0" rx="2.50" fill="var(--il-fill)" />
+
+          <g transform="translate(38.00 65.00) scale(0.50000)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+
+            <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+
+            <path d="M10 9H8" />
+
+            <path d="M16 13H8" />
+
+            <path d="M16 17H8" />
+          </g>
+
+          <rect x="56.0" y="64.5" width="24.0" height="4.0" rx="2.00" fill="var(--il-fill)" />
+
+          <rect x="56.0" y="71.7" width="52.0" height="5.0" rx="2.50" fill="var(--il-fill)" />
+
+          <g transform="translate(38.00 84.00) scale(0.50000)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+
+            <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+
+            <path d="M10 9H8" />
+
+            <path d="M16 13H8" />
+
+            <path d="M16 17H8" />
+          </g>
+
+          <rect x="56.0" y="83.5" width="24.0" height="4.0" rx="2.00" fill="var(--il-fill)" />
+
+          <rect x="56.0" y="90.7" width="52.0" height="5.0" rx="2.50" fill="var(--il-fill)" />
+
+          <g transform="translate(38.00 103.00) scale(0.50000)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+
+            <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+
+            <path d="M10 9H8" />
+
+            <path d="M16 13H8" />
+
+            <path d="M16 17H8" />
+          </g>
+
+          <rect x="56.0" y="102.5" width="24.0" height="4.0" rx="2.00" fill="var(--il-fill)" />
+
+          <rect x="56.0" y="109.7" width="52.0" height="5.0" rx="2.50" fill="var(--il-fill)" />
+        </g>
+
+        <g filter="url(#dh-lift)">
+          <rect x="13.0" y="12.0" width="58.0" height="21.0" rx="8.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <g transform="translate(22.00 17.00) scale(0.50000)" fill="none" stroke="var(--il-stroke)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 19h8" />
+
+          <path d="m4 17 6-6-6-6" />
+        </g>
+
+        <rect x="39.0" y="20.4" width="24.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
+
+        <g filter="url(#dh-lift)">
+          <rect x="91.0" y="94.0" width="58.0" height="21.0" rx="8.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <g transform="translate(100.00 99.00) scale(0.50000)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+
+          <path d="M2 12h20" />
+        </g>
+
+        <rect x="117.0" y="102.4" width="24.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
+      </svg>
+    </div>
+
+    <span className="dh-card-title">Authoring MCP Server<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+    <span className="dh-card-desc">Write, review, and publish from Claude Code, Cursor, Codex, Claude, or ChatGPT.</span>
+  </a>
+
+  <a className="dh-card" href="/docs/ai/ai-documentation-agent">
+    <div className="dh-art" aria-hidden="true">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <g mask="url(#dh-fade)">
+          <rect x="11" y="18" width="138" height="152" rx="15" fill="var(--il-ghost)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <rect x="16" y="13" width="128" height="152" rx="12" fill="var(--il-ghost)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <path d="M21 18a10 10 0 0 1 10 -10h98a10 10 0 0 1 10 10V160H21z" fill="url(#dh-panelG)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <g transform="translate(33.00 60.00) scale(0.58333)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="18" cy="18" r="3" />
+
+            <circle cx="6" cy="6" r="3" />
+
+            <path d="M6 21V9a9 9 0 0 0 9 9" />
+          </g>
+
+          <rect x="57.0" y="60.5" width="28.0" height="4.2" rx="2.10" fill="var(--il-fill)" />
+
+          <rect x="57.0" y="67.9" width="46.0" height="5.2" rx="2.60" fill="var(--il-fill)" />
+
+          <g transform="translate(118.00 62.50) scale(0.37500)" fill="none" stroke="var(--il-accent)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </g>
+
+          <g transform="translate(33.00 81.00) scale(0.58333)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="10" />
+
+            <path d="M12 6v6l4 2" />
+          </g>
+
+          <rect x="57.0" y="81.5" width="28.0" height="4.2" rx="2.10" fill="var(--il-fill)" />
+
+          <rect x="57.0" y="88.9" width="46.0" height="5.2" rx="2.60" fill="var(--il-fill)" />
+
+          <circle cx="122.5" cy="88.0" r="3.2" fill="none" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <g transform="translate(33.00 102.00) scale(0.58333)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+          </g>
+
+          <rect x="57.0" y="102.5" width="28.0" height="4.2" rx="2.10" fill="var(--il-fill)" />
+
+          <rect x="57.0" y="109.9" width="46.0" height="5.2" rx="2.60" fill="var(--il-fill)" />
+
+          <circle cx="122.5" cy="109.0" r="3.2" fill="none" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <g filter="url(#dh-liftL)">
+          <rect x="11.0" y="24.0" width="138.0" height="27.0" rx="8.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <g transform="translate(27.00 29.50) scale(0.66667)" fill="none" stroke="var(--il-stroke)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+
+          <path d="M20 3v4" />
+
+          <path d="M22 5h-4" />
+        </g>
+
+        <rect x="52.0" y="30.3" width="29.0" height="4.8" rx="2.40" fill="var(--il-fill)" />
+
+        <rect x="52.0" y="38.7" width="58.0" height="6.0" rx="3.00" fill="var(--il-fill)" />
+      </svg>
+    </div>
+
+    <span className="dh-card-title">AI agent and automations<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+    <span className="dh-card-desc">Drafts updates from code changes, changelogs, and user feedback, on merge or a schedule.</span>
+  </a>
+
+  <a className="dh-card" href="/docs/ai/reader-mcp-server">
+    <div className="dh-art" aria-hidden="true">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <g mask="url(#dh-fade)">
+          <rect x="14" y="12" width="132" height="158" rx="16" fill="var(--il-ghost)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <path d="M21 18a10 10 0 0 1 10 -10h98a10 10 0 0 1 10 10V160H21z" fill="url(#dh-panelG)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <path d="M44 42C53.5 42 53.5 63 63 63" fill="none" stroke="var(--il-line)" strokeWidth="0.5" strokeDasharray="2.4 3" strokeLinecap="round" />
+
+          <rect x="28" y="34" width="16" height="16" rx="5" fill="none" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <circle cx="36.0" cy="42.0" r="2.4" fill="var(--il-fill)" />
+
+          <path d="M44 90C53.5 90 53.5 63 63 63" fill="none" stroke="var(--il-line)" strokeWidth="0.5" strokeDasharray="2.4 3" strokeLinecap="round" />
+
+          <rect x="28" y="82" width="16" height="16" rx="5" fill="none" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <circle cx="36.0" cy="90.0" r="2.4" fill="var(--il-fill)" />
+
+          <path d="M112 42C104.5 42 104.5 63 97 63" fill="none" stroke="var(--il-line)" strokeWidth="0.5" strokeDasharray="2.4 3" strokeLinecap="round" />
+
+          <rect x="112" y="34" width="16" height="16" rx="5" fill="none" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <circle cx="120.0" cy="42.0" r="2.4" fill="var(--il-fill)" />
+
+          <path d="M112 90C104.5 90 104.5 63 97 63" fill="none" stroke="var(--il-line)" strokeWidth="0.5" strokeDasharray="2.4 3" strokeLinecap="round" />
+
+          <rect x="112" y="82" width="16" height="16" rx="5" fill="none" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <circle cx="120.0" cy="90.0" r="2.4" fill="var(--il-fill)" />
+
+          <rect x="52.0" y="104.0" width="56.0" height="5.0" rx="2.50" fill="var(--il-fill)" />
+
+          <rect x="62.0" y="114.0" width="36.0" height="4.4" rx="2.20" fill="var(--il-fill)" />
+        </g>
+
+        <g filter="url(#dh-lift)">
+          <rect x="63.0" y="46.0" width="34.0" height="34.0" rx="11.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <g transform="translate(71.00 54.00) scale(0.75000)" fill="none" stroke="var(--il-stroke)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+
+          <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+
+          <path d="M10 9H8" />
+
+          <path d="M16 13H8" />
+
+          <path d="M16 17H8" />
+        </g>
+      </svg>
+    </div>
+
+    <span className="dh-card-title">Agent-ready by default<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+    <span className="dh-card-desc">Every site serves its own MCP server, llms.txt, and Markdown pages to your readers' agents.</span>
+  </a>
 </div>
 
 ## Write and publish
 
 <div className="dh-cards dh-home">
-<a className="dh-card" href="/docs/write-and-publish/web-editor">
-<div className="dh-art dh-art-editor" aria-hidden="true">
-<div className="dh-win dh-editor">
-<div className="dh-tools"><span className="dh-tool dh-tool-b">B</span><span className="dh-tool dh-tool-i">I</span><span className="dh-tool dh-tool-u">U</span><span className="dh-avatar dh-avatar-live">PS</span></div>
-<div className="dh-editor-body">
-<span className="dh-bar dh-w80" />
-<span className="dh-bar dh-w60" />
-<span className="dh-slash">/ste</span>
-</div>
-<div className="dh-menu"><span className="dh-menu-on">Steps</span><span>Callout</span></div>
-</div>
-</div>
+  <a className="dh-card" href="/docs/write-and-publish/web-editor">
+    <div className="dh-art" aria-hidden="true">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <g mask="url(#dh-fade)">
+          <rect x="36" y="16" width="104" height="152" rx="10" fill="var(--il-ghost)" stroke="var(--il-line)" strokeWidth="0.5" />
 
-<span className="dh-card-title">Web Editor<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-<span className="dh-card-desc">Visual editing with live collaboration and inline comments. No Git required.</span>
-</a>
+          <path d="M28 18a10 10 0 0 1 10 -10h84a10 10 0 0 1 10 10V160H28z" fill="url(#dh-panelG)" stroke="var(--il-line)" strokeWidth="0.5" />
 
-<a className="dh-card" href="/docs/write-and-publish/code-editor">
-<div className="dh-art dh-art-git" aria-hidden="true">
-<div className="dh-git">
-<svg className="dh-git-lines" viewBox="0 0 240 110" fill="none"><path d="M8 80H232" /><path d="M56 80C80 80 76 32 100 32H148C172 32 168 80 192 80" /><rect x="36" y="76" width="8" height="8" /><rect x="96" y="28" width="8" height="8" /><rect x="140" y="28" width="8" height="8" /><rect className="dh-git-merge" x="188" y="76" width="8" height="8" /></svg>
-<span className="dh-chip dh-git-branch">docs/pricing</span>
-<span className="dh-chip dh-git-preview"><svg className="dh-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Preview ready</span>
-</div>
-</div>
+          <circle cx="112" cy="22" r="4.6" fill="var(--il-stroke-soft)" opacity="0.45" />
 
-<span className="dh-card-title">Docs as code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-<span className="dh-card-desc">MDX in your own editor, with branches, pull requests, and preview builds.</span>
-</a>
+          <circle cx="123" cy="22" r="4.6" fill="var(--il-stroke-soft)" opacity="0.7" />
 
-<a className="dh-card" href="/docs/write-and-publish/review-and-approval-workflow">
-<div className="dh-art dh-art-review" aria-hidden="true">
-<div className="dh-win dh-review">
-<div className="dh-review-head"><span className="dh-avatar">MK</span><span className="dh-review-text"><span className="dh-review-title">Update pricing page</span><span className="dh-review-meta">Approval requested</span></span><i className="dh-live" /></div>
-<span className="dh-bar dh-w80" />
-<span className="dh-bar dh-w60" />
-<div className="dh-review-actions"><span className="dh-btn dh-btn-ghost">Request changes</span><span className="dh-btn">Approve</span></div>
-<svg className="dh-cursor" viewBox="0 0 24 24"><path d="M4.04 2.88a.75.75 0 0 1 .98-.98l15.5 6.5a.75.75 0 0 1-.06 1.4l-6.03 1.9-1.9 6.03a.75.75 0 0 1-1.4.06z" /></svg>
-</div>
-</div>
+          <rect x="28" y="34" width="104" height="0.5" fill="var(--il-line)" opacity="0.5" />
 
-<span className="dh-card-title">Review and approval<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-<span className="dh-card-desc">Changes reach your live site only after an approver signs them off.</span>
-</a>
+          <rect x="38.0" y="45.0" width="40.0" height="6.0" rx="3.00" fill="var(--il-fill)" />
+
+          <rect x="38.0" y="59.0" width="80.0" height="4.4" rx="2.20" fill="var(--il-fill)" />
+
+          <rect x="38.0" y="68.0" width="70.0" height="4.4" rx="2.20" fill="var(--il-fill)" />
+
+          <rect x="35" y="75" width="70" height="10.4" rx="3" fill="var(--il-accent)" opacity="0.14" />
+
+          <rect x="38.0" y="78.0" width="64.0" height="4.4" rx="2.20" fill="var(--il-fill)" />
+
+          <rect x="103.5" y="75" width="1" height="10.4" fill="var(--il-accent)" />
+
+          <rect x="38.0" y="92.0" width="76.0" height="4.4" rx="2.20" fill="var(--il-fill)" />
+
+          <rect x="38.0" y="101.0" width="54.0" height="4.4" rx="2.20" fill="var(--il-fill)" />
+
+          <rect x="38.0" y="115.0" width="70.0" height="4.4" rx="2.20" fill="var(--il-fill)" />
+        </g>
+
+        <g filter="url(#dh-lift)">
+          <rect x="13.0" y="12.0" width="58.0" height="21.0" rx="8.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <g transform="translate(22.00 17.50) scale(0.41667)" fill="none" stroke="var(--il-stroke)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />
+        </g>
+
+        <g transform="translate(37.00 17.50) scale(0.41667)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M19 4h-9" />
+
+          <path d="M14 20H5" />
+
+          <path d="M15 4 9 20" />
+        </g>
+
+        <g transform="translate(52.00 17.50) scale(0.41667)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </g>
+
+        <g filter="url(#dh-lift)">
+          <rect x="91.0" y="94.0" width="58.0" height="21.0" rx="8.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <g transform="translate(100.00 98.50) scale(0.50000)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </g>
+
+        <rect x="117.0" y="102.4" width="24.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
+      </svg>
+    </div>
+
+    <span className="dh-card-title">Web Editor<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+    <span className="dh-card-desc">Visual editing with live collaboration and inline comments. No Git required.</span>
+  </a>
+
+  <a className="dh-card" href="/docs/write-and-publish/code-editor">
+    <div className="dh-art" aria-hidden="true">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <g mask="url(#dh-fade)">
+          <rect x="14" y="12" width="132" height="158" rx="16" fill="var(--il-ghost)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <path d="M21 18a10 10 0 0 1 10 -10h98a10 10 0 0 1 10 10V160H21z" fill="url(#dh-panelG)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <circle cx="31.0" cy="17.0" r="1.7" fill="var(--il-line)" />
+
+          <circle cx="36.5" cy="17.0" r="1.7" fill="var(--il-line)" />
+
+          <circle cx="42.0" cy="17.0" r="1.7" fill="var(--il-line)" />
+
+          <rect x="21" y="24" width="118" height="0.5" fill="var(--il-line)" opacity="0.55" />
+
+          <rect x="30.0" y="33.0" width="4.0" height="3.6" rx="1.80" fill="var(--il-fill-soft)" />
+
+          <rect x="40.0" y="33.0" width="34.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+
+          <rect x="30.0" y="41.5" width="4.0" height="3.6" rx="1.80" fill="var(--il-fill-soft)" />
+
+          <rect x="48.0" y="41.5" width="50.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+
+          <rect x="30.0" y="50.0" width="4.0" height="3.6" rx="1.80" fill="var(--il-fill-soft)" />
+
+          <rect x="48.0" y="50.0" width="40.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+
+          <rect x="30.0" y="58.5" width="4.0" height="3.6" rx="1.80" fill="var(--il-fill-soft)" />
+
+          <rect x="56.0" y="58.5" width="30.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+
+          <rect x="30.0" y="67.0" width="4.0" height="3.6" rx="1.80" fill="var(--il-fill-soft)" />
+
+          <rect x="40.0" y="67.0" width="26.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+
+          <rect x="30.0" y="118.0" width="4.0" height="3.6" rx="1.80" fill="var(--il-fill-soft)" />
+
+          <rect x="40.0" y="118.0" width="44.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+
+          <rect x="30.0" y="126.5" width="4.0" height="3.6" rx="1.80" fill="var(--il-fill-soft)" />
+
+          <rect x="48.0" y="126.5" width="30.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+
+          <rect x="30.0" y="135.0" width="4.0" height="3.6" rx="1.80" fill="var(--il-fill-soft)" />
+
+          <rect x="40.0" y="135.0" width="52.0" height="3.6" rx="1.80" fill="var(--il-fill)" />
+        </g>
+
+        <g filter="url(#dh-liftL)">
+          <rect x="13.0" y="80.0" width="134.0" height="30.0" rx="9.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <circle cx="31" cy="95" r="9" fill="var(--il-fill-soft)" />
+
+        <g transform="translate(25.00 89.00) scale(0.50000)" fill="none" stroke="var(--il-stroke)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="18" cy="18" r="3" />
+
+          <circle cx="6" cy="6" r="3" />
+
+          <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+
+          <path d="M6 9v12" />
+        </g>
+
+        <rect x="48.0" y="88.7" width="30.0" height="4.2" rx="2.10" fill="var(--il-fill)" />
+
+        <rect x="48.0" y="96.1" width="56.0" height="5.2" rx="2.60" fill="var(--il-fill)" />
+
+        <g transform="translate(127.00 90.50) scale(0.37500)" fill="none" stroke="var(--il-accent)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </g>
+      </svg>
+    </div>
+
+    <span className="dh-card-title">Docs as code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+    <span className="dh-card-desc">MDX in your own editor, with branches, pull requests, and preview builds.</span>
+  </a>
+
+  <a className="dh-card" href="/docs/write-and-publish/review-and-approval-workflow">
+    <div className="dh-art" aria-hidden="true">
+      <svg viewBox="0 0 160 160" aria-hidden="true">
+        <g mask="url(#dh-fade)">
+          <rect x="15" y="34" width="130" height="106" rx="16" fill="var(--il-ghost)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <rect x="22" y="30" width="116" height="100" rx="10" fill="url(#dh-panelG)" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <g>
+            <rect x="28.0" y="62.0" width="44.0" height="44.0" rx="8.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+          </g>
+
+          <rect x="36.0" y="71.0" width="26.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
+
+          <rect x="36.0" y="80.0" width="18.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
+
+          <circle cx="38.5" cy="93.5" r="3.2" fill="none" stroke="var(--il-line)" strokeWidth="0.5" />
+
+          <g>
+            <rect x="88.0" y="62.0" width="44.0" height="44.0" rx="8.0" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+          </g>
+
+          <rect x="96.0" y="71.0" width="26.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
+
+          <rect x="96.0" y="80.0" width="18.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
+
+          <g transform="translate(95.00 89.00) scale(0.37500)" fill="none" stroke="var(--il-accent)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </g>
+
+          <g transform="translate(74.00 78.00) scale(0.50000)" fill="none" stroke="var(--il-stroke-soft)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14" />
+
+            <path d="m12 5 7 7-7 7" />
+          </g>
+
+          <rect x="56.0" y="116.0" width="48.0" height="4.6" rx="2.30" fill="var(--il-fill)" />
+        </g>
+
+        <g>
+          <circle cx="80" cy="37" r="17" fill="var(--il-surface)" stroke="var(--il-line)" strokeWidth="0.5" />
+        </g>
+
+        <g transform="translate(72.50 29.50) scale(0.62500)" fill="none" stroke="var(--il-stroke)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="18" cy="18" r="3" />
+
+          <circle cx="6" cy="6" r="3" />
+
+          <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+
+          <path d="M6 9v12" />
+        </g>
+      </svg>
+    </div>
+
+    <span className="dh-card-title">Review and approval<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+    <span className="dh-card-desc">Changes reach your live site only after an approver signs them off.</span>
+  </a>
 </div>
 
 ## Topics
@@ -256,69 +737,26 @@ description: Set up, write, and publish docs from your AI agent, your IDE, or th
   </Card>
 </Columns>
 
-{/* The migration row: copy beside a painting. The drawing shows a migration
-  * finishing, with invented numbers, and the preview a reader checks before
-  * going live. The contact page lives on the website, not under /docs. */}
+{/* Migration: a short intro on the left, with the guide and the free offer;
+  * on the right, one compact tile per platform with the sidebar's icon for
+  * it, on the Topics cards' border, radius and gaps. The contact page lives
+  * on the website, not under /docs. */}
 
-<div className="dh-split dh-home">
-<div className="dh-split-copy">
-<div className="dh-eyebrow">Migration</div>
-<h2>Moving from another platform?</h2>
-<p className="dh-deck">The migrator copies your pages word for word, rebuilds your sidebar, and moves your images into the media library. You check a preview before anything goes live.</p>
+## Migrate from another platform
 
-<ul className="dh-links">
-<li><a href="/docs/migrations/mintlify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>Mintlify</a></li>
-<li><a href="/docs/migrations/gitbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>GitBook</a></li>
-<li><a href="/docs/migrations/readme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>ReadMe</a></li>
-<li><a href="/docs/migrations/document360"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>Document360</a></li>
-<li><a href="/docs/migrations/docusaurus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>Docusaurus, Nextra, Fern</a></li>
-<li><a href="/docs/migrations/markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>Any other platform</a></li>
-</ul>
+<div className="dh-migrate dh-home">
+  <div className="dh-migrate-copy">
+    <p>Your pages, sidebar, and images come across as they are. You check a preview before anything goes live.</p>
+    <a className="dh-migrate-guide" href="/docs/migrations/overview">Read the migration guide<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+    <p className="dh-migrate-offer">Want us to do it? It's free: <a href="https://documentation.ai/contact">contact us</a>.</p>
+  </div>
 
-<a className="dh-explore" href="/docs/migrations/overview">Read the migration guide<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
-<p className="dh-note">Want us to do it for you? Migration is free: just <a href="https://documentation.ai/contact">contact us</a>.</p>
-</div>
-
-<div className="dh-painting dh-painting-headland">
-<div className="dh-stage dh-stage-migrate" aria-hidden="true">
-<div className="dh-glass dh-migrate">
-<div className="dh-face">
-<div className="dh-window-head">
-<span className="dh-lights">
-<i />
-
-<i />
-
-<i />
-</span>
-
-<span className="dh-window-title">Migrating from Mintlify</span>
-</div>
-
-<div className="dh-rows">
-<div className="dh-row"><span>Pages</span><span className="dh-row-result">142 copied<svg className="dh-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span></div>
-<div className="dh-row"><span>Sidebar</span><span className="dh-row-result">6 groups rebuilt<svg className="dh-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span></div>
-<div className="dh-row"><span>Images and files</span><span className="dh-row-result">38 in media library<svg className="dh-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span></div>
-<div className="dh-row"><span>Redirects</span><span className="dh-row-result">4 added<svg className="dh-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span></div>
-</div>
-</div>
-</div>
-
-<div className="dh-glass dh-glass-sm dh-preview">
-<div className="dh-face">
-<div className="dh-preview-status"><i className="dh-live" />Preview ready</div>
-<div className="dh-preview-url">acme-migration.documentation.ai</div>
-
-<div className="dh-preview-actions">
-<span className="dh-chip">Changes</span>
-<span className="dh-chip dh-chip-on">Review</span>
-</div>
-
-<svg className="dh-cursor" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M4.04 2.88a.75.75 0 0 1 .98-.98l15.5 6.5a.75.75 0 0 1-.06 1.4l-6.03 1.9-1.9 6.03a.75.75 0 0 1-1.4.06z" />
-</svg>
-</div>
-</div>
-</div>
-</div>
+  <div className="dh-tiles">
+    <a className="dh-tile" href="/docs/migrations/mintlify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg><span>Mintlify</span></a>
+    <a className="dh-tile" href="/docs/migrations/gitbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 2v8l3-3 3 3V2" /><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></svg><span>GitBook</span></a>
+    <a className="dh-tile" href="/docs/migrations/readme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 7v14" /><path d="M16 12h2" /><path d="M16 8h2" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /><path d="M6 12h2" /><path d="M6 8h2" /></svg><span>ReadMe</span></a>
+    <a className="dh-tile" href="/docs/migrations/document360"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></svg><span>Document360</span></a>
+    <a className="dh-tile" href="/docs/migrations/docusaurus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m10 9-3 3 3 3" /><path d="m14 15 3-3-3-3" /><rect x="3" y="3" width="18" height="18" rx="2" /></svg><span>Docusaurus, Nextra, Fern</span></a>
+    <a className="dh-tile" href="/docs/migrations/markdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span>Any other platform</span></a>
+  </div>
 </div>

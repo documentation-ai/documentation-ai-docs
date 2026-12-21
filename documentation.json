@@ -39,7 +39,7 @@
         "groups": [
           {
             "group": "Getting Started",
-            "expandable": false,
+            "expandable": true,
             "pages": [
               {
                 "title": "Introduction",
@@ -59,11 +59,6 @@
                 "title": "Quickstart",
                 "path": "getting-started/quickstart",
                 "icon": "zap"
-              },
-              {
-                "title": "Set up with an AI agent",
-                "path": "setup",
-                "icon": "bot"
               },
               {
                 "group": "Migration guide",
@@ -181,7 +176,8 @@
                   },
                   {
                     "title": "Tooltip",
-                    "path": "components/tooltip"
+                    "path": "components/tooltip",
+                    "icon": "message-square-text"
                   },
                   {
                     "title": "Code and Groups",
@@ -312,7 +308,8 @@
               },
               {
                 "title": "Search Indexing",
-                "path": "write-and-publish/search-indexing"
+                "path": "write-and-publish/search-indexing",
+                "icon": "file-search"
               }
             ]
           },
@@ -349,7 +346,8 @@
                 "path": "organize/pages",
                 "icon": "file-text"
               }
-            ]
+            ],
+            "expandable": true
           },
           {
             "group": "Customize",
@@ -981,10 +979,10 @@
   "logo-light": "https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1767703565522-24h54tbc4tf-logo_light_mode.svg?q=85&fm=auto&auto=compress%2Cformat",
   "customCss": [
     {
-      "src": "styles/docs-theme-v3.css"
+      "src": "styles/docs-theme-v7.css"
     },
     {
-      "src": "styles/docs-home-v3.css"
+      "src": "styles/docs-home-v6.css"
     }
   ],
   "scripts": [
@@ -1261,6 +1259,27 @@
     {
       "source": "/write-and-publish/publish-approvals",
       "destination": "/write-and-publish/review-and-approval-workflow"
+    },
+    {
+      "source": "/write-and-publish/ai-agent-guide",
+      "destination": "/write-and-publish/agents-guide"
     }
-  ]
+  ],
+  "hidden": {
+    "pages": [
+      {
+        "title": "Agents Guide",
+        "path": "write-and-publish/agents-guide",
+        "icon": "bot-message-square"
+      },
+      {
+        "title": "Set up with an AI agent",
+        "path": "setup",
+        "icon": "bot"
+      }
+    ]
+  },
+  "search": {
+    "hidden-pages:searchable": true
+  }
 }

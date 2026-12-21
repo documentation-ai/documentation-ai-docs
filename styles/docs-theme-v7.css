@@ -5,14 +5,14 @@
  * It changes grounds, hairlines, greys and type, and nothing about layout or
  * behaviour. Most of it is the platform's own CSS variables; the rest targets
  * the stable `dai-*` class names. The homepage adds its own layer on top in
- * styles/docs-home-v3.css, and that file reads the tokens defined here.
+ * styles/docs-home-v6.css, and that file reads the tokens defined here.
  *
- * The -v3 in both names is a cache key. The site serves custom CSS through
- * Cloudflare for four hours (max-age=14400) at a URL with no version in it,
+ * The number in each name (-v7 here, -v6 on the home file) is a cache key.
+ * The site serves custom CSS through Cloudflare for four hours (max-age=14400) at a URL with no version in it,
  * and a publish does not purge it, so a changed file under the same name goes
  * live up to four hours after the page that needs it. A change that must ship
- * together with page content renames both files to the next number, and
- * updates customCss in documentation.json.
+ * together with page content renames the changed file to the next number,
+ * and updates customCss in documentation.json.
  *
  * The ground is warm paper, #f8f7f4 (a warm near-black, #100f0d, in dark
  * mode), so the docs read as ours: Mintlify tints its page toward its green,
@@ -119,6 +119,32 @@
   .dai-article .mdx-container :is(ul, ol):not([class]) > li {
     line-height: 1.5;
   }
+}
+
+/*
+ * Navbar controls take the Ask AI bar's shape: full pills, 36px tall, so the
+ * search field, Ask AI, Login, Book a Demo, Get Started and the theme toggle
+ * read as one set with the bar at the foot of the page.
+ */
+
+.dai-search,
+.dai-navbar-search > button,
+.dai-navbar-buttons a {
+  height: 36px;
+  border-radius: 999px;
+}
+
+.dai-search {
+  padding-inline: 16px 12px;
+}
+
+.dai-navbar-search > button,
+.dai-navbar-buttons a {
+  padding-inline: 16px;
+}
+
+.dai-theme-toggle {
+  border-radius: 999px;
 }
 
 /* The active page in the sidebar sits on the website's soft fill. */

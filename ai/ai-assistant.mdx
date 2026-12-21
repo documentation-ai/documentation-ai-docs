@@ -110,7 +110,8 @@ While Bot protection is on:
 
 - **Each question on your docs site passes an invisible captcha check** from Cloudflare Turnstile. Nearly all readers never see it. When Cloudflare is unsure about a reader, it shows a checkbox above the message box to click.
 - **Questions to your docs site's assistant from anywhere else are refused**: scripts, and pages that aren't your docs site.
-- **It works on every address of your site**, such as `your-docs.documentationai.com` and your custom domain, with no setup.
+- **It works on every address of your site**, such as `your-docs.documentationai.com` and your custom domain.
+- **If your site sends a Content Security Policy, allow `frame-src https://verify.documentation.ai` in it.** The check runs in a hidden frame from that address. Your docs pages get your site's policy when you serve them on a [custom subpath](/customize/custom-subpath/overview) through your own site. Without the rule, browsers block the check, and the assistant answers every question with "This site checks that questions come from a person. Refresh the page and ask again."
 - **It covers the assistant on your docs site only.** Questions to the assistant in [Embedded Docs](/embedded-docs/overview) are not checked: your embed key's allowed origins and the [question limits](#question-limits) apply to them. The [AI Assistant API](/api-reference/assistant-api/overview) is protected by its keys and its own [rate limits](/api-reference/assistant-api/overview#rate-limits).
 - **Readers who already have a page open** are asked to refresh it before their next question.
 

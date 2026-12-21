@@ -161,6 +161,43 @@ Add complementary colors for dark mode that maintain brand consistency:
 
 5. Verify brand colors maintain visual hierarchy
 
+## Set the Default Theme
+
+Choose the theme readers see when they first visit your site. By default, **System** follows the reader's device setting. A reader's own theme choice takes precedence on later visits unless you lock the theme.
+
+### Set the default theme from the Editor
+
+1. In the Editor, click **Site Config**, then **Brand & Theme**.
+
+2. In the **Appearance** section, choose **System (default)**, **Light** or **Dark** under **Default theme**. Choose **Light** to start readers in the light theme.
+
+3. To keep every reader in the selected theme, turn on **Lock theme**. You must choose **Light** or **Dark** to enable the lock.
+
+4. **Publish** your documentation to apply the changes.
+
+When the theme is locked, readers cannot switch themes and the theme toggle is hidden.
+
+### Set the default theme in documentation.json
+
+Set `appearance.default` to `light` to start readers in the light theme:
+
+```json
+{
+  "appearance": {
+    "default": "light",
+    "strict": false
+  }
+}
+```
+
+<ParamField path="appearance.default" param-type="string" required="false" deprecated="false">
+  The starting theme: `system`, `light` or `dark`. Default: `system`, which follows the reader's device. A reader's saved choice takes precedence unless the theme is locked.
+</ParamField>
+
+<ParamField path="appearance.strict" param-type="boolean" required="false" deprecated="false">
+  Set to `true` to lock every reader to the default theme and hide the theme toggle. The lock applies only when `appearance.default` is `light` or `dark`; it has no effect when the default is `system`. Default: `false`.
+</ParamField>
+
 ## Set a Background
 
 Give your site its own background color for each theme, and an optional pattern at the top of each page, drawn faintly in your brand color.

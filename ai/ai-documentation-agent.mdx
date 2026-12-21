@@ -175,6 +175,45 @@ Example prompts:
   To enable Intercom as a context source, see the [Intercom Connector guide](/connectors/intercom).
 </Callout>
 
+### Use Zendesk tickets as context
+
+When you connect Zendesk as a context source, the Agent can search and read tickets and their conversations, and read your Zendesk Help Center articles. This is useful for finding the questions customers ask that your docs miss.
+
+Example prompts:
+
+- _Search Zendesk tickets from the last 30 days about SSO and list the questions our docs do not answer._
+- _Compare our Zendesk Help Center articles with our docs and list topics that only the Help Center covers._
+
+<Callout kind="info" collapsed="false">
+  To enable Zendesk as a context source, see the [Zendesk Connector guide](/connectors/zendesk).
+</Callout>
+
+### Use Google Drive files as context
+
+When you connect Google Drive as a context source, the Agent can find files and read Google Docs, Sheets, and Slides, uploaded Word, Excel, and text files, and the comments on them. This is useful for turning specs, briefs, and release plans into documentation.
+
+Example prompts:
+
+- _Read this spec and write a guide for the feature it describes: https://docs.google.com/document/d/..._
+- _Read the open comments on the API design doc in Google Drive and list the questions our docs should answer._
+
+<Callout kind="info" collapsed="false">
+  To enable Google Drive as a context source, see the [Google Drive Connector guide](/connectors/google-drive).
+</Callout>
+
+### Use Salesforce cases as context
+
+When you connect Salesforce as a context source, the Agent can query cases, case comments, Knowledge articles, and account records. This is useful for finding the problems customers report that your docs do not cover.
+
+Example prompts:
+
+- _Search Salesforce cases from the last 30 days about SSO and list the problems our docs do not cover._
+- _Compare our published Salesforce Knowledge articles with our docs and list topics that only Knowledge covers._
+
+<Callout kind="info" collapsed="false">
+  To enable Salesforce as a context source, see the [Salesforce Connector guide](/connectors/salesforce).
+</Callout>
+
 ### Use reader feedback as context
 
 When you turn on the User & Agent Feedback connector, the Agent can read page ratings, comments from readers and AI agents, AI Assistant confidence scores, and disliked AI answers. It uses them to find where your docs fall short, then looks for evidence in your docs, code, and other connectors before it changes anything.

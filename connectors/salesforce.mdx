@@ -1,0 +1,165 @@
+---
+title: Salesforce Connector
+description: >-
+  Connect Salesforce so the AI agent can read support cases, case comments,
+  Knowledge articles, and account records while it writes or updates
+  documentation in the editor and in automations.
+---
+Connect a Salesforce org to give the AI agent live context from your support cases and Knowledge articles. The agent uses them to find the problems customers report that your docs do not cover. It reads Salesforce only when a prompt needs it, and it never changes anything in Salesforce.
+
+<Callout kind="info" collapsed="false">
+  **Before you begin**
+
+  - You need the **Admin** role on the documentation to connect Salesforce, disconnect it, or turn the connector on or off.
+  - You need a Salesforce user in the org you want to connect, with read access to cases and Knowledge. The agent can read whatever that user can see, so a read-only integration user is a good choice.
+  - Your organization can connect one Salesforce org.
+</Callout>
+
+## Web editor
+
+### How to connect Salesforce
+
+<Steps>
+  <Step title="Open Agent Settings" icon="bot" title-type="p">
+    In the dashboard sidebar, under **AI**, click **Agent Settings**. The **Connectors** section lists the tools the agent can pull context from.
+
+    If you are in the editor, you can click **Connectors** below the chat input instead. It opens the same list.
+  </Step>
+
+  <Step title="Click Connect on the Salesforce card" icon="plug" title-type="p">
+    Salesforce opens in the same tab. Sign in if Salesforce asks you to.
+  </Step>
+
+  <Step title="Approve access in Salesforce" icon="lock" title-type="p">
+    Salesforce lists the permissions the app asks for: access to your data through the API, your identity, and keeping the connection active. Click **Allow**.
+
+    Salesforce sends you back to the page you started from, and "Connected successfully" appears.
+  </Step>
+
+  <Step title="Check that the connector is on" icon="toggle-right" title-type="p">
+    The Salesforce card now shows **Manage** and a switch that is on. Salesforce is now on for the documentation project you have open.
+  </Step>
+</Steps>
+
+The connection belongs to your organization. To use Salesforce in another documentation project, open that project, go to **Agent Settings**, and turn on the Salesforce switch.
+
+### How to use Salesforce in the editor
+
+<Steps>
+  <Step title="Check that Salesforce is on" icon="layers" title-type="p">
+    In the editor chat, look at the **Connectors** button below the chat input. The Salesforce icon appears there when the connector is on for this documentation project.
+  </Step>
+
+  <Step title="Ask for Salesforce context in your prompt" icon="message-square" title-type="p">
+    Name Salesforce and what to look for, such as a case subject, an account, a case status, or a time range. See [Example prompts](#example-prompts).
+
+    The agent queries the cases, comments, or articles it needs, then answers or edits your pages.
+  </Step>
+</Steps>
+
+## Code editor (Git)
+
+### How to use Salesforce in an automation
+
+Automations run the agent in the background and commit their changes to your Git repository. They use the connectors that are on for the documentation project.
+
+<Steps>
+  <Step title="Open the automation form" icon="zap" title-type="p">
+    In the dashboard sidebar, under **AI**, click **Automations**. Click **Create automation**, or open an existing automation and click **Edit**.
+  </Step>
+
+  <Step title="Keep Salesforce selected" icon="list-checks" title-type="p">
+    Open **Connectors** in the form. Salesforce is selected by default. Clear its checkbox if you want this automation to run without Salesforce.
+  </Step>
+
+  <Step title="Tell the automation what to read from Salesforce" icon="text" title-type="p">
+    In **Prompt**, say what to read and what to update, for example: "Read the Salesforce cases closed this week, find the problems our docs do not cover, and add them to the troubleshooting guide."
+  </Step>
+</Steps>
+
+For triggers, schedules, and run history, see [Automations](/ai/automations).
+
+## Turn off or disconnect Salesforce
+
+To stop one documentation project from using Salesforce, turn off the switch on the Salesforce card in **Agent Settings**. "Salesforce connector disabled" appears. Other documentation projects keep using Salesforce.
+
+<Callout kind="danger" collapsed="false">
+  Disconnecting removes Salesforce from every documentation project in your organization, including the automations that use it.
+</Callout>
+
+To disconnect Salesforce from your organization:
+
+<Steps>
+  <Step title="Open Manage" icon="settings" title-type="p">
+    On the Salesforce card, click **Manage**.
+  </Step>
+
+  <Step title="Disconnect" icon="trash-2" title-type="p">
+    Click the trash icon next to your org, then click **Disconnect** to confirm. "Salesforce disconnected" appears.
+  </Step>
+</Steps>
+
+## What the agent can read
+
+The agent reads Salesforce through these tools. It picks the tools that fit your prompt.
+
+| Tool | What it does |
+| --- | --- |
+| `searchRecords` | Searches across objects for free text, such as a phrase in case descriptions or article bodies. |
+| `queryRecords` | Runs a read-only SOQL query, for example recent cases, open cases for an account, or published Knowledge articles. |
+| `getNextQueryPage` | Reads the next page of a large query result. |
+| `getRecord` | Reads one record of any object by id, such as an Account or a Knowledge article version. |
+| `getCase` | Reads one case: subject, description, status, priority, origin, account, and dates. |
+| `describeObject` | Reads an object's fields, so the agent uses the right field names in your org. |
+| `listObjects` | Lists the objects in the org, so the agent can check that one exists. |
+
+## Example prompts
+
+- *Search Salesforce cases from the last 30 days about SSO and list the problems our docs do not cover.*
+- *Read the closed Salesforce cases for the account Acme and add their fixes to the troubleshooting guide.*
+- *Compare our published Salesforce Knowledge articles with our docs and list topics that only Knowledge covers.*
+- *Read the open high-priority Salesforce cases about billing and update the billing FAQ.*
+
+## Common questions
+
+<ExpandableGroup>
+  <Expandable title="Does the agent change anything in Salesforce?" default-open="false">
+    No. The agent only runs read queries. Anything other than a SELECT query is rejected, and it has no tools that create, update, or close records.
+  </Expandable>
+
+  <Expandable title="Can teammates see Salesforce content they cannot open in Salesforce?" default-open="false">
+    Yes. Anyone who can use the agent in a documentation project where Salesforce is on can ask about any case, comment, article, or record the connected user can see. Customer details can appear in the agent's answers, so review drafts before you publish them.
+  </Expandable>
+
+  <Expandable title="Can I connect a different Salesforce org?" default-open="false">
+    Your organization has one Salesforce connection. To switch, disconnect Salesforce, then connect again and sign in to the other org.
+  </Expandable>
+
+  <Expandable title="Does the agent read Knowledge articles?" default-open="false">
+    Yes, when Lightning Knowledge is on in your org. The agent reads published articles in a chosen language. Article body fields are custom in every org, so it looks up their names first.
+  </Expandable>
+</ExpandableGroup>
+
+## If Salesforce fails
+
+- **"Could not complete the connection"** or **"Failed to complete the connection"**: Click **Connect** on the Salesforce card again.
+- **"Connection could not be verified"**: Start again from the Salesforce card in **Agent Settings**, in the same browser tab.
+- **"connection expired"** in the Manage dialog: Click **Reconnect Salesforce** and approve access again.
+- **The agent says "No Salesforce org is connected to this organization"**: The agent shows this message whenever Salesforce is off for this documentation project, even if your organization is connected. Open **Agent Settings** in this project. If the Salesforce card shows **Connect**, connect Salesforce. If it shows a switch, turn it on. In an automation, also check that Salesforce is selected under **Connectors** in the automation form.
+- **The agent says a field or object does not exist**: Field names differ between orgs. Name the object or field as it appears in Salesforce Setup, or ask the agent to describe the object first.
+
+## Related
+
+<Columns cols="3">
+  <Card title="AI Documentation Agent" href="/ai/ai-documentation-agent" icon="bot" horizontal="false">
+    Ask the agent to write and update pages.
+  </Card>
+
+  <Card title="Automations" href="/ai/automations" icon="zap" horizontal="false">
+    Run the agent on a schedule or on merge.
+  </Card>
+
+  <Card title="Connectors overview" href="/connectors/overview" icon="info" horizontal="false">
+    See every tool the agent can read from.
+  </Card>
+</Columns>

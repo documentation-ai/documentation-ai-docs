@@ -60,7 +60,7 @@ All four ways deploy the same site:
 - Don't add an H1: the page title comes from the frontmatter. Start sections at `##`.
 - Link to other pages with absolute paths from the root, without `.mdx`: `[Quickstart](/quickstart)`.
 - Component attributes are kebab-case with string values in double quotes, such as `default-open="false"`.
-- Never self-close container components: Callout, Card, Columns, Tabs, Tab, Steps, Step, Expandable, ExpandableGroup, CodeGroup, and Update.
+- Never self-close container components: Callout, Card, Columns, Tabs, Tab, Steps, Step, Expandable, ExpandableGroup, CodeGroup, Prompt, and Update.
 - Leave a blank line around Markdown inside a component.
 - In prose, wrap `{`, `}`, `<`, and `>` in backticks. Outside code they're read as MDX and can break the page.
 - Icons are Lucide names such as `rocket` or `book`, or a name with its library such as `fa-brands:github` or `tabler:rocket`.
@@ -71,6 +71,7 @@ All four ways deploy the same site:
 | Component | Use it for | Main attributes |
 | --- | --- | --- |
 | Callout | Notes, tips, and warnings | `kind` (info, tip, success, alert, danger), `collapsed` |
+| Prompt | A prompt readers copy or open in an AI tool | `description`, `actions` (`open-in`) |
 | Card | A linked card | `title`, `href`, `icon`, `image`, `cta`, `horizontal` |
 | Columns | A grid of cards or content | `cols` (1 to 5) |
 | Tabs and Tab | Content in tabs | Tab: `title`, `icon` |

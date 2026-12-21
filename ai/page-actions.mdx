@@ -46,7 +46,8 @@ Set `ai.page-actions` to include any combination of supported actions:
       "perplexity",
       "grok",
       "mcp",
-      "pdf"
+      "pdf",
+      "download-spec"
     ]
   }
 }
@@ -80,6 +81,7 @@ Page Actions currently support the following options:
 - **Open in Grok** (`grok`)
 - **Copy MCP server URL** (`mcp`)
 - **Download as PDF** (`pdf`)
+- **Download API spec** (`download-spec`)
 
 ### Copy page (`copy`)
 
@@ -117,5 +119,17 @@ On the **Professional** and **Enterprise** plans, you can export the whole site 
 
 <Callout kind="alert" collapsed="false">
   The Open in Claude, Open in ChatGPT, Open in Perplexity, and Open in Grok actions rely on public, crawlable URLs. Enable SEO for your documentation site so these external AI tools can access the Markdown content.
+</Callout>
+
+### Download API spec (`download-spec`)
+
+Download API spec lets readers save the OpenAPI or AsyncAPI spec behind an API reference page, to load it into Postman, generate a client, or hand it to a coding agent. It shows only on pages generated from a spec, right after **Copy page**, and on those pages the Copy page menu sits beside the page title. Other pages are unchanged.
+
+Readers get your spec file as you uploaded it, under its own file name. If the spec is a hosted URL, the action opens that URL. A spec split across several files downloads as its main file only.
+
+Download API spec is off by default, even when `ai.page-actions` is not set. Turn it on in **Site Config** › **Page Actions**, or add `download-spec` to `ai.page-actions`.
+
+<Callout kind="alert" collapsed="false">
+  Any reader of an API page can download the whole spec, including endpoints marked `x-hidden` or `x-excluded`. Remove anything you don't want shared from the spec before you turn this on. On a site that requires sign-in, readers must be signed in.
 </Callout>
 

@@ -31,6 +31,57 @@
       ]
     }
   },
+  "footer": {
+    "links": [
+      {
+        "header": "Resources",
+        "items": [
+          { "label": "Documentation", "href": "getting-started/introduction" },
+          { "label": "Change Log", "href": "changelog" },
+          { "label": "Blogs", "href": "https://documentation.ai/blog" },
+          { "label": "Customers", "href": "https://documentation.ai/customers" },
+          { "label": "Agent Readiness Score", "href": "https://documentation.ai/agent-score" }
+        ]
+      },
+      {
+        "header": "Company",
+        "items": [
+          { "label": "About", "href": "https://documentation.ai/about" },
+          { "label": "Contact", "href": "https://documentation.ai/contact" },
+          { "label": "Affiliates", "href": "https://documentation.ai/affiliates" },
+          { "label": "Open Source Program", "href": "https://documentation.ai/open-source-program" },
+          { "label": "Startup Program", "href": "https://documentation.ai/startup-program" },
+          { "label": "Privacy Policy", "href": "https://documentation.ai/legal/privacy" },
+          { "label": "Terms of Service", "href": "https://documentation.ai/legal/terms" },
+          { "label": "Security", "href": "https://documentation.ai/security" }
+        ]
+      },
+      {
+        "header": "Comparisons",
+        "items": [
+          { "label": "Documentation.AI vs Mintlify", "href": "https://documentation.ai/blog/mintlify-vs-documentation-ai" }
+        ]
+      },
+      {
+        "header": "Alternatives",
+        "items": [
+          { "label": "Mintlify Alternatives", "href": "https://documentation.ai/blog/mintlify-alternatives" },
+          { "label": "Gitbook Alternatives", "href": "https://documentation.ai/blog/gitbook-alternatives" },
+          { "label": "Readme Alternatives", "href": "https://documentation.ai/blog/readme-alternatives" },
+          { "label": "Document360 Alternatives", "href": "https://documentation.ai/blog/document360-alternatives" }
+        ]
+      }
+    ],
+    "socials": {
+      "github": "https://github.com/documentation-ai",
+      "slack": "https://join.slack.com/t/documentationai/shared_invite/zt-3dl0x2qds-L85dnLpKyZ6oc5ZLba9_~Q",
+      "x": "https://x.com/documentation_i",
+      "linkedin": "https://www.linkedin.com/company/documentation-ai/",
+      "instagram": "https://www.instagram.com/documentation_ai/",
+      "youtube": "https://www.youtube.com/@DocumentationAI"
+    },
+    "copyright": "©2026 Documentation.AI"
+  },
   "navigation": {
     "tabs": [
       {
@@ -979,7 +1030,7 @@
   "logo-light": "https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1767703565522-24h54tbc4tf-logo_light_mode.svg?q=85&fm=auto&auto=compress%2Cformat",
   "customCss": [
     {
-      "src": "styles/docs-theme-v7.css"
+      "src": "styles/docs-theme-v8.css"
     },
     {
       "src": "styles/docs-home-v6.css"

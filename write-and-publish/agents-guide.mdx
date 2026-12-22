@@ -131,7 +131,7 @@ Keys with a colon, such as `llms-txt:enabled` and `ai-assistant:enabled`, are si
 }
 ```
 
-The `page-actions` values are `copy` (Copy page), `view` (View as Markdown), `mcp` (Copy MCP server URL), and one value for each AI tool: `claude`, `chatgpt`, `perplexity`, and `grok` (Open in Claude, ChatGPT, Perplexity, or Grok).
+The `page-actions` values are `copy` (Copy page), `view` (View as Markdown), `mcp` (Copy MCP server URL), `download-spec` (Download API spec, on OpenAPI and AsyncAPI pages only), and one value for each AI tool: `claude`, `chatgpt`, `perplexity`, and `grok` (Open in Claude, ChatGPT, Perplexity, or Grok). `download-spec` is off unless listed, even when `page-actions` is not set.
 
 Banners and Linting aren't in `documentation.json`: you set banners in the dashboard or with the Authoring MCP Server's banner tools, and turn on Linting in the dashboard. For every key and value, call `get_config_reference`, or read the [documentation.json schema](https://dashboard.documentation.ai/documentation.json) and [Site Configuration](https://documentation.ai/docs/customize/site-configuration.md).
 

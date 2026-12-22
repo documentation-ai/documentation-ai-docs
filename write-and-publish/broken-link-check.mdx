@@ -1,9 +1,9 @@
 ---
 title: Broken Link Check
 description: >-
-  Check the links each deployment's changes can break, fix them from the editor or with the AI Agent, and choose whether a broken link shows a warning or blocks the deployment.
+  Check the links in the pages each deployment changes, fix them from the editor or with the AI Agent, and choose whether a broken link shows a warning or blocks the deployment.
 ---
-The Broken Link Check finds links to pages, headings and sites that do not exist. It checks the links each deployment's changes can break, and you can check your changes or the full site from the editor before you publish. You choose whether a broken link only shows a warning or blocks a deployment to the live site.
+The Broken Link Check finds links to pages, headings and sites that do not exist. It checks the links in the pages each deployment changes, and you can check your changes or the full site from the editor before you publish. You choose whether a broken link only shows a warning or blocks a deployment to the live site.
 
 <Callout kind="info" collapsed="false">
   **Before you begin**
@@ -42,7 +42,7 @@ The Broken Link Check finds links to pages, headings and sites that do not exist
   </Step>
 
   <Step title="Start a check" icon="play" title-type="p">
-    Click **Check changes** to check the links your changes can break, or **Check full site** to check every link of the site. **Check changes** appears while the branch has changes.
+    Click **Check changes** to check the links in the pages you changed, or **Check full site** to check every link of the site, including `documentation.json` and your navigation. **Check changes** appears while the branch has changes.
   </Step>
 
   <Step title="Read what it found" icon="list" title-type="p">
@@ -67,7 +67,7 @@ You can also ask the AI Agent to check your links. It checks your changes unless
 
 ### What happens when you publish
 
-The Broken Link Check never holds a save or a publish back: your changes are always saved. The deployment that a save starts checks the links its changes can break, after [Linting](/write-and-publish/linting).
+The Broken Link Check never holds a save or a publish back: your changes are always saved. The deployment that a save starts checks the links in the pages it changed, after [Linting](/write-and-publish/linting).
 
 - With **Show a warning**, the deployment goes ahead. When it finds broken links, a **Documentation published with broken links** message appears.
 - With **Block the deployment**, a broken link stops a deployment to the live site, and the live site keeps its previous version. **Deployment failed** appears, and the editor opens the Broken Link Check panel on the broken links under **Deployment blocked**, with the note **Your changes are saved. Fix these broken links before they go live.**
@@ -84,13 +84,13 @@ When **Block the deployment** stops a deployment to the live site, the deploymen
 
 ## Code editor (Git)
 
-A push to your repository on GitHub or GitLab deploys the same way, and its deployment checks the links the push can break. Set to **Block the deployment**, a broken link stops the deployment to the live site: the push stays in your repository, and the live site keeps its previous version until a deployment without broken links goes live. Fix the links and push again.
+A push to your repository on GitHub or GitLab deploys the same way, and its deployment checks the links in the pages the push changed. Set to **Block the deployment**, a broken link stops the deployment to the live site: the push stays in your repository, and the live site keeps its previous version until a deployment without broken links goes live. Fix the links and push again.
 
 ## What the Broken Link Check checks
 
-- **Which links**: the links in the pages a deployment changes, and links on any page to a page or heading the changes removed or renamed. When the changes edit `documentation.json`, its links and navigation are checked too. Broken links the changes did not touch are not reported, so older pages are never held to the check. **Check full site** in the editor checks every link.
+- **Which links**: the links in the pages a deployment changes, as [Linting](/write-and-publish/linting) checks only those pages. Links on other pages are not checked, even when they point to a page the change moved or deleted, and neither are `documentation.json` and your navigation. **Check full site** in the editor checks every link.
 - **Links between pages**: a link to a page that does not exist, to a heading the page does not have, or to a redirect that leads nowhere or in a loop.
-- **Navigation**: a page in your navigation whose file does not exist.
+- **Navigation** (with **Check full site**): a page in your navigation whose file does not exist.
 - **Links to other sites**: an external link in a changed page whose site answers that the page does not exist. A site that blocks automated requests is not reported as broken.
 - **Snippets**: links inside snippets are not checked.
 - **Pages in your navigation**: the check reads the pages listed in your navigation, as the Broken Link Audit reads your live site. A page you have not added to the navigation yet is checked once you add it.
@@ -112,7 +112,7 @@ The Broken Link Check never stops a deployment because of its own trouble. The d
   </Expandable>
 
   <Expandable title="Does it check links I didn't change?" default-open="false">
-    A deployment checks the links its changes can break: links in the pages it changed, and links anywhere to a page or heading it removed. To check every link, click **Check full site** in the Broken Link Check panel.
+    No. A deployment checks only the links in the pages it changed. To check every link, including links to a page you moved or deleted, click **Check full site** in the Broken Link Check panel.
   </Expandable>
 
   <Expandable title="A blocked deployment was not published. How do I publish it?" default-open="false">

@@ -635,6 +635,11 @@
                     "icon": "cloud"
                   },
                   {
+                    "title": "Figma",
+                    "path": "connectors/figma",
+                    "icon": "figma"
+                  },
+                  {
                     "title": "User & Agent Feedback",
                     "path": "connectors/user-feedback",
                     "icon": "message-square-heart"

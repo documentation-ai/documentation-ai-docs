@@ -214,6 +214,19 @@ Example prompts:
   To enable Salesforce as a context source, see the [Salesforce Connector guide](/connectors/salesforce).
 </Callout>
 
+### Use Figma designs as context
+
+When you connect Figma as a context source, the Agent can read a design file's pages and frames, the exact labels and copy its layers show, and the comments on it. It can also render a frame and add it to your media library as an image for a page. This is useful for writing UI guides from the design and for keeping screenshots and labels in step with it.
+
+Example prompts:
+
+- _Read the text on the Settings frames in https://www.figma.com/design/... and update the labels in the settings guide to match._
+- _Add the Checkout frame from this Figma link to the payments page as a screenshot._
+
+<Callout kind="info" collapsed="false">
+  To enable Figma as a context source, see the [Figma Connector guide](/connectors/figma).
+</Callout>
+
 ### Use reader feedback as context
 
 When you turn on the User & Agent Feedback connector, the Agent can read page ratings, comments from readers and AI agents, AI Assistant confidence scores, and disliked AI answers. It uses them to find where your docs fall short, then looks for evidence in your docs, code, and other connectors before it changes anything.

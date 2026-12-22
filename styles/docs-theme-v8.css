@@ -7,7 +7,7 @@
  * the stable `dai-*` class names. The homepage adds its own layer on top in
  * styles/docs-home-v6.css, and that file reads the tokens defined here.
  *
- * The number in each name (-v7 here, -v6 on the home file) is a cache key.
+ * The number in each name (-v8 here, -v6 on the home file) is a cache key.
  * The site serves custom CSS through Cloudflare for four hours (max-age=14400) at a URL with no version in it,
  * and a publish does not purge it, so a changed file under the same name goes
  * live up to four hours after the page that needs it. A change that must ship
@@ -151,6 +151,17 @@
 
 .dai-sidebar-page-active {
   background-color: var(--da-card);
+}
+
+/*
+ * Previous and next links. The platform fills them with `bg-card`, which is
+ * white (#121212 in dark mode) and is not set by this theme, so on desktop
+ * each link sat in a white box the size of its text. Scoped to the pager so
+ * Expandables, the only other `bg-card` user, keep their fill.
+ */
+
+.dai-page-nav {
+  --card: var(--background);
 }
 
 /*
@@ -300,5 +311,55 @@
 
   .dai-navbar-tabs a.text-body:hover {
     color: var(--heading) !important;
+  }
+
+  /*
+   * Site footer, set as the website's footer: the same columns and links
+   * (footer in documentation.json), mono uppercase headings in the muted grey,
+   * links in the heading ink at 14px, social icons in the navigation grey that
+   * go to ink on hover, and the fine print at 13px. The website's wordmark,
+   * tagline and watermark have no place in the platform's footer, so they are
+   * left out rather than injected by script.
+   */
+  .dai-site-footer {
+    border-color: var(--da-rule) !important;
+  }
+
+  .dai-site-footer-column-title {
+    font-family: var(--da-mono) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 18px !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase;
+    color: var(--da-muted) !important;
+  }
+
+  .dai-site-footer-link {
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-weight: 400 !important;
+    color: var(--heading) !important;
+    border-bottom: 0 !important;
+  }
+
+  .dai-site-footer-social {
+    color: var(--da-nav) !important;
+  }
+
+  .dai-site-footer-social:hover {
+    color: var(--heading) !important;
+  }
+
+  .dai-site-footer-social svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .dai-site-footer-copyright,
+  .dai-site-footer-credit {
+    font-size: 13px !important;
+    line-height: 20px !important;
+    color: var(--da-muted) !important;
   }
 }

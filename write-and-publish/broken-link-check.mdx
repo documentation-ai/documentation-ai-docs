@@ -91,7 +91,7 @@ A push to your repository on GitHub or GitLab deploys the same way, and its depl
 - **Which links**: the links in the pages a deployment changes, as [Linting](/write-and-publish/linting) checks only those pages. Links on other pages are not checked, even when they point to a page the change moved or deleted, and neither are `documentation.json` and your navigation. **Check full site** in the editor checks every link.
 - **Links between pages**: a link to a page that does not exist, to a heading the page does not have, or to a redirect that leads nowhere or in a loop.
 - **Navigation** (with **Check full site**): a page in your navigation whose file does not exist.
-- **Links to other sites**: an external link in a changed page whose site answers that the page does not exist. A site that blocks automated requests is not reported as broken.
+- **Links to other sites**: an external link whose site answers that the page does not exist, in the changed pages, or in every page with **Check full site**. A site that blocks automated requests is not reported as broken.
 - **Snippets**: links inside snippets are not checked.
 - **Pages in your navigation**: the check reads the pages listed in your navigation, as the Broken Link Audit reads your live site. A page you have not added to the navigation yet is checked once you add it.
 

@@ -30,7 +30,8 @@ How you connect depends on your AI client:
 
 - **Claude:** add the [Documentation.AI connector](https://claude.ai/directory/connectors/documentation-ai) from the Claude connectors directory. You don't need the server URL.
 - **ChatGPT:** install the [Documentation.AI plugin](https://chatgpt.com/plugins/plugin_asdk_app_6adb3cc1852881918af40a4c81a9c271) from the ChatGPT plugin directory. You don't need the server URL.
-- **Claude Code, Cursor, VS Code, and other MCP clients:** add the server URL below to your client.
+- **Cursor:** install the [Documentation.AI plugin](https://cursor.com/marketplace/documentation-ai/documentation-ai) from the Cursor Marketplace. You don't need the server URL.
+- **Claude Code, VS Code, and other MCP clients:** add the server URL below to your client.
 
 Either way, you then sign in with your Documentation.AI account. No API keys are needed. If you don't have an account yet, sign up from the sign-in screen. You come back to the approval screen to finish connecting.
 
@@ -90,7 +91,15 @@ https://api.documentation.ai/mcp
   </Tab>
 
   <Tab title="Cursor" icon="mouse-pointer">
-    Add the server to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` to use it in every project:
+    Documentation.AI is listed in the Cursor Marketplace, so you don't need the server URL.
+
+    1. Open the [Documentation.AI plugin](https://cursor.com/marketplace/documentation-ai/documentation-ai) while signed in to Cursor, or open **Customize** in Cursor and search for `Documentation.AI`.
+    2. Select **Install**, then sign in with your Documentation.AI account when the browser opens.
+    3. Start a chat and describe the change you want.
+
+    The plugin also adds an **Update documentation** skill, which keeps larger changes on a separate branch and shows you the diff before anything is published.
+
+    To add the server by hand instead, put it in `.cursor/mcp.json` in your project, or in `~/.cursor/mcp.json` to use it in every project, then open the MCP settings in Cursor and sign in when the server asks for it:
 
     ```json
     {
@@ -101,8 +110,6 @@ https://api.documentation.ai/mcp
       }
     }
     ```
-
-    Open the MCP settings in Cursor and sign in when the server asks for it.
   </Tab>
 
   <Tab title="VS Code" icon="code">

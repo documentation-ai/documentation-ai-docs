@@ -4,7 +4,7 @@ description: >-
   Set up Cursor for your Documentation.AI project: AGENTS.md, the Agents Guide,
   and the MCP servers.
 ---
-Cursor works on your documentation in its repository. Your project's `AGENTS.md` sets it up and sends it to the [Agents Guide](https://documentation.ai/docs/write-and-publish/agents-guide.md) for every component, `documentation.json` setting, and feature. Connect the Authoring MCP Server so it can also publish, add images, and look up the current syntax.
+Cursor, now also called Grok Build, works on your documentation in its repository. Your project's `AGENTS.md` sets it up and sends it to the [Agents Guide](https://documentation.ai/docs/write-and-publish/agents-guide.md) for every component, `documentation.json` setting, and feature. Connect the Authoring MCP Server so it can also publish, add images, and look up the current syntax.
 
 ## Start from AGENTS.md
 
@@ -17,7 +17,9 @@ Every new Documentation.AI project starts from a starter kit that includes an [A
 
 With the Authoring MCP Server, Cursor also publishes, adds images and files, works on branches, and looks up the current syntax with `get_component_reference` and `get_config_reference`.
 
-Add the server to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` to use it in every project:
+The quickest way is the [Documentation.AI plugin](https://cursor.com/marketplace/documentation-ai/documentation-ai) in the Cursor Marketplace: open it while signed in to Cursor, or open **Customize** in Cursor and search for `Documentation.AI`, select **Install**, and sign in with your Documentation.AI account when the browser opens. The plugin also adds an **Update documentation** skill, which keeps larger changes on a separate branch and shows you the diff before anything is published.
+
+To add the server by hand instead, put it in `.cursor/mcp.json` in your project, or in `~/.cursor/mcp.json` to use it in every project:
 
 ```json
 {
@@ -29,13 +31,13 @@ Add the server to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json`
 }
 ```
 
-Open the MCP settings in Cursor and sign in when the server asks for it. See [Authoring MCP Server](https://documentation.ai/docs/ai/authoring-mcp-server.md).
+Then open the MCP settings in Cursor and sign in when the server asks for it. See [Authoring MCP Server](https://documentation.ai/docs/ai/authoring-mcp-server.md).
 
 Without it, Cursor edits the files and pushes them with Git, and uses the [REST API](https://documentation.ai/docs/api-reference/overview.md) with an API key you give it for what Git can't do, such as adding images. The Agents Guide explains how.
 
 ## Search these docs from Cursor
 
-To let Cursor search and read the Documentation.AI docs, add their Reader MCP Server to the same file:
+To let Cursor search and read the Documentation.AI docs, add their Reader MCP Server to `.cursor/mcp.json` or `~/.cursor/mcp.json`. It is public and needs no sign-in. With the plugin installed, add only the `documentation-ai-docs` entry:
 
 ```json
 {

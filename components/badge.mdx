@@ -1,0 +1,124 @@
+---
+title: Badge
+description: >-
+  Reference for the Badge component, which adds a coloured label to text in
+  sentences, lists, tables and headings.
+type: reference
+---
+
+## Overview
+
+Use `<Badge>` to label a release stage, a required field or a plan inside running text. A badge sizes itself to the surrounding text, so it sits with body copy, table cells and headings.
+
+Write each badge on one line:
+
+```mdx
+<Badge color="orange">Beta</Badge>
+```
+
+Result: <Badge color="orange">Beta</Badge>
+
+The editor draws a badge the same way as the published site.
+
+## Using with Code Editor
+
+### Basic usage
+
+A badge without attributes uses the default colour, size and shape.
+
+```mdx
+<Badge>Pro</Badge>
+```
+
+Result: <Badge>Pro</Badge>
+
+### Colours
+
+Named colours include palette colours and fixed colours. A hex value gets a tint of its own.
+
+```mdx
+<Badge color="green">Available</Badge>
+<Badge color="orange">Beta</Badge>
+<Badge color="red">Required</Badge>
+<Badge color="#3b82f6">Pro</Badge>
+```
+
+Result: <Badge color="green">Available</Badge> <Badge color="orange">Beta</Badge> <Badge color="red">Required</Badge> <Badge color="#3b82f6">Pro</Badge>
+
+### Sizes
+
+```mdx
+<Badge size="xs">Beta</Badge>
+<Badge size="sm">Beta</Badge>
+<Badge size="md">Beta</Badge>
+<Badge size="lg">Beta</Badge>
+```
+
+Result: <Badge size="xs">Beta</Badge> <Badge size="sm">Beta</Badge> <Badge size="md">Beta</Badge> <Badge size="lg">Beta</Badge>
+
+### Shape, border, disabled state and icon
+
+```mdx
+<Badge shape="pill">Pro</Badge>
+<Badge stroke="true">Required</Badge>
+<Badge disabled="true">Beta</Badge>
+<Badge color="green" icon="check">Available</Badge>
+```
+
+Result: <Badge shape="pill">Pro</Badge> <Badge stroke="true">Required</Badge> <Badge disabled="true">Beta</Badge> <Badge color="green" icon="check">Available</Badge>
+
+### Props
+
+<ParamField path="color" param-type="string" required="false" deprecated="false">
+  The badge colour: `grey` (default), `blue`, `green`, `yellow`, `orange`, `red`, `purple`, `white`, `surface`, `white-destructive`, `surface-destructive` or a hex value such as `#3b82f6`. Grey, blue, green, orange and red follow the site palette set in Branding. The other named colours are fixed, and a hex value gets a tint of its own.
+</ParamField>
+
+<ParamField path="size" param-type="string" required="false" deprecated="false">
+  The badge size: `xs`, `sm`, `md` (default) or `lg`.
+</ParamField>
+
+<ParamField path="shape" param-type="string" required="false" deprecated="false">
+  The badge shape: `rounded` (default) or `pill` for a fully rounded badge.
+</ParamField>
+
+<ParamField path="stroke" param-type="string" required="false" deprecated="false">
+  Set to `"true"` to draw a thin border around the badge.
+</ParamField>
+
+<ParamField path="disabled" param-type="string" required="false" deprecated="false">
+  Set to `"true"` to draw the badge faded.
+</ParamField>
+
+<ParamField path="icon" param-type="string" required="false" deprecated="false">
+  An icon shown before the words. The value takes any form supported by the [Icon component](/components/icon).
+</ParamField>
+
+### In tables and headings
+
+Place a badge on one line inside a table cell or heading:
+
+```mdx
+| Field | Status |
+| --- | --- |
+| API key | <Badge color="red">Required</Badge> |
+
+#### API access <Badge color="orange">Beta</Badge>
+```
+
+| Field | Status |
+| --- | --- |
+| API key | <Badge color="red">Required</Badge> |
+
+#### API access <Badge color="orange">Beta</Badge>
+
+## Advanced options
+
+### Specifications
+
+- **Placement:** Use a badge inside a sentence, list item, table cell or heading. Write the badge on one line.
+
+- **Size:** The badge sizes itself to the surrounding text. At body size, `md` has 14px text in a 24px tall badge.
+
+- **Editor:** The editor draws badges the same way as the published site.
+
+- **Markdown copy and PDF export:** Badges appear as written in the page's Markdown copy and in PDF exports.

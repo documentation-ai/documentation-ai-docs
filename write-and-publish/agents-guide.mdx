@@ -56,7 +56,7 @@ All four ways deploy the same site:
 
 ## Writing pages
 
-- Start every page with YAML frontmatter, which needs a `title`. Add a `description` too: search engines, link previews, and llms.txt use it. Optional keys: `metaTitle`, `metaDescription`, `ogImage`, `canonical`, `noindex`, `badges`, `badgesBefore`, `lang`, `hreflang`, and `jsonld`.
+- Start every page with YAML frontmatter, which needs a `title`. Add a `description` too: search engines, link previews, and llms.txt use it. Optional keys: `metaTitle`, `metaDescription`, `ogImage`, `canonical`, `noindex`, `keywords`, `badges`, `badgesBefore`, `lang`, `hreflang`, and `jsonld`.
 - Don't add an H1: the page title comes from the frontmatter. Start sections at `##`.
 - Link to other pages with absolute paths from the root, without `.mdx`: `[Quickstart](/quickstart)`.
 - Component attributes are kebab-case with string values in double quotes, such as `default-open="false"`.
@@ -82,6 +82,8 @@ All four ways deploy the same site:
 | Video and Iframe | Embedded videos and pages | `src`, `render-type` (iframe or video), `title` |
 | Icon | An icon inside text | `icon`, `size`, `color` |
 | Tooltip | A definition shown on hover | `tip`, `headline`, `cta`, `href` |
+| Badge | A small colored label inside text | `color` (grey, blue, green, yellow, orange, red, purple, white, surface, white-destructive, surface-destructive, or a hex value), `size` (xs, sm, md, lg), `shape` (pill), `stroke`, `disabled`, `icon` |
+| Prompt | A prompt readers copy or open in an AI tool | `description`, `actions` |
 | Mermaid diagrams | Flowcharts and diagrams | a fenced code block tagged `mermaid` |
 | Inline math and Block math | Math | `$...$` and `$$` lines |
 | ParamField and ResponseField | API parameters and response fields | ParamField: one of `path`, `query`, `header`, or `body`, then `param-type`. ResponseField: `name` and `field-type`. Both: `required`, `enum`, `badges` |
@@ -131,7 +133,7 @@ Keys with a colon, such as `llms-txt:enabled` and `ai-assistant:enabled`, are si
 }
 ```
 
-The `page-actions` values are `copy` (Copy page), `view` (View as Markdown), `mcp` (Copy MCP server URL), and one value for each AI tool: `claude`, `chatgpt`, `perplexity`, and `grok` (Open in Claude, ChatGPT, Perplexity, or Grok).
+The `page-actions` values are `copy` (Copy page), `view` (View as Markdown), `mcp` (Copy MCP server URL), `download-spec` (Download API spec), and one value for each AI tool: `claude`, `chatgpt`, `perplexity`, and `grok` (Open in Claude, ChatGPT, Perplexity, or Grok).
 
 Banners and Linting aren't in `documentation.json`: you set banners in the dashboard or with the Authoring MCP Server's banner tools, and turn on Linting in the dashboard. For every key and value, call `get_config_reference`, or read the [documentation.json schema](https://dashboard.documentation.ai/documentation.json) and [Site Configuration](https://documentation.ai/docs/customize/site-configuration.md).
 

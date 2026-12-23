@@ -1,0 +1,91 @@
+---
+title: Prompt
+description: Add copyable prompts to documentation pages and let readers open them in AI tools configured through Page Actions.
+type: reference
+---
+
+## Overview
+
+Prompt cards give readers a prompt they can copy or open in an AI tool. Use them alongside instructions where a ready-made prompt helps readers complete a task.
+
+The text inside a Prompt card keeps its line breaks and displays as plain text, not Markdown.
+
+## Using with Code Editor
+
+### Copy a prompt
+
+Add prompt text between the opening and closing tags. Without an `actions` attribute, the card shows only the copy button.
+
+```jsx
+<Prompt>
+Review this documentation for unclear instructions and suggest concise revisions.
+</Prompt>
+```
+
+<Prompt>
+
+Review this documentation for unclear instructions and suggest concise revisions.
+
+</Prompt>
+
+### Add a description
+
+Use `description` to give readers context above the prompt.
+
+```jsx
+<Prompt description="Review a draft before publishing">
+Identify missing prerequisites and ambiguous steps in this documentation draft.
+</Prompt>
+```
+
+<Prompt description="Review a draft before publishing">
+
+Identify missing prerequisites and ambiguous steps in this documentation draft.
+
+</Prompt>
+
+### Add the Open in menu
+
+Set `actions="open-in"` to add a menu for opening the prompt in an AI tool.
+
+```jsx
+<Prompt description="Improve a troubleshooting article" actions="open-in">
+Rewrite this troubleshooting article to make the symptom, cause, and resolution easy to find.
+</Prompt>
+```
+
+<Prompt description="Improve a troubleshooting article" actions="open-in">
+
+Rewrite this troubleshooting article to make the symptom, cause, and resolution easy to find.
+
+</Prompt>
+
+### Attributes
+
+<ParamField body="description" param-type="string" required="false" show-location="false">
+
+Optional text above the prompt. Supports paragraphs, bold, italic, inline code, and links.
+
+</ParamField>
+
+<ParamField body="actions" param-type="string" required="false" show-location="false">
+
+Use `copy` for the copy button alone. Any other value, such as `open-in`, adds the Open in menu. Omitting the attribute shows only the copy button.
+
+</ParamField>
+
+<ParamField body="class-name" param-type="string" required="false" show-location="false">
+
+Extra classes for the card.
+
+</ParamField>
+
+## Card behavior
+
+The copy button reads **Copy prompt** and changes to **Copied** for two seconds after copying. An empty prompt leaves the button disabled.
+
+The Open in menu lists Claude, ChatGPT, Perplexity, and Grok according to the tools enabled in [Page Actions](/ai/page-actions), in the order configured there. When Page Actions is unset, all four appear.
+
+Each tool opens in a new tab with the prompt filled in. Claude, Perplexity, and Grok accept links up to 16,000 characters; ChatGPT accepts links up to 32,000 characters. Beyond a tool's limit, the prompt is copied to the clipboard and the tool opens at its usual start page.
+
+Prompts longer than five lines initially display four lines, with **Show more** and **Show less** controls. Print and PDF output include the whole prompt but omit the buttons and the **Show more** control.

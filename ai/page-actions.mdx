@@ -46,7 +46,8 @@ Set `ai.page-actions` to include any combination of supported actions:
       "perplexity",
       "grok",
       "mcp",
-      "pdf"
+      "pdf",
+      "download-spec"
     ]
   }
 }
@@ -80,6 +81,7 @@ Page Actions currently support the following options:
 - **Open in Grok** (`grok`)
 - **Copy MCP server URL** (`mcp`)
 - **Download as PDF** (`pdf`)
+- **Download API spec** (`download-spec`)
 
 ### Copy page (`copy`)
 
@@ -114,6 +116,12 @@ Copy MCP server URL copies the MCP server endpoint for your documentation projec
 Download as PDF lets readers save the current page as a PDF file directly from the table of contents sidebar. The page is rendered with print-optimized styles and opens the browser's print dialog, where the reader can save or print the document.
 
 On the **Professional** and **Enterprise** plans, you can export the whole site as one PDF with **Export Full Site as PDF** in the dashboard under **Settings → Exports**.
+
+### Download API spec (`download-spec`)
+
+Download API spec lets readers download the OpenAPI spec behind an API page from the page actions menu. The item appears after Copy page, only on API pages included in an OpenAPI group, and is hidden in embedded docs.
+
+For an uploaded spec, the docs site serves the file under a name built from the author's uploaded file name, such as `openapi.yaml`. A spec connected by URL links to that address instead. A page with no spec behind it returns not found. The download response is marked noindex so search engines do not index it.
 
 <Callout kind="alert" collapsed="false">
   The Open in Claude, Open in ChatGPT, Open in Perplexity, and Open in Grok actions rely on public, crawlable URLs. Enable SEO for your documentation site so these external AI tools can access the Markdown content.

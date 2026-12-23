@@ -2,6 +2,46 @@
 title: Release Notes
 description: 'Changes, fixes, and improvements across versions'
 ---
+<Update label="2026-12-23" description="Inline badges, prompt cards, assistant selections, API spec downloads, search filters, and platform improvements" tags={["feature","improvement","fix"]}>
+  ## Inline Badge component
+
+  Add a small colored label to a sentence, list item, table cell, or heading. Choose its color, size, pill shape, thin border, faded state, and an icon before the words. Badges appear in the page's Markdown copy and PDF exports. See [Badge](/components/badge).
+
+  ## Prompt card
+
+  Add a prompt that readers can copy with one click. Include an optional line above it and an Open in menu for Claude, ChatGPT, Perplexity, and Grok, using the AI tools enabled in Page Actions. Long prompts start shortened, with an option to show the full text. See [Prompt](/components/prompt) and [Page Actions](/ai/page-actions).
+
+  ## Add to assistant
+
+  Readers can select text on a page and send it to the AI Assistant with the **Add to assistant** button or its keyboard shortcut. The passage appears in the message box tagged with its source page. See [AI Assistant](/ai/ai-assistant).
+
+  ## Download API spec
+
+  Enable the new **Download API spec** page action so readers can download the OpenAPI spec behind an API page. It appears after **Copy page** in the page actions menu. See [Page Actions](/ai/page-actions).
+
+  ## Search filters
+
+  Enable search filters for a site with more than one product or version. Readers can filter results from the search box, starting with the product and version of the page they are reading. See [Search configuration](/customize/site-configuration#search-configuration).
+
+  ## Keywords frontmatter
+
+  Add extra search terms to a page with `keywords` frontmatter. The keywords also appear in the page's keywords meta tag. See [Page configuration](/customize/page-configuration).
+
+  ## Improvements
+
+  - **Search ranking**: Exact heading matches rank above pages that only mention the search words. A page's boost moves it up within its group of matches.
+  - **Search snippets**: The search index now bolds matched words in results.
+  - **Placeholder texts**: The search box and Ask AI bar now show the placeholder texts set for the site.
+  - **Footer**: In the Classic template, the footer now runs under the sidebar and page content instead of only under the article.
+  - **Assistant Skills**: Readers see a single Thinking step while skills load, and skill instructions are never sent to the browser. See [Assistant Skills](/ai/assistant-skills).
+  - **Ask AI and navbar**: The Ask AI icon is now a pair of sparkles, and the Ask AI bar's shadow distinguishes it from a page of the same color. Navbar controls share one height, and the search shortcut hint no longer has a background.
+
+  ## Fixes
+
+  - **Bot protection**: Each question now carries its own captcha check, so enabling Bot protection protects the assistant immediately. See [AI Assistant](/ai/ai-assistant#bot-protection).
+  - **Search dialog**: The dialog now keeps a consistent width regardless of result length.
+</Update>
+
 <Update label="2026-12-14" description="Review and approval workflow, preview change markers, editor linting, related pages, navigation, and platform improvements" tags={["feature","improvement","fix"]}>
   ## Review and approval workflow
 

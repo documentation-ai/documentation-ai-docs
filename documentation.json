@@ -36,39 +36,93 @@
       {
         "header": "Resources",
         "items": [
-          { "label": "Documentation", "href": "getting-started/introduction" },
-          { "label": "Change Log", "href": "changelog" },
-          { "label": "Blogs", "href": "https://documentation.ai/blog" },
-          { "label": "Customers", "href": "https://documentation.ai/customers" },
-          { "label": "Agent Readiness Score", "href": "https://documentation.ai/agent-score" }
+          {
+            "label": "Documentation",
+            "href": "getting-started/introduction"
+          },
+          {
+            "label": "Change Log",
+            "href": "changelog"
+          },
+          {
+            "label": "Blogs",
+            "href": "https://documentation.ai/blog"
+          },
+          {
+            "label": "Customers",
+            "href": "https://documentation.ai/customers"
+          },
+          {
+            "label": "Agent Readiness Score",
+            "href": "https://documentation.ai/agent-score"
+          }
         ]
       },
       {
         "header": "Company",
         "items": [
-          { "label": "About", "href": "https://documentation.ai/about" },
-          { "label": "Contact", "href": "https://documentation.ai/contact" },
-          { "label": "Affiliates", "href": "https://documentation.ai/affiliates" },
-          { "label": "Open Source Program", "href": "https://documentation.ai/open-source-program" },
-          { "label": "Startup Program", "href": "https://documentation.ai/startup-program" },
-          { "label": "Privacy Policy", "href": "https://documentation.ai/legal/privacy" },
-          { "label": "Terms of Service", "href": "https://documentation.ai/legal/terms" },
-          { "label": "Security", "href": "https://documentation.ai/security" }
+          {
+            "label": "About",
+            "href": "https://documentation.ai/about"
+          },
+          {
+            "label": "Contact",
+            "href": "https://documentation.ai/contact"
+          },
+          {
+            "label": "Affiliates",
+            "href": "https://documentation.ai/affiliates"
+          },
+          {
+            "label": "Open Source Program",
+            "href": "https://documentation.ai/open-source-program"
+          },
+          {
+            "label": "Startup Program",
+            "href": "https://documentation.ai/startup-program"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "https://documentation.ai/legal/privacy"
+          },
+          {
+            "label": "Terms of Service",
+            "href": "https://documentation.ai/legal/terms"
+          },
+          {
+            "label": "Security",
+            "href": "https://documentation.ai/security"
+          }
         ]
       },
       {
         "header": "Comparisons",
         "items": [
-          { "label": "Documentation.AI vs Mintlify", "href": "https://documentation.ai/blog/mintlify-vs-documentation-ai" }
+          {
+            "label": "Documentation.AI vs Mintlify",
+            "href": "https://documentation.ai/blog/mintlify-vs-documentation-ai"
+          }
         ]
       },
       {
         "header": "Alternatives",
         "items": [
-          { "label": "Mintlify Alternatives", "href": "https://documentation.ai/blog/mintlify-alternatives" },
-          { "label": "Gitbook Alternatives", "href": "https://documentation.ai/blog/gitbook-alternatives" },
-          { "label": "Readme Alternatives", "href": "https://documentation.ai/blog/readme-alternatives" },
-          { "label": "Document360 Alternatives", "href": "https://documentation.ai/blog/document360-alternatives" }
+          {
+            "label": "Mintlify Alternatives",
+            "href": "https://documentation.ai/blog/mintlify-alternatives"
+          },
+          {
+            "label": "Gitbook Alternatives",
+            "href": "https://documentation.ai/blog/gitbook-alternatives"
+          },
+          {
+            "label": "Readme Alternatives",
+            "href": "https://documentation.ai/blog/readme-alternatives"
+          },
+          {
+            "label": "Document360 Alternatives",
+            "href": "https://documentation.ai/blog/document360-alternatives"
+          }
         ]
       }
     ],
@@ -229,6 +283,14 @@
                     "title": "Tooltip",
                     "path": "components/tooltip",
                     "icon": "message-square-text"
+                  },
+                  {
+                    "title": "Badge",
+                    "path": "components/badge"
+                  },
+                  {
+                    "title": "Prompt",
+                    "path": "components/prompt"
                   },
                   {
                     "title": "Code and Groups",

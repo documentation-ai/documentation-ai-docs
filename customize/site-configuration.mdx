@@ -1310,6 +1310,10 @@ Pages are the individual documentation files that contain your content.
   Controls the maximum width of the content area on this page. Accepted values: `"narrow"` for focused reading, `"normal"` for standard layout, `"wide"` for full-width content. Default: `"normal"`.
 </ParamField>
 
+<ParamField path="searchable" param-type="boolean" required="false" deprecated="false" show-location="true">
+  Set to `false` so your site's search box, the AI Assistant and the Reader MCP Server don't find this page. The sidebar, `sitemap.xml`, `llms.txt` and search engines still list it. Pages only, not groups. Leave it out to keep the page searchable. In the web editor, this is **Hide from the search** in **Page settings**. See [Hide from the search](/customize/page-configuration#hide-from-the-search).
+</ParamField>
+
 <ParamField path="openapi" param-type="string" required="false" deprecated="false" show-location="true">
   Connects a specific OpenAPI endpoint to this page for content injection.
   Format: `"filepath METHOD /endpoint"` (e.g., `"api-reference/openapi.yaml GET /users/{id}"`).

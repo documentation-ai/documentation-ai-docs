@@ -12,7 +12,7 @@ This is the server your **documentation team** connects to, and it uses your rol
 
 ## How edits work
 
-- Changes the agent makes to pages appear in the web editor as unpublished changes, the same as a teammate's edits.
+- Changes the agent makes to pages appear in the web editor as unpublished changes, the same as a teammate's edits. To see them on your site before you publish, open the [live preview](/write-and-publish/web-editor#live-preview).
 - Nothing goes live until the changes are published.
 - Publishing a branch includes every unpublished change on it, including your teammates' edits.
 - Media is the exception. Your media library is shared by every branch, so importing, replacing, or deleting a file takes effect right away. Replacing or deleting a file changes every page that uses it, including your live site.
@@ -162,7 +162,7 @@ Describe the task to your AI client in plain language, and it calls the tools fo
   </Step>
 
   <Step title="Review" icon="eye" title-type="p">
-    Ask the agent to summarize what changed, or review the changes in the editor's Changes panel.
+    Ask the agent to summarize what changed, or open the branch in the editor. The Changes panel shows what changed, and the [live preview](/write-and-publish/web-editor#live-preview) shows the pages as readers will see them.
   </Step>
 
   <Step title="Publish the branch" icon="upload" title-type="p">
@@ -187,7 +187,7 @@ The agent can change your live documentation, so how you ask matters as much as 
 - **Give it the facts.** The agent writes accurate docs from source material, not from guesses. Paste release notes, link a pull request or spec, or describe the behavior exactly. For screenshots, ask for an upload link, as [Add images and files](#add-images-and-files) describes.
 - **Ask for targeted edits.** Ask the agent to change the sections that need it rather than rewrite whole pages. A targeted edit touches only the text it names, so a teammate editing the same page at the same time keeps their changes.
 - **Have it check the syntax first.** Ask the agent to look up a component before it uses one, and the settings reference before it changes `documentation.json`. Documentation.AI components have their own attributes, and components from other platforms don't render.
-- **Review before you publish.** Ask for a summary of what changed and the diff of each page, or open the Changes panel in the editor. Publishing a branch includes every unpublished change on it, including your teammates' edits.
+- **Review before you publish.** Ask for a summary of what changed and the diff of each page, or open the Changes panel or the [live preview](/write-and-publish/web-editor#live-preview) in the editor. Publishing a branch includes every unpublished change on it, including your teammates' edits.
 - **Check the deployment.** After a publish, ask the agent whether the deployment finished. It tells you when the site is updated, and why the build failed if it did.
 - **Keep confirmations on.** Leave your client's approval prompts on for tools that publish, merge, delete, or overwrite content, or change who can read your site. Media, banner, and site access changes take effect without a publish step.
 

@@ -110,6 +110,8 @@ paths:
 
 The editor's endpoint list marks these endpoints with an `x-excluded` or `x-hidden` badge.
 
+Hiding an endpoint keeps it off your site, not out of the file. If you turn on [Download API spec](/ai/page-actions#download-api-spec-download-spec), readers download the spec as you uploaded it, with every endpoint in it.
+
 ## Connect a Hosted OpenAPI Spec
 
 If your OpenAPI specification is already hosted at a public URL, connect it directly without uploading or pasting a file. This is useful when your spec is generated dynamically or maintained in a separate repository.
@@ -205,6 +207,14 @@ Documentation.AI automatically generates MDX files for each endpoint:
 - **Method inclusion**: Separate pages for each HTTP method
 - **Parameter documentation**: Automatic `ParamField` generation
 - **Response examples**: Interactive response samples
+
+### Check endpoint pages before you publish
+
+Open the [live preview](/write-and-publish/web-editor#live-preview) from the editor navbar to see your endpoints in the sidebar, open their pages and send requests from the playground.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798011448652-ojrmvwrgo4q-live-preview-playground.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="The Create an order endpoint page in the live preview, with Try it beside POST /v1/orders and a 200 response in front" />
+
+The parameters, code samples and responses of a generated page are written when you publish, and a note on the page says so.
 
 ### Generated File Structure
 
@@ -522,6 +532,61 @@ Parameter badges show after **Required** and **Deprecated**.
 
 <ParamField body="position" param-type="string" required="false" deprecated="false" show-location="false" enum="before,after">
   Whether the badge sits before or after the title or name. Defaults to `after`.
+</ParamField>
+
+## Prefill from examples in the spec
+
+The Try it form opens filled with your spec's example values unless [Prefill from examples](/api-documentation-and-playground/interactive-playground-setup#prefill-from-examples) is off for the site. The `x-prefill` extension sets it from the spec instead: `false` opens a field empty, or at its schema `default` or the one value it allows (a variant's discriminator), and `true` fills it. The example still shows on the page and as the input's placeholder either way.
+
+Add `x-prefill` where it should apply. The nearest one wins over the ones around it, and all of them win over the site setting:
+
+- The spec root, for every endpoint in the file.
+
+- An operation, for every field of that endpoint.
+
+- A parameter, or its schema, for its own input.
+
+- A top-level request body field, as a schema property. Fields nested inside an object are edited as one JSON value, so they take the body's setting.
+
+```yaml
+openapi: 3.0.3
+x-prefill: false
+paths:
+  /customers/{id}:
+    get:
+      summary: Get a customer
+      x-prefill: true
+      parameters:
+        - name: id
+          in: path
+          required: true
+          example: cus_12345
+          schema:
+            type: string
+        - name: Idempotency-Key
+          in: header
+          x-prefill: false
+          example: 8a1f0c2e-5b6d-4e7f-9a0b-1c2d3e4f5a6b
+          schema:
+            type: string
+components:
+  schemas:
+    Charge:
+      type: object
+      properties:
+        customer_id:
+          type: string
+          example: cus_12345
+          x-prefill: false
+        currency:
+          type: string
+          default: usd
+```
+
+In this spec, no endpoint prefills except `GET /customers/{id}`, whose `id` fills with `cus_12345` while its `Idempotency-Key` stays empty. A request body built from `Charge` opens with `currency` set to `usd` and `customer_id` empty, with `cus_12345` shown as its placeholder.
+
+<ParamField body="x-prefill" param-type="boolean" required="false" show-location="false">
+  Whether the Try it form fills this part of the spec from its examples. Unset, the nearest enclosing `x-prefill` applies, then the site's `api.playground.prefill`, which is on by default.
 </ParamField>
 
 ## Common Patterns

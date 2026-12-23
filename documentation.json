@@ -241,6 +241,11 @@
                     "icon": "code"
                   },
                   {
+                    "title": "Prompt",
+                    "path": "components/prompt",
+                    "icon": "sparkles"
+                  },
+                  {
                     "title": "Mermaid Diagrams",
                     "path": "components/mermaid",
                     "icon": "network"

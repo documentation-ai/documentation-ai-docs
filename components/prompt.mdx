@@ -1,0 +1,34 @@
+---
+title: Prompt
+description: >-
+  Reference for the Prompt component, a card with a ready-made prompt that
+  readers copy or open in an AI tool.
+type: reference
+---
+Use `<Prompt>` to give readers a prompt they can paste into an AI assistant, such as one that sets up your SDK or reviews their code. The card shows a one-line description, the prompt and a **Copy prompt** button. With `actions="open-in"`, an **Open in** menu sends the prompt to the AI tools turned on in [Page Actions](/ai/page-actions).
+
+<Prompt description="Turns your notes into a **getting started** page." actions="open-in">
+  You are a technical writer. Turn the notes I paste below into a getting started page.
+
+  Write in second person, with active verbs, and put every command in a code block.
+</Prompt>
+
+In the web editor, type `/prompt`, write the description on the first line and the prompt below it. The settings icon on the card turns on **Open in AI Tools**.
+
+```mdx
+<Prompt description="Sets up the SDK in **your** project." actions="open-in">
+  Install `@acme/sdk`, then add your API key to `.env`.
+</Prompt>
+```
+
+In MDX a brace starts code, so write `\{` to show a brace in the prompt. Inside backticks, braces need no backslash. Tags such as `<instructions>` stay in the prompt as written.
+
+## Props
+
+<ParamField path="description" param-type="string" required="false" deprecated="false" show-location="true">
+  One line above the prompt. Bold, italic, inline code and links render.
+</ParamField>
+
+<ParamField path="actions" param-type="string" required="false" deprecated="false" show-location="true">
+  `open-in` adds the **Open in** menu next to **Copy prompt**.
+</ParamField>

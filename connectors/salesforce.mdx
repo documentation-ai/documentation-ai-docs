@@ -12,6 +12,7 @@ Connect a Salesforce org to give the AI agent live context from your support cas
 
   - You need the **Admin** role on the documentation to connect Salesforce, disconnect it, or turn the connector on or off.
   - You need a Salesforce user in the org you want to connect, with read access to cases and Knowledge. The agent can read whatever that user can see, so a read-only integration user is a good choice.
+  - Unless you are a Salesforce administrator, your Salesforce administrator has to install the Documentation.AI app in your org first. See [Let users who are not administrators connect](#let-users-who-are-not-administrators-connect).
   - Your organization can connect one Salesforce org.
 </Callout>
 
@@ -42,6 +43,26 @@ Connect a Salesforce org to give the AI agent live context from your support cas
 </Steps>
 
 The connection belongs to your organization. To use Salesforce in another documentation project, open that project, go to **Agent Settings**, and turn on the Salesforce switch.
+
+### Let users who are not administrators connect
+
+Salesforce blocks new users from signing in to an app that is not installed in their org. Users with the standard **System Administrator** profile, or with the **Approve Uninstalled Connected Apps** permission, can connect without installing it.
+
+To let another user connect, such as a read-only integration user:
+
+<Steps>
+  <Step title="Connect once as an administrator" icon="plug" title-type="p">
+    Follow the steps above with an administrator's Salesforce user, so that Documentation.AI appears in your org's list of apps.
+  </Step>
+
+  <Step title="Install the app in Salesforce" icon="download" title-type="p">
+    In Salesforce **Setup**, open **Connected Apps OAuth Usage**. Find **Documentation.AI**, click **Install**, then click **Install** again to confirm.
+  </Step>
+
+  <Step title="Connect as the other user" icon="user" title-type="p">
+    Disconnect Salesforce in Documentation.AI, then click **Connect** and sign in to Salesforce as that user.
+  </Step>
+</Steps>
 
 ### How to use Salesforce in the editor
 
@@ -143,6 +164,7 @@ The agent reads Salesforce through these tools. It picks the tools that fit your
 ## If Salesforce fails
 
 - **"Could not complete the connection"** or **"Failed to complete the connection"**: Click **Connect** on the Salesforce card again.
+- **Salesforce says the app must be installed in your org, or that it is blocked**: Ask your Salesforce administrator to [install the app](#let-users-who-are-not-administrators-connect), then connect again.
 - **"Connection could not be verified"**: Start again from the Salesforce card in **Agent Settings**, in the same browser tab.
 - **"connection expired"** in the Manage dialog: Click **Reconnect Salesforce** and approve access again.
 - **The agent says "No Salesforce org is connected to this organization"**: The agent shows this message whenever Salesforce is off for this documentation project, even if your organization is connected. Open **Agent Settings** in this project. If the Salesforce card shows **Connect**, connect Salesforce. If it shows a switch, turn it on. In an automation, also check that Salesforce is selected under **Connectors** in the automation form.

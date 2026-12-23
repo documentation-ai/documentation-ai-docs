@@ -32,6 +32,7 @@ A few terms appear throughout the editor and branch menu.
 - **Live branch**: The branch currently used for your live site. The dashboard labels this branch **Live**.
 - **Deployment branch**: The branch that deploys your site. In most workflows, this is the same branch labeled **Live** in the editor.
 - **Preview site**: A separate preview version of a non-live branch with its own preview URL.
+- **Live preview**: Your site with the branch's unpublished changes in it, opened from the editor. See [Live preview or preview site](#live-preview-or-preview-site).
 - **Unsaved changes**: Local edits in your current browser that you have not saved or published yet.
 - **Pull request**: A request to merge one branch into the deployment branch through your Git workflow.
 
@@ -45,7 +46,7 @@ Branch names may be normalized into a valid Git branch format. If you enter a na
 
 Unsaved changes behave differently from saved branch content. Local edits stay only in your current browser until you save, publish, merge, or clear them.
 
-Use the **Changes** view to review both types of work: saved branch changes (if any) to check all the changes saved to that branch, while unsaved changes let you inspect local unpublished edits before you save, merge, or publish.
+To see a page as readers will before you save, open the [live preview](/write-and-publish/web-editor#live-preview). Use the **Changes** view to review both types of work: saved branch changes (if any) to check all the changes saved to that branch, while unsaved changes let you inspect local unpublished edits before you save, merge, or publish.
 
 <Callout kind="tip" collapsed="false">
   Use branches for any change that needs review, coordination, or a preview link. Stay on the Live branch for small, urgent edits that should go live immediately.
@@ -129,6 +130,18 @@ Preview sites are available on every plan.
 <Callout kind="info" collapsed="false">
   If your plan does not include preview sites, the dashboard shows an upgrade prompt instead of a working preview flow.
 </Callout>
+
+### Live preview or preview site
+
+Both show your site before readers see the changes. Use the [live preview](/write-and-publish/web-editor#live-preview) while you write, and a preview site to share or approve finished work.
+
+| | Live preview | Preview site |
+| --- | --- | --- |
+| **Shows** | Unpublished changes, as they're typed | The branch as it was last saved |
+| **Opens from** | **Live preview** in the editor navbar | The branch's **Preview** link |
+| **Works on** | Any branch, Live included | Branches other than Live |
+| **Who can open it** | People with access to the documentation in the dashboard | Reviewers with the link |
+| **Ready** | At once | After the preview is built |
 
 ### View changes on a preview
 

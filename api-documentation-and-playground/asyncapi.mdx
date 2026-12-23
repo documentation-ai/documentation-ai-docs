@@ -155,6 +155,7 @@ If the connection fails, the log says so: "Could not connect to wss://… The ad
 ## Limits
 
 - AsyncAPI 3.0 only.
+- The [live preview](/write-and-publish/web-editor#live-preview) shows each channel's page, but its parameters, authentication and messages are written when you publish.
 - Try it works for `ws` and `wss` servers. Channels on other protocols, such as Kafka, MQTT or AMQP, get pages without Try it.
 - A channel can't be connected to a page you wrote yourself, as OpenAPI's page-level `openapi` does.
 - An invalid spec, or a hosted spec that can't be fetched, fails the deployment with the spec's name in the message. A spec file missing from the repository is skipped with a warning, as for OpenAPI.

@@ -343,6 +343,11 @@
                 "icon": "spell-check"
               },
               {
+                "title": "Broken Link Check",
+                "path": "write-and-publish/broken-link-check",
+                "icon": "link"
+              },
+              {
                 "title": "Media Library",
                 "path": "write-and-publish/media-library",
                 "icon": "images"

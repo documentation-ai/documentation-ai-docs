@@ -119,7 +119,7 @@ To disconnect Google Drive from your organization:
 
 ## What the agent can read
 
-The agent reads the picked files through these tools. It chooses the tools that fit your prompt, and every search covers the picked files only.
+The agent reads the picked files through these tools. It chooses the tools that fit your prompt, and every tool answers with picked files only: a search drops any other file the Google account can see, and reading a file that was not picked fails with a "not picked" error. Removing a file from the list stops the agent at once; Google keeps its own record of the files you opened with Documentation.AI until you revoke the app under your Google account's connections.
 
 | Tool | What it does |
 | --- | --- |

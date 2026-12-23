@@ -231,6 +231,11 @@
                     "icon": "message-square-text"
                   },
                   {
+                    "title": "Badge",
+                    "path": "components/badge",
+                    "icon": "tag"
+                  },
+                  {
                     "title": "Code and Groups",
                     "path": "components/code-blocks-and-groups",
                     "icon": "code"

@@ -1,0 +1,42 @@
+---
+title: Badge
+description: >-
+  Reference for the Badge component, a small coloured label such as Beta or
+  Deprecated that sits inside a line of text.
+type: reference
+---
+Use `<Badge>` to mark something as **Beta**, **New** or **Deprecated** without leaving the sentence. It works in paragraphs, list items, headings and table cells, and scales with the text around it. For example, event filters are <Badge color="orange">Beta</Badge>.
+
+In the web editor, type `/` and pick **Badge**, then type its words. The pencil after the badge opens **Badge Properties**.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797830396435-k1guruqnmct-docs-badge-properties-framed.png?fm=auto&auto=compress%2Cformat" width="1260" height="1146" alt="Badge Properties open under an orange Beta badge, with colour swatches, size, shape, stroke, disabled and icon" caption="Badge Properties in the web editor." style="width: 630px; height: auto; margin: 0 auto;" />
+
+```mdx
+Event filters are <Badge color="orange">Beta</Badge>.
+```
+
+## Props
+
+<ParamField path="color" param-type="string" required="false" deprecated="false">
+  `grey` (default), `blue`, `green`, `orange`, `yellow`, `red`, `purple`, `white`, `surface`, `white-destructive`, `surface-destructive`, or a hex value such as `#7c3aed`.
+</ParamField>
+
+<ParamField path="size" param-type="string" required="false" deprecated="false">
+  `xs`, `sm`, `md` (default) or `lg`.
+</ParamField>
+
+<ParamField path="shape" param-type="string" required="false" deprecated="false">
+  `rounded` (default) or `pill`.
+</ParamField>
+
+<ParamField path="stroke" param-type="string" required="false" deprecated="false">
+  `"true"` adds a thin border.
+</ParamField>
+
+<ParamField path="disabled" param-type="string" required="false" deprecated="false">
+  `"true"` draws the badge faded.
+</ParamField>
+
+<ParamField path="icon" param-type="string" required="false" deprecated="false">
+  An [icon](/components/icon) shown before the words.
+</ParamField>

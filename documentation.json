@@ -671,6 +671,26 @@
                     "icon": "headset"
                   },
                   {
+                    "title": "Zendesk",
+                    "path": "connectors/zendesk",
+                    "icon": "life-buoy"
+                  },
+                  {
+                    "title": "Google Drive",
+                    "path": "connectors/google-drive",
+                    "icon": "hard-drive"
+                  },
+                  {
+                    "title": "Salesforce",
+                    "path": "connectors/salesforce",
+                    "icon": "cloud"
+                  },
+                  {
+                    "title": "Figma",
+                    "path": "connectors/figma",
+                    "icon": "figma"
+                  },
+                  {
                     "title": "User & Agent Feedback",
                     "path": "connectors/user-feedback",
                     "icon": "message-square-heart"

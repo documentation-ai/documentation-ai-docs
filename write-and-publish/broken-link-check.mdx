@@ -8,7 +8,7 @@ The Broken Link Check finds links to pages, headings and sites that do not exist
 <Callout kind="info" collapsed="false">
   **Before you begin**
 
-  - The Broken Link Check is available on the Starter plan and higher.
+  - The Broken Link Check is available on the Standard plan and higher.
   - You must be an Admin of the project to turn the Broken Link Check on or change what a broken link does. Editors and Admins can check links in the editor.
   - Each check uses credits: 1 credit for every 100 pages it checks, plus 1 for every 25 external links, and at least 1. A check that finds nothing to check uses none, and neither does checking the links to pages you deleted or renamed. See [AI credits](/ai/ai-credits).
 </Callout>
@@ -101,7 +101,7 @@ A push to your repository on GitHub or GitLab deploys the same way, and its depl
 The Broken Link Check never stops a deployment because of its own trouble. The deployment goes ahead, and its Broken Link Check line says why the check did not run:
 
 - **"Broken Link Check skipped: every page was redeployed"**: a deployment that redeploys every page is not checked. The next deployment that changes pages is.
-- **"Broken Link Check skipped: the Broken Link Check is available on the Starter plan and higher"**: upgrade the organization's plan.
+- **"Broken Link Check skipped: the Broken Link Check is available on the Standard plan and higher"**: upgrade the organization's plan.
 - **"Broken Link Check skipped: this organization has no credits left"**: add credits. See [AI credits](/ai/ai-credits).
 - **"Broken Link Check could not run"**, followed by the reason: fix what the reason names, such as a branch with no `documentation.json`.
 

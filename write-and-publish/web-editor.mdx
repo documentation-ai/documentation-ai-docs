@@ -18,13 +18,15 @@ The web editor gives you:
 
 - Easy access to Documentation.AI components through slash commands
 
+- A [live preview](#live-preview) of your site, with your unpublished changes in it
+
 Use the web editor when:
 
 - You want to write or update docs without touching Git or your local environment.
 
 - Multiple teammates (product, engineering, support) contribute to documentation.
 
-- You prefer a visual authoring experience with live preview.
+- You prefer a visual authoring experience with a [live preview](#live-preview).
 
 - You are iterating on content structure and layout directly in the browser.
 
@@ -394,6 +396,42 @@ From the unsaved changes review flow, you can revert a single page or revert all
 
 <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1779782027671-i7cizikd7ko-saved-unsved.png?fm=auto&auto=compress%2Cformat" width="2196" height="1245" alt="" />
 
+## Live preview
+
+Live preview shows your site as readers will see it, with every unpublished change on your branch, before you publish. It updates as you and your teammates type.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798011394887-zmgylaf7sap-live-preview.gif?fm=auto&auto=compress%2Cformat" width="1296" height="828" alt="The live preview opens from the editor's navbar and shows the site. A teammate types in their editor and the words appear on the site. The reader follows a link to Quickstart, switches the site to dark, and exits to the same page in the editor." />
+
+### Open the live preview
+
+1. In the editor navbar, click **Live preview**, the play icon beside **Changes**. The page you were editing opens as it will look on your site.
+2. Look around. Links, tabs and the sidebar work as they do for readers.
+3. Click **Exit preview** to go back to the editor. It opens on the last page you viewed that has a file in your project. Generated API pages don't have one.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798011398496-j8pz69c114-live-preview-open.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="The editor navbar with the pointer on the Live preview button, a play icon between Changes and Publish" />
+
+The preview has its own address. It stays open when you refresh the page, and a teammate with access to the documentation can open the same address to see the same page.
+
+### What you can check
+
+- **Changes as they're typed**: edits from anyone on the branch show in the preview without a refresh.
+- **Every page**: follow links and open pages from the sidebar, including API pages. You can send requests from the API playground.
+- **Light and dark**: use your site's theme switch.
+- **Changes from the agent**: **AI Agent** opens the agent beside the preview, so you can ask for a change without leaving it.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798011401773-ttfyb5ocwjl-live-preview-editing.png?fm=auto&auto=compress%2Cformat" width="2400" height="1516" alt="The live preview of a Webhooks page. A teammate's editor in front of it shows the same sentence being typed." />
+
+### What the preview leaves out
+
+- Search, the AI Assistant, page feedback and related pages are off, and views in the preview don't count in your analytics.
+- On API pages generated from a spec, the parameters, code samples and responses are written when you publish. A note on the page says so.
+- Endpoint badges from `x-badges` don't show, and neither do pages from a spec that refers to other files.
+- Changes to a snippet or a stylesheet appear while you type only if that file is open in your own editor. Otherwise, reload the browser page to see them.
+
+<Callout kind="info" collapsed="false">
+  Live preview opens in the dashboard, so it's for your team. To show a draft to someone else, save it on a branch and send its [preview site](/write-and-publish/branches-and-previews#preview-sites).
+</Callout>
+
 ## Publishing workflow
 
 The web editor separates editing from publishing so you can work safely before sending changes live.
@@ -404,6 +442,8 @@ A typical loop:
    Open a page in the web editor, make changes in visual or markdown mode, and ensure the structure looks correct.
 
 2. **Review in the editor**
+
+   - Open the [live preview](#live-preview) to see the page as readers will.
 
    - Scan headings and navigation.
 
@@ -465,7 +505,7 @@ From Site Config you can manage:
 
 AI Assistant settings are in the dashboard under **Settings** → **AI Assistant**, not in Site Config ([learn more](/ai/ai-assistant#customization)).
 
-Changes you make in Site Config appear in the **Changes** panel just like content edits, and they are deployed when you click **Publish**. For the full configuration reference, see [site configuration](/customize/site-configuration).
+Changes you make in Site Config appear in the **Changes** panel and in the [live preview](#live-preview) just like content edits, and they are deployed when you click **Publish**. For the full configuration reference, see [site configuration](/customize/site-configuration).
 
 ## Unpublish your documentation
 

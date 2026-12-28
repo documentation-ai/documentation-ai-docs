@@ -31,6 +31,8 @@ The Broken Link Check finds links to pages, headings and sites that do not exist
 
     - **Show a warning**: the deployment goes ahead, and the broken links are listed on the deployment.
     - **Block the deployment**: a deployment to the live site stops until the broken links are fixed. Preview deployments only show a warning.
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798462099052-siljwjqmdn-broken-link-check-setting.png?fm=auto&auto=compress%2Cformat" width="2152" height="590" alt="The Broken Link Check section of the Publishing settings, turned on, with Block the deployment chosen" caption="The Broken Link Check in Settings, set to Block the deployment." style="width: 1076px; height: auto; margin: 0 auto;" />
   </Step>
 </Steps>
 
@@ -47,6 +49,8 @@ The Broken Link Check finds links to pages, headings and sites that do not exist
 
   <Step title="Read what it found" icon="list" title-type="p">
     The panel lists each page with its number of broken links. Open a page to see its broken links, each with a sentence that says what is wrong. Click a broken link to open its page at that line. A broken link in `documentation.json` opens **Site Config**.
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798462095437-h8btxcd4p1-broken-link-check-panel.png?fm=auto&auto=compress%2Cformat" width="872" height="856" alt="The Broken Link Check panel listing three broken links under one page, with Rerun, Fix with AI and Copy for AI above the list" caption="The Broken Link Check panel with a page open." style="width: 436px; height: auto; margin: 0 auto;" />
   </Step>
 
   <Step title="Check again" icon="refresh-cw" title-type="p">
@@ -63,14 +67,16 @@ When the panel lists broken links, two buttons appear next to **Rerun**:
 - **Fix with AI** puts a request in the [AI Agent](/ai/ai-documentation-agent)'s chat box. Send it, and the AI Agent reads the broken links and fixes them page by page. For a large check, it plans the fix first.
 - **Copy for AI** copies the same request with every broken link listed under its page, so you can remove the ones to leave, or add instructions, before you paste it into the AI Agent or another AI tool.
 
-You can also ask the AI Agent to check your links. It checks your changes unless you ask for the full site.
+While the Broken Link Check is turned on in **Settings** → **Publishing**, you can also ask the AI Agent to check your links. It checks your changes unless you ask for the full site.
 
 ### What happens when you publish
 
 The Broken Link Check never holds a save or a publish back: your changes are always saved. The deployment that a save starts checks the links in the pages it changed, the links to their headings, and the links to pages it deleted or renamed, after [Linting](/write-and-publish/linting).
 
-- With **Show a warning**, the deployment goes ahead. When it finds broken links, a **Documentation published with broken links** message appears.
+- With **Show a warning**, the deployment goes ahead. When it finds broken links, a **Documentation published with broken links** message appears, and its **View details** opens **Activity**.
 - With **Block the deployment**, a broken link stops a deployment to the live site, and the live site keeps its previous version. **Deployment failed** appears, and the editor opens the Broken Link Check panel on the broken links under **Deployment blocked**, with the note **Your changes are saved. Fix these broken links before they go live.**
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798462091647-sfmmbrpiqkp-broken-link-check-deployment-blocked.png?fm=auto&auto=compress%2Cformat" width="872" height="680" alt="The Broken Link Check panel under Deployment blocked, listing the page with the broken link" caption="The panel after Block the deployment stopped a deployment." style="width: 436px; height: auto; margin: 0 auto;" />
 
 ### How to see what the Broken Link Check found
 

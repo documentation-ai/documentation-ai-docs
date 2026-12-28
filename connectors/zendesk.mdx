@@ -1,0 +1,167 @@
+---
+title: Zendesk Connector
+description: >-
+  Connect Zendesk so the AI agent can read your support tickets, ticket
+  conversations, and Help Center articles while it writes or updates
+  documentation in the editor and in automations.
+---
+Connect a Zendesk account to give the AI agent live context from your support tickets and Help Center. The agent uses them to find the questions customers ask that your docs miss. It reads Zendesk only when a prompt needs it, and it never changes anything in Zendesk.
+
+<Callout kind="info" collapsed="false">
+  **Before you begin**
+
+  - You need the **Admin** role on the documentation to connect Zendesk, disconnect it, or turn the connector on or off.
+  - You need a Zendesk agent or admin account in the Zendesk account you want to connect. The agent can read whatever that account can see, including internal notes and restricted Help Center articles.
+  - Your organization can connect one Zendesk account.
+</Callout>
+
+## Web editor
+
+### How to connect Zendesk
+
+<Steps>
+  <Step title="Open Agent Settings" icon="bot" title-type="p">
+    In the dashboard sidebar, under **AI**, click **Agent Settings**. The **Connectors** section lists the tools the agent can pull context from.
+
+    If you are in the editor, you can click **Connectors** below the chat input instead. It opens the same list.
+  </Step>
+
+  <Step title="Click Connect on the Zendesk card" icon="plug" title-type="p">
+    Zendesk opens in the same tab. Sign in if Zendesk asks you to.
+  </Step>
+
+  <Step title="Approve access in Zendesk" icon="lock" title-type="p">
+    Zendesk lists the read-only permissions the app needs: tickets, Help Center content, users, and organizations. Click **Allow**.
+
+    Zendesk sends you back to the page you started from, and "Connected successfully" appears.
+  </Step>
+
+  <Step title="Check that the connector is on" icon="toggle-right" title-type="p">
+    The Zendesk card now shows **Manage** and a switch that is on. Zendesk is now on for the documentation project you have open.
+  </Step>
+</Steps>
+
+The connection belongs to your organization. To use Zendesk in another documentation project, open that project, go to **Agent Settings**, and turn on the Zendesk switch.
+
+### How to use Zendesk in the editor
+
+<Steps>
+  <Step title="Check that Zendesk is on" icon="layers" title-type="p">
+    In the editor chat, look at the **Connectors** button below the chat input. The Zendesk icon appears there when the connector is on for this documentation project.
+  </Step>
+
+  <Step title="Ask for Zendesk context in your prompt" icon="message-square" title-type="p">
+    Name Zendesk and what to look for, such as a topic, a tag, a ticket status, or a time range. See [Example prompts](#example-prompts).
+
+    The agent reads the tickets, ticket conversations, or articles it needs, then answers or edits your pages.
+  </Step>
+</Steps>
+
+## Code editor (Git)
+
+### How to use Zendesk in an automation
+
+Automations run the agent in the background and commit their changes to your Git repository. They use the connectors that are on for the documentation project.
+
+<Steps>
+  <Step title="Open the automation form" icon="zap" title-type="p">
+    In the dashboard sidebar, under **AI**, click **Automations**. Click **Create automation**, or open an existing automation and click **Edit**.
+  </Step>
+
+  <Step title="Keep Zendesk selected" icon="list-checks" title-type="p">
+    Open **Connectors** in the form. Zendesk is selected by default. Clear its checkbox if you want this automation to run without Zendesk.
+  </Step>
+
+  <Step title="Tell the automation what to read from Zendesk" icon="text" title-type="p">
+    In **Prompt**, say what to read and what to update, for example: "Read the Zendesk tickets solved this week, find the questions our docs do not answer, and add them to the FAQ."
+  </Step>
+</Steps>
+
+For triggers, schedules, and run history, see [Automations](/ai/automations).
+
+## Turn off or disconnect Zendesk
+
+To stop one documentation project from using Zendesk, turn off the switch on the Zendesk card in **Agent Settings**. "Zendesk connector disabled" appears. Other documentation projects keep using Zendesk.
+
+<Callout kind="danger" collapsed="false">
+  Disconnecting removes Zendesk from every documentation project in your organization, including the automations that use it.
+</Callout>
+
+To disconnect Zendesk from your organization:
+
+<Steps>
+  <Step title="Open Manage" icon="settings" title-type="p">
+    On the Zendesk card, click **Manage**.
+  </Step>
+
+  <Step title="Disconnect" icon="trash-2" title-type="p">
+    Click the trash icon next to your account, then click **Disconnect** to confirm. "Zendesk disconnected" appears.
+  </Step>
+</Steps>
+
+## What the agent can read
+
+The agent reads Zendesk through these tools. It picks the tools that fit your prompt.
+
+| Tool | What it does |
+| --- | --- |
+| `searchTickets` | Searches tickets with Zendesk search syntax: free text, status, tags, subject, priority, and dates. |
+| `getTicket` | Reads one ticket: subject, description, status, priority, type, tags, and custom fields. |
+| `getTicketComments` | Reads a ticket's full conversation: public replies and internal notes, oldest first. |
+| `listTags` | Lists the most used ticket tags from the last 60 days. |
+| `searchArticles` | Searches Help Center articles by keyword, section, category, label, locale, or last update. |
+| `listArticles` | Lists Help Center articles, optionally by label. |
+| `getArticle` | Reads one Help Center article in full. |
+| `listSections` | Lists Help Center sections, which show how the Help Center is organized. |
+| `listCategories` | Lists Help Center categories, the top level of the Help Center. |
+
+## Example prompts
+
+- *Search Zendesk tickets from the last 30 days about SSO and list the questions our docs do not answer.*
+- *Read the solved Zendesk tickets tagged webhooks and add a troubleshooting section to the webhooks guide.*
+- *Compare our Zendesk Help Center articles with our docs and list topics that only the Help Center covers.*
+- *Read the open urgent Zendesk tickets about billing and update the billing FAQ with the fixes the team gave.*
+
+## Common questions
+
+<ExpandableGroup>
+  <Expandable title="Does the agent change anything in Zendesk?" default-open="false">
+    No. The app asks Zendesk for read-only permissions, and the agent has no tools that reply to, update, or solve tickets, or edit articles.
+  </Expandable>
+
+  <Expandable title="Can teammates see Zendesk content they cannot open in Zendesk?" default-open="false">
+    Yes. Anyone who can use the agent in a documentation project where Zendesk is on can ask about the connected account's tickets, internal notes, and articles. Customer details can appear in the agent's answers, so review drafts before you publish them.
+  </Expandable>
+
+  <Expandable title="Can I connect a different Zendesk account?" default-open="false">
+    Your organization has one Zendesk connection. To switch, disconnect Zendesk, then connect again and sign in to the other account.
+  </Expandable>
+
+  <Expandable title="Can the agent see draft or restricted Help Center articles?" default-open="false">
+    It sees what the connected Zendesk account can see. Drafts and articles limited to a user segment can appear in its results, so the agent checks an article's draft flag and audience before it calls the article public.
+  </Expandable>
+</ExpandableGroup>
+
+## If Zendesk fails
+
+- **"Could not complete the connection"** or **"Failed to complete the connection"**: Click **Connect** on the Zendesk card again.
+- **"Connection could not be verified"**: Start again from the Zendesk card in **Agent Settings**, in the same browser tab.
+- **"connection expired"** in the Manage dialog: Click **Reconnect Zendesk** and approve access again.
+- **The agent says "No Zendesk account is connected to this organization"**: The agent shows this message whenever Zendesk is off for this documentation project, even if your organization is connected. Open **Agent Settings** in this project. If the Zendesk card shows **Connect**, connect Zendesk. If it shows a switch, turn it on. In an automation, also check that Zendesk is selected under **Connectors** in the automation form.
+- **The agent says a search returned nothing**: Zendesk ticket search stops at 1,000 results and matches whole words. Ask for a narrower topic, a tag, or a shorter time range.
+
+## Related
+
+<Columns cols="3">
+  <Card title="AI Documentation Agent" href="/ai/ai-documentation-agent" icon="bot" horizontal="false">
+    Ask the agent to write and update pages.
+  </Card>
+
+  <Card title="Automations" href="/ai/automations" icon="zap" horizontal="false">
+    Run the agent on a schedule or on merge.
+  </Card>
+
+  <Card title="Connectors overview" href="/connectors/overview" icon="info" horizontal="false">
+    See every tool the agent can read from.
+  </Card>
+</Columns>

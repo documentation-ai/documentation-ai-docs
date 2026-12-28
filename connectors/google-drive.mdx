@@ -1,0 +1,196 @@
+---
+title: Google Drive Connector
+description: >-
+  Connect Google Drive and pick the Google Docs, Sheets, Slides, and uploaded
+  files the AI agent may read while it writes or updates documentation in the
+  editor and in automations.
+---
+Connect a Google Drive account and pick the specs, briefs, release plans, and meeting notes the AI agent may read. Google Drive shares only the files you pick, nothing else in the Drive. The agent reads a file only when a prompt needs it, and it never changes anything in Google Drive.
+
+<Callout kind="info" collapsed="false">
+  **Before you begin**
+
+  - You need the **Admin** role on the documentation to connect Google Drive, disconnect it, or turn the connector on or off.
+  - You need a Google account with access to the files you want the agent to read. The agent reads only the files you pick from that account.
+  - Your organization can connect one Google Drive account. The picked files belong to each documentation project: pick them in every project that needs them, up to 25 files per project.
+</Callout>
+
+## Web editor
+
+### How to connect Google Drive
+
+<Steps>
+  <Step title="Open Agent Settings" icon="bot" title-type="p">
+    In the dashboard sidebar, under **AI**, click **Agent Settings**. The **Connectors** section lists the tools the agent can pull context from.
+
+    If you are in the editor, you can click **Connectors** below the chat input instead. It opens the same list.
+  </Step>
+
+  <Step title="Click Connect on the Google Drive card" icon="plug" title-type="p">
+    Google Drive opens in the same tab. Sign in if Google Drive asks you to.
+  </Step>
+
+  <Step title="Choose your Google account and approve access" icon="lock" title-type="p">
+    Choose the Google account to connect. Google asks for one permission: to see, edit, create, and delete only the specific Google Drive files you use with the app. The agent uses it to read the files you pick. Click **Continue**.
+
+    Google Drive sends you back to the page you started from, and "Connected successfully" appears.
+  </Step>
+
+  <Step title="Check that the connector is on" icon="toggle-right" title-type="p">
+    The Google Drive card now shows **Manage** and a switch that is on. Google Drive is now on for the documentation project you have open.
+  </Step>
+</Steps>
+
+The connection belongs to your organization. To use Google Drive in another documentation project, open that project, go to **Agent Settings**, turn on the Google Drive switch, and pick that project's files.
+
+### How to pick the files the agent can read
+
+<Steps>
+  <Step title="Open Manage" icon="settings" title-type="p">
+    On the Google Drive card, click **Manage**. The dialog shows the connected account and **Files the agent can read**.
+  </Step>
+
+  <Step title="Click Pick files" icon="file-plus" title-type="p">
+    Google's file picker opens with the files of the connected Google account. If your browser blocks third-party cookies, the picker opens in a separate window instead.
+  </Step>
+
+  <Step title="Choose the files and click Select" icon="check" title-type="p">
+    Click a file, or hold Ctrl (Cmd on a Mac) to choose several, then click **Select**. "Added 2 Google Drive files" appears and the files are listed under **Files the agent can read**. Open the picker again whenever you want to add more.
+  </Step>
+</Steps>
+
+Pick files, not folders: a picked folder would share the folder itself, not what is inside it, and the agent never follows a folder to new files. To take a file away from the agent, click the trash icon next to it in the list. The file stays in Google Drive.
+
+### How to use Google Drive in the editor
+
+<Steps>
+  <Step title="Check that Google Drive is on" icon="layers" title-type="p">
+    In the editor chat, look at the **Connectors** button below the chat input. The Google Drive icon appears there when the connector is on for this documentation project.
+  </Step>
+
+  <Step title="Ask for Google Drive context in your prompt" icon="message-square" title-type="p">
+    Name a picked file, paste its Google Docs, Sheets, Slides, or Drive link, or name Google Drive and a phrase inside one of the picked files. See [Example prompts](#example-prompts).
+
+    The agent knows the names of the picked files, reads the ones it needs, then answers or edits your pages.
+  </Step>
+</Steps>
+
+## Code editor (Git)
+
+### How to use Google Drive in an automation
+
+Automations run the agent in the background and commit their changes to your Git repository. They use the connectors that are on for the documentation project.
+
+<Steps>
+  <Step title="Open the automation form" icon="zap" title-type="p">
+    In the dashboard sidebar, under **AI**, click **Automations**. Click **Create automation**, or open an existing automation and click **Edit**.
+  </Step>
+
+  <Step title="Keep Google Drive selected" icon="list-checks" title-type="p">
+    Open **Connectors** in the form. Google Drive is selected by default. Clear its checkbox if you want this automation to run without Google Drive.
+  </Step>
+
+  <Step title="Tell the automation what to read from Google Drive" icon="text" title-type="p">
+    In **Prompt**, say what to read and what to update, for example: "Read the release plan picked from Google Drive and update the changelog with the features marked shipped." Pick the file for the documentation project first.
+  </Step>
+</Steps>
+
+For triggers, schedules, and run history, see [Automations](/ai/automations).
+
+## Turn off or disconnect Google Drive
+
+To stop one documentation project from using Google Drive, turn off the switch on the Google Drive card in **Agent Settings**. "Google Drive connector disabled" appears. Other documentation projects keep using Google Drive.
+
+<Callout kind="danger" collapsed="false">
+  Disconnecting removes Google Drive from every documentation project in your organization, including the automations that use it.
+</Callout>
+
+To disconnect Google Drive from your organization:
+
+<Steps>
+  <Step title="Open Manage" icon="settings" title-type="p">
+    On the Google Drive card, click **Manage**.
+  </Step>
+
+  <Step title="Disconnect" icon="trash-2" title-type="p">
+    Click the trash icon next to your account, then click **Disconnect** to confirm. "Google Drive disconnected" appears.
+  </Step>
+</Steps>
+
+## What the agent can read
+
+The agent reads the picked files through these tools. It chooses the tools that fit your prompt, and every tool answers with picked files only: a search drops any other file the Google account can see, and reading a file that was not picked fails with a "not picked" error. Removing a file from the list stops the agent at once; Google keeps its own record of the files you opened with Documentation.AI until you revoke the app under your Google account's connections.
+
+| Tool | What it does |
+| --- | --- |
+| `searchFiles` | Searches the picked files by name, type, or date, with Drive query syntax. |
+| `searchContent` | Searches the text inside the picked files, for a feature name, error message, or phrase. |
+| `listFolderContents` | Lists the picked files inside a folder. |
+| `getFileMetadata` | Reads a file's name, type, size, owners, last modified date, folders, and link. |
+| `readFile` | Reads a file as text: Google Docs as Markdown, Sheets as CSV, Slides as plain text, and uploaded Word, Excel, and text files. PDFs, PowerPoint files, and images return their name and link. |
+| `listComments` | Lists a file's comments, the text they refer to, replies, and whether each is resolved. |
+| `getAbout` | Reads which Google account the connection belongs to. |
+
+## Example prompts
+
+- *Read the launch plan picked from Google Drive and write a guide for the feature it describes.*
+- *Read this spec and write a guide for the feature it describes: https://docs.google.com/document/d/...*
+- *Turn the onboarding brief from Google Drive into a getting-started page.*
+- *Read the open comments on the API design doc in Google Drive and list the questions our docs should answer.*
+- *Compare the pricing sheet in Google Drive with the pricing page and list every difference.*
+
+## Common questions
+
+<ExpandableGroup>
+  <Expandable title="Does the agent change anything in Google Drive?" default-open="false">
+    No. The agent has no tools that create, edit, move, or delete files, and it does not change comments.
+  </Expandable>
+
+  <Expandable title="Can teammates see Google Drive content they cannot open in Google Drive?" default-open="false">
+    Yes. Anyone who can use the agent in a documentation project where Google Drive is on can ask about any file picked for that project. Pick only files that suit everyone who uses the agent there.
+  </Expandable>
+
+  <Expandable title="Why does the agent not see a file that is in my Drive?" default-open="false">
+    Google Drive shares only the files you pick. Open **Manage** on the Google Drive card, click **Pick files**, and pick the file for this documentation project. The agent cannot follow a folder or find new files on its own.
+  </Expandable>
+
+  <Expandable title="Can I pick a folder?" default-open="false">
+    No. Picking a folder would share the folder itself, not the files inside it. Pick the files, up to 25 per documentation project.
+  </Expandable>
+
+  <Expandable title="Can I connect a different Google Drive account?" default-open="false">
+    Your organization has one Google Drive connection. To switch, disconnect Google Drive, then connect again and sign in to the other account.
+  </Expandable>
+
+  <Expandable title="Which file types can the agent read?" default-open="false">
+    Google Docs, Sheets, and Slides, and uploaded Word (.docx), Excel, and text files such as .txt, .md, .csv, .json, and .html. PDFs, PowerPoint files, and images are not read: the agent reports their name and link instead. Long files are cut, and the agent says so.
+  </Expandable>
+</ExpandableGroup>
+
+## If Google Drive fails
+
+- **"Could not complete the connection"** or **"Failed to complete the connection"**: Click **Connect** on the Google Drive card again.
+- **"Connection could not be verified"**: Start again from the Google Drive card in **Agent Settings**, in the same browser tab.
+- **"connection expired"** in the Manage dialog: Click **Reconnect Google Drive** and approve access again.
+- **The agent says "No Google Drive account is connected to this organization"**: The agent shows this message whenever Google Drive is off for this documentation project, even if your organization is connected. Open **Agent Settings** in this project. If the Google Drive card shows **Connect**, connect Google Drive. If it shows a switch, turn it on. In an automation, also check that Google Drive is selected under **Connectors** in the automation form.
+- **"Google Drive needs to be reconnected before files can be picked"**: The connection's access has expired or was revoked. Open **Manage**, disconnect Google Drive, and connect it again. The picked files stay listed.
+- **"Could not load Google's file picker"**: The browser blocked Google's script. Allow scripts from apis.google.com and accounts.google.com, or turn off the blocker for the dashboard, then click **Pick files** again.
+- **"The browser blocked Google's sign-in window"**: The picker signs in to Google in a small window first. Allow pop-ups for the dashboard, then click **Pick files** again.
+- **The picker shows "Sign in to your Google Account"**: The browser hides your Google session from the picker. Sign in there, or allow cookies for docs.google.com and click **Pick files** again.
+- **The agent cannot find a file you can open**: The agent reads only the picked files. Open **Manage** on the Google Drive card and pick the file for this documentation project.
+
+## Related
+
+<Columns cols="3">
+  <Card title="AI Documentation Agent" href="/ai/ai-documentation-agent" icon="bot" horizontal="false">
+    Ask the agent to write and update pages.
+  </Card>
+
+  <Card title="Automations" href="/ai/automations" icon="zap" horizontal="false">
+    Run the agent on a schedule or on merge.
+  </Card>
+
+  <Card title="Connectors overview" href="/connectors/overview" icon="info" horizontal="false">
+    See every tool the agent can read from.
+  </Card>
+</Columns>

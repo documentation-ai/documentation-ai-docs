@@ -1,0 +1,178 @@
+---
+title: Figma Connector
+description: >-
+  Connect Figma so the AI agent can read your design files, the text and
+  comments on their frames, and add a frame to your media library as a page
+  image, in the editor and in automations.
+---
+Connect a Figma account to give the AI agent live context from your designs. The agent reads a file's pages and frames, the exact labels and copy its layers show, and the designers' comments, and it can render a frame and add it to your media library as an image for a page. It reads Figma only when a prompt needs it, and it never changes anything in Figma.
+
+<Callout kind="info" collapsed="false">
+  **Before you begin**
+
+  - You need the **Admin** role on the documentation to connect Figma, disconnect it, or turn the connector on or off.
+  - You need a Figma account that can open the files you want the agent to read. The agent reads whatever that account can view, including drafts and files shared with it.
+  - Your organization can connect one Figma account.
+</Callout>
+
+## Web editor
+
+### How to connect Figma
+
+<Steps>
+  <Step title="Open Agent Settings" icon="bot" title-type="p">
+    In the dashboard sidebar, under **AI**, click **Agent Settings**. The **Connectors** section lists the tools the agent can pull context from.
+
+    If you are in the editor, you can click **Connectors** below the chat input instead. It opens the same list.
+  </Step>
+
+  <Step title="Click Connect on the Figma card" icon="plug" title-type="p">
+    Figma opens in the same tab. Sign in if Figma asks you to.
+  </Step>
+
+  <Step title="Approve access in Figma" icon="lock" title-type="p">
+    Figma lists the read-only permissions the app needs: file content, comments, versions and metadata. Click **Allow access**.
+
+    Figma sends you back to the page you started from, and "Connected successfully" appears.
+  </Step>
+
+  <Step title="Check that the connector is on" icon="toggle-right" title-type="p">
+    The Figma card now shows **Manage** and a switch that is on. Figma is now on for the documentation project you have open.
+  </Step>
+</Steps>
+
+The connection belongs to your organization. To use Figma in another documentation project, open that project, go to **Agent Settings**, and turn on the Figma switch.
+
+### How to use Figma in the editor
+
+<Steps>
+  <Step title="Check that Figma is on" icon="layers" title-type="p">
+    In the editor chat, look at the **Connectors** button below the chat input. The Figma icon appears there when the connector is on for this documentation project.
+  </Step>
+
+  <Step title="Paste a Figma link in your prompt" icon="message-square" title-type="p">
+    Paste the link to the file or, better, to the frame: in Figma, right-click a frame and choose **Copy link to selection**. Say what to read or write from it. See [Example prompts](#example-prompts).
+
+    The agent reads the frames it needs, then answers or edits your pages.
+  </Step>
+
+  <Step title="Ask for the frame as an image when a page needs one" icon="image" title-type="p">
+    Say which frame to show and where, for example "add the Checkout frame to the payments page as a screenshot". The agent renders the frame, stores it in **Media**, and places it on the page.
+  </Step>
+</Steps>
+
+## Code editor (Git)
+
+### How to use Figma in an automation
+
+Automations run the agent in the background and commit their changes to your Git repository. They use the connectors that are on for the documentation project.
+
+<Steps>
+  <Step title="Open the automation form" icon="zap" title-type="p">
+    In the dashboard sidebar, under **AI**, click **Automations**. Click **Create automation**, or open an existing automation and click **Edit**.
+  </Step>
+
+  <Step title="Keep Figma selected" icon="list-checks" title-type="p">
+    Open **Connectors** in the form. Figma is selected by default. Clear its checkbox if you want this automation to run without Figma.
+  </Step>
+
+  <Step title="Tell the automation which file to read" icon="text" title-type="p">
+    In **Prompt**, give the Figma link and say what to update, for example: "Read the Settings frames in https://www.figma.com/design/... and update the labels in the settings guide to match."
+  </Step>
+</Steps>
+
+For triggers, schedules, and run history, see [Automations](/ai/automations).
+
+## Turn off or disconnect Figma
+
+To stop one documentation project from using Figma, turn off the switch on the Figma card in **Agent Settings**. "Figma connector disabled" appears. Other documentation projects keep using Figma.
+
+<Callout kind="danger" collapsed="false">
+  Disconnecting removes Figma from every documentation project in your organization, including the automations that use it. Images already added to your media library stay.
+</Callout>
+
+To disconnect Figma from your organization:
+
+<Steps>
+  <Step title="Open Manage" icon="settings" title-type="p">
+    On the Figma card, click **Manage**.
+  </Step>
+
+  <Step title="Disconnect" icon="trash-2" title-type="p">
+    Click the trash icon next to your account, then click **Disconnect** to confirm. "Figma disconnected" appears.
+  </Step>
+</Steps>
+
+## What the agent can read
+
+The agent reads Figma through these tools. It picks the tools that fit your prompt. Each tool takes a Figma link or file key, and frame ids as a link writes them.
+
+| Tool | What it does |
+| --- | --- |
+| `getFile` | Reads a file's structure: its pages and the frames on each page, with names, types, and text. Can read a past version. |
+| `getNodes` | Reads one or more frames in full: every layer with its name, type, and the text it shows. |
+| `getFileMeta` | Reads a file's name, folder, editor type, last modified date, and link. |
+| `listComments` | Lists the comments on a file, with author, date, the frame each one points at, and whether it is resolved. |
+| `listVersions` | Lists a file's saved versions, newest first, with labels and descriptions. |
+| `listComponents` | Lists the components published from a file. |
+| `listStyles` | Lists the colour, text, effect, and grid styles published from a file. |
+| `getCurrentUser` | Shows which Figma user the connection belongs to, so you know who a file must be shared with. |
+| `importFrameImage` | Renders one frame as a PNG, JPG, or SVG and stores it in your media library, then returns the snippet that places it on a page. |
+
+Figma does not let apps search or list a team's files, so give the agent a link to the file or frame. A link to a branch reads that branch.
+
+## Example prompts
+
+- *Read the text on every frame in https://www.figma.com/design/... and update the labels in the settings guide to match the design.*
+- *Add the Checkout frame from this Figma link to the payments page as a screenshot, with alt text.*
+- *List the open comments on the onboarding design in Figma and tell me which ones change what the quickstart should say.*
+- *Compare the empty-state copy in the Figma file with our error messages page and list the differences.*
+
+## Common questions
+
+<ExpandableGroup>
+  <Expandable title="Does the agent change anything in Figma?" default-open="false">
+    No. The app asks Figma for read-only permissions, and the agent has no tools that edit files, layers, or comments.
+  </Expandable>
+
+  <Expandable title="Where do imported frame images go?" default-open="false">
+    Into the documentation project's media library, under **Media**, like any uploaded image. The agent names the file after the frame unless you give a name, and it reuses an image whose bytes are already in the library instead of storing a copy. Disconnecting Figma does not remove them.
+  </Expandable>
+
+  <Expandable title="Can teammates see designs they cannot open in Figma?" default-open="false">
+    Yes. Anyone who can use the agent in a documentation project where Figma is on can ask about any file the connected account can view. Connect an account whose access suits everyone who uses the agent.
+  </Expandable>
+
+  <Expandable title="Can I connect a different Figma account?" default-open="false">
+    Your organization has one Figma connection. To switch, disconnect Figma, then connect again and sign in to the other account.
+  </Expandable>
+
+  <Expandable title="Which image format should I ask for?" default-open="false">
+    PNG at 2x is the default and suits screenshots. Ask for SVG for icons and vector illustrations, which stay sharp at any size, and JPG for photographic frames where file size matters.
+  </Expandable>
+</ExpandableGroup>
+
+## If Figma fails
+
+- **"Could not complete the connection"** or **"Failed to complete the connection"**: Click **Connect** on the Figma card again.
+- **"Connection could not be verified"**: Start again from the Figma card in **Agent Settings**, in the same browser tab.
+- **"connection expired"** in the Manage dialog: Click **Reconnect Figma** and approve access again.
+- **The agent says "No Figma account is connected to this organization"**: The agent shows this message whenever Figma is off for this documentation project, even if your organization is connected. Open **Agent Settings** in this project. If the Figma card shows **Connect**, connect Figma. If it shows a switch, turn it on. In an automation, also check that Figma is selected under **Connectors** in the automation form.
+- **The agent says the file was not found**: The connected Figma account cannot open that file. Share the file with that account in Figma, or connect an account that can view it.
+- **The agent says Figma returned no image**: The frame id in the link no longer exists, or points at a layer Figma cannot render on its own. Copy the link to the frame again from Figma.
+
+## Related
+
+<Columns cols="3">
+  <Card title="AI Documentation Agent" href="/ai/ai-documentation-agent" icon="bot" horizontal="false">
+    Ask the agent to write and update pages.
+  </Card>
+
+  <Card title="Media" href="/write-and-publish/media-library" icon="image" horizontal="false">
+    Manage the images the agent adds to your library.
+  </Card>
+
+  <Card title="Connectors overview" href="/connectors/overview" icon="info" horizontal="false">
+    See every tool the agent can read from.
+  </Card>
+</Columns>

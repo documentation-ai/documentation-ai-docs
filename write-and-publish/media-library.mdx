@@ -304,7 +304,9 @@ The message in the upload tray, or in the agent's or API's result for the file, 
 
 - **"File size exceeds your plan's limit of …MB"**: Compress or resize the file. For video and documents, the message names the cheapest plan that accepts it.
 - **"Storage limit reached"**: Delete unused files or upgrade. See [How to check storage usage](#how-to-check-storage-usage).
-- **"The file extension of "…" does not match its content"**: The file is not really the type its name says. Re-export it in the intended format.
+- **"This image is saved as …, but its name ends in …"** (or "This video …" or "This file …"): The file is saved in a different format from the one its name says. Screenshot tools often do this, saving a JPEG with a `.png` name. Save it again in the format its name says, or rename it to end in the extension the message gives, then upload it again. When you replace a file, save it again: a replacement keeps the file's type.
+- **"… but it was sent as …"**: The file is saved in a different format from the type it was sent as, usually by an agent, the API, or the server a file is imported from. Save it again in the format it was sent as, or upload it with the type it really is. When you replace a file, save it again.
+- **"This image is saved in a format that cannot be uploaded"**: The file is a format the media library does not accept, such as BMP, even though its name says otherwise. Save it again as PNG or JPEG.
 - **"Files of this type cannot be uploaded"**: Programs, scripts, macro-enabled Office files, and HTML are never accepted. Put them in a ZIP if readers need them.
 - **"contains a `<script>` element. Remove it and upload again, or use a PNG."**: An SVG is refused when it carries something that could run in a reader's browser. The message names what was found, such as a script, an inline event handler, a `<foreignObject>`, an embedded document, or a `javascript:` link. Remove it, or upload a PNG instead.
 - **"Uploading … files is not available yet"**: Delivery for that kind of file is not enabled in your environment. Contact support.

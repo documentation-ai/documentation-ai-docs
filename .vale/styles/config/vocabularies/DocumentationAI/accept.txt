@@ -5,3 +5,7 @@ Lucide
 Mintlify
 Nextra
 kanban
+# An email header, not an adverb with a hyphen.
+(?i)reply-to
+# HTTP status codes, not units.
+404s

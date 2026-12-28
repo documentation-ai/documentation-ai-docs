@@ -215,6 +215,45 @@ The pattern is faint, so your content stays readable on top of it. Text colors a
   The pattern at the top of each page: `gradient`, `grid` or `windows`. Leave it out for no pattern.
 </ParamField>
 
+## Set the Default Theme
+
+Choose the theme readers see until they select one with the theme toggle. By default, the site follows the reader's device setting. You can also lock the site to a light or dark theme and hide the toggle.
+
+### Set appearance from the Editor
+
+1. In the Editor, click **Site Config**, then **Brand & Theme**.
+
+2. In the **Appearance** section, set **Default theme** to **System**, **Light** or **Dark**.
+
+3. To use one theme for every reader, select **Light** or **Dark** and enable **Lock theme**.
+
+4. **Publish** your documentation so the appearance settings apply to your live site.
+
+A reader's chosen theme is kept in their browser and takes precedence on later visits. Locking the theme overrides that choice and hides the toggle on every page, including on phones. When you remove the lock, the reader's saved choice returns. Lock theme has no effect when the default is **System**.
+
+Embedded docs use the host page's theme instead of these settings. Set the embed's `theme` option to control its appearance.
+
+### Set appearance in documentation.json
+
+For example, set a site to always use the dark theme:
+
+```json
+{
+  "appearance": {
+    "default": "dark",
+    "strict": true
+  }
+}
+```
+
+<ParamField path="appearance.default" param-type="string" required="false" deprecated="false">
+  The default theme: `system`, `light` or `dark`. Default: `system`, which follows the reader's device.
+</ParamField>
+
+<ParamField path="appearance.strict" param-type="boolean" required="false" deprecated="false">
+  Lock the site to the default theme and hide the theme toggle. Default: `false`. This setting has no effect when the default is `system`.
+</ParamField>
+
 ## Choose Fonts
 
 Your site uses Inter for text and JetBrains Mono for code until you choose other fonts. You can choose fonts for three parts of your site:

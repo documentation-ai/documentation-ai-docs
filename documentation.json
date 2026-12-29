@@ -343,11 +343,6 @@
                 "icon": "spell-check"
               },
               {
-                "title": "Broken Link Check",
-                "path": "write-and-publish/broken-link-check",
-                "icon": "link"
-              },
-              {
                 "title": "Media Library",
                 "path": "write-and-publish/media-library",
                 "icon": "images"
@@ -1329,6 +1324,10 @@
     {
       "source": "/write-and-publish/ai-agent-guide",
       "destination": "/write-and-publish/agents-guide"
+    },
+    {
+      "source": "/write-and-publish/broken-link-check",
+      "destination": "/write-and-publish/linting#broken-link-check"
     }
   ],
   "hidden": {

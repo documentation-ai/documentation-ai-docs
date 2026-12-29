@@ -68,6 +68,8 @@ The new chat starts again at [Check whether you're connected](#1-check-whether-y
 
 Work out which client you're running in: Claude Code, Codex, Cursor, or VS Code. If you can't tell, ask, because a configuration written for the wrong client does nothing. Then follow that client's steps below. You add the server, and the person signs in once, because sign-in opens their browser.
 
+If Node.js 20 or later is installed, you can let the CLI do the client's steps instead. Run `npx @documentation.ai/cli setup <client> --json`, where `<client>` is `claude-code`, `codex`, `cursor`, or `vscode`, and read `apps[].status` in the result. `connected` means you can go on to [Set up the site](#3-set-up-the-site). `added` or `action` means you send the person the `steps` and wait until they have signed in. `failed` means you tell the person what `detail` says, then follow the client's steps below. See [Connect AI agents from the terminal](/cli/connect-agents#if-youre-an-ai-agent).
+
 #### Ground rules
 
 - **Look for an existing connection first.** If the client already has a server pointing at `https://api.documentation.ai/mcp`, or at the earlier `https://api.documentationai.app/mcp`, under any name, keep it and use it. Only its sign-in may be missing.

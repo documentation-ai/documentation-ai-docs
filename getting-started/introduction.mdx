@@ -7,7 +7,8 @@ description: >-
 {/* A hub, not a tutorial. The hero is left-aligned: title, description, then
   * the Quickstart button and "Set up with your AI agent" side by side. The
   * agent pill opens the setup prompt with its copy button, as the website's
-  * hero does: a plain <details>, so it opens without script. The copy button
+  * hero does, and below it the CLI command that connects the same apps from a
+  * terminal: a plain <details>, so it opens without script. The copy button
   * runs on scripts/copy-prompt.js.
   * Then one grid of drawn cards per job, the Topics index and the
   * migration section. Each section's detail lives on the page it links
@@ -44,6 +45,26 @@ description: >-
       </div>
 
       <span className="dh-prompt-note">Works in Claude Code, Codex, Cursor, VS Code, Claude, and ChatGPT.</span>
+
+      <span className="dh-caption">Or connect them from your terminal</span>
+
+      <div className="dh-prompt">
+        <span className="dh-prompt-text">npx @documentation.ai/cli setup</span>
+
+        <button type="button" className="dh-prompt-copy" data-copy="npx @documentation.ai/cli setup" aria-label="Copy command" data-copied-label="Command copied">
+          <svg className="dh-icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </svg>
+
+          <svg className="dh-icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </button>
+      </div>
+
+      <span className="dh-prompt-note">Needs Node.js 20 or later. See <a href="/docs/cli/connect-agents">Connect AI agents from the terminal</a>.</span>
     </div>
   </details>
 </div>
@@ -622,7 +643,7 @@ description: >-
     </div>
 
     <span className="dh-card-title">Docs as code<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
-    <span className="dh-card-desc">MDX in your own editor, with branches, pull requests, and preview builds.</span>
+    <span className="dh-card-desc">MDX in your own editor, a local preview with the CLI, and pull requests with preview builds.</span>
   </a>
 
   <a className="dh-card" href="/docs/write-and-publish/review-and-approval-workflow">

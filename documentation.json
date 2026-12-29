@@ -166,6 +166,38 @@
                 "icon": "zap"
               },
               {
+                "group": "CLI",
+                "path": "cli/overview",
+                "icon": "terminal",
+                "pages": [
+                  {
+                    "title": "Preview Locally",
+                    "path": "cli/preview",
+                    "icon": "monitor"
+                  },
+                  {
+                    "title": "Check Your Docs",
+                    "path": "cli/checks",
+                    "icon": "list-checks"
+                  },
+                  {
+                    "title": "Checks in CI",
+                    "path": "cli/ci",
+                    "icon": "git-pull-request"
+                  },
+                  {
+                    "title": "Connect AI Agents",
+                    "path": "cli/connect-agents",
+                    "icon": "bot"
+                  },
+                  {
+                    "title": "Command Reference",
+                    "path": "cli/commands",
+                    "icon": "square-terminal"
+                  }
+                ]
+              },
+              {
                 "group": "Migration guide",
                 "path": "migrations/overview",
                 "icon": "arrow-right-left",
@@ -228,38 +260,6 @@
                 "title": "Code Editor",
                 "path": "write-and-publish/code-editor",
                 "icon": "code"
-              },
-              {
-                "group": "CLI",
-                "path": "cli/overview",
-                "icon": "terminal",
-                "pages": [
-                  {
-                    "title": "Preview Locally",
-                    "path": "cli/preview",
-                    "icon": "monitor"
-                  },
-                  {
-                    "title": "Check Your Docs",
-                    "path": "cli/checks",
-                    "icon": "list-checks"
-                  },
-                  {
-                    "title": "Checks in CI",
-                    "path": "cli/ci",
-                    "icon": "git-pull-request"
-                  },
-                  {
-                    "title": "Connect AI Agents",
-                    "path": "cli/connect-agents",
-                    "icon": "bot"
-                  },
-                  {
-                    "title": "Command Reference",
-                    "path": "cli/commands",
-                    "icon": "square-terminal"
-                  }
-                ]
               },
               {
                 "title": "Reusable Snippets",

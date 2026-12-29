@@ -44,7 +44,7 @@ Documentation.AI supports two workflows: **Web Editor** and **Code Editor**. Bot
   </Tab>
 
   <Tab title="Code Editor" icon="code">
-    Use Git-backed editing with GitHub or GitLab. Edit locally in your preferred IDE and use pull requests for review. Ideal for engineering teams and version-controlled workflows.
+    Use Git-backed editing with GitHub or GitLab. Edit locally in your preferred IDE, preview and check your changes with the [CLI](/cli/overview), and use pull requests for review. Ideal for engineering teams and version-controlled workflows.
   </Tab>
 </Tabs>
 
@@ -82,7 +82,16 @@ You will now update the auto-generated **Getting Started** page. Follow the step
          Remember to keep your API key secret.
        </Callout>
        ```
-    5. Commit and push:
+    5. Install the [CLI](/cli/overview) and preview your site. It opens at `http://localhost:3000` and updates each time you save:
+       ```bash
+       npm install -g @documentation.ai/cli
+       dai dev
+       ```
+    6. Check for mistakes before you push:
+       ```bash
+       dai validate
+       ```
+    7. Commit and push:
        ```bash
        git add .
        git commit -m "First content update"
@@ -147,6 +156,16 @@ After publishing your first update, explore these features to extend your docume
 
   <Card title="Optimize metadata" href="/customize/page-configuration" icon="tag" cta="Improve SEO" horizontal="false" target="_self">
     Configure meta tags and search visibility.
+  </Card>
+</Columns>
+
+<Columns cols="2">
+  <Card title="Preview and check locally" href="/cli/overview" icon="terminal" cta="Install the CLI" horizontal="false" target="_self">
+    See your site as you write, and find broken pages and links before you push.
+  </Card>
+
+  <Card title="Check every pull request" href="/cli/ci" icon="git-pull-request" cta="Add the checks" horizontal="false" target="_self">
+    Run the same checks in GitHub Actions or GitLab CI/CD.
   </Card>
 </Columns>
 

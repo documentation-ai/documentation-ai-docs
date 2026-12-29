@@ -96,6 +96,17 @@ Several documentation projects can publish from the same repository, each from i
 - **A push deploys only what it changed**: a push deploys the projects whose folder it changed. A push that only changes files outside a project's folder does not deploy that project.
 - **One deployment branch**: projects that share a repository share its deployment branch.
 
+## Preview and check a folder on your computer
+
+The [CLI](/cli/overview) works from the repository root too: name the documentation folder after the command.
+
+```bash
+dai dev docs
+dai validate docs
+```
+
+To run the checks on pull requests, add the folder to each command in your pipeline. See [Check your docs on every pull request](/cli/ci).
+
 ## Troubleshooting
 
 <ExpandableGroup>

@@ -80,6 +80,8 @@ Follow these rules when adding a stylesheet:
 
 A project stylesheet that is missing, larger than 1 MB, or has an invalid path does not fail your deployment. It is skipped, and the rest of your site publishes as usual.
 
+To see your stylesheet before you push it, run [`dai dev`](/cli/preview). The local preview applies each CSS change as you save it.
+
 <Callout kind="info">
 
 CSS paths must be relative. Do not start paths with `/`, `./`, or `../`. Path traversal patterns are rejected for security.

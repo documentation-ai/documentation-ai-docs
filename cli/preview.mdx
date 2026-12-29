@@ -1,0 +1,136 @@
+---
+title: Preview your docs locally
+description: >-
+  Run dai dev to see your Documentation.AI site on your own computer. Every page,
+  setting, and API spec you save shows in the browser at once.
+---
+import CliPreviewDrawing from "/snippets/cli/preview-drawing.mdx"
+
+`dai dev` runs your documentation site on your computer. Use it to see a change before you commit it: each file you save shows in the browser at once.
+
+<CliPreviewDrawing />
+
+<Callout kind="info">
+  **Before you begin**
+
+  - [Install the CLI](/cli/overview#install). It needs Node.js 20 or later.
+  - Open a terminal in the folder that holds `documentation.json`.
+  - You don't need an account or an internet connection.
+</Callout>
+
+## Start the preview
+
+<Steps>
+  <Step title="Run the command" icon="terminal" title-type="p">
+    ```bash
+    dai dev
+    ```
+
+    Your browser opens the site, and the terminal shows its address:
+
+    ```text
+    ● Live preview  ready in 1.0s · v0.1.0
+
+    Local    http://localhost:3000
+    Network  add --host to open it on other devices
+    Folder   ~/docs
+    ```
+  </Step>
+
+  <Step title="Edit and save" icon="pencil" title-type="p">
+    Change a page in your editor and save it. The browser updates, and the terminal lists the file:
+
+    ```text
+    15:17:33  ↻  getting-started/quickstart.mdx  page · 12ms
+    ```
+
+    Changes to `documentation.json`, API specs, CSS, and JavaScript show the same way.
+  </Step>
+
+  <Step title="Fix mistakes as they appear" icon="wrench" title-type="p">
+    If a saved page can't be shown, the terminal says why and where. Save it again once it's fixed:
+
+    ```text wrap
+    15:17:38  ✖  getting-started/quickstart.mdx: Expected a closing tag for `<Callout>` (10:1-10:22)
+    15:17:43  ✔  getting-started/quickstart.mdx  fixed  page · 26ms
+    ```
+  </Step>
+
+  <Step title="Stop the preview" icon="square" title-type="p">
+    Press `q`, or `Ctrl`+`C`.
+  </Step>
+</Steps>
+
+While the preview runs, press `o` to open the browser again and `c` to clear the terminal.
+
+## Preview another folder
+
+Name the folder after the command:
+
+```bash
+dai dev docs
+```
+
+## Use another port
+
+The preview uses port 3000. If that port is busy, it takes the next free one and tells you. To choose the port yourself:
+
+```bash
+dai dev --port 4000
+```
+
+## Open the preview on your phone
+
+By default, only your computer can open the preview. Add `--host` to open it on other devices on the same network:
+
+```bash
+dai dev --host
+```
+
+The terminal then shows a **Network** address. Open it on your phone or tablet.
+
+<Callout kind="alert">
+  Anyone on your network can open the preview while it runs with `--host`. Leave it out on public Wi-Fi.
+</Callout>
+
+## Images that your live site would miss
+
+The preview shows images straight from your folder, but publishing doesn't upload them. When a page uses one, a note at the bottom left of the preview says how many files won't show on your live site. Click **How to fix** to list them.
+
+Add those files to your [Media Library](/write-and-publish/media-library), then use the links it gives you in your pages.
+
+## Work offline
+
+The preview starts without an internet connection. If `documentation.json` links to an API spec by its web address, the preview downloads it while you're online and uses the last copy when you're not. Images and videos that your pages load from the web still need a connection.
+
+## Share a preview with your team
+
+The local preview runs only while your terminal does. To give reviewers a link that stays up, push your change to a branch and use its [preview site](/write-and-publish/branches-and-previews#preview-sites).
+
+## Troubleshooting
+
+<ExpandableGroup>
+  <Expandable title="No documentation.json found" default-open="false">
+    You're in a different folder. Go to the one that holds `documentation.json`, or name it: `dai dev docs`.
+  </Expandable>
+
+  <Expandable title="Invalid JSON in documentation.json" default-open="false">
+    The preview can't start until the file can be read. Run `dai validate` to see the line and column. A common cause is a comma after the last item of a list.
+  </Expandable>
+
+  <Expandable title="The Network address doesn't open on another device" default-open="false">
+    - Check that both devices are on the same network. Guest networks often keep devices apart.
+    - Allow Node.js through your computer's firewall.
+    - If the terminal lists several addresses, try each one. Some belong to a VPN or Docker.
+  </Expandable>
+
+  <Expandable title="A change doesn't show" default-open="false">
+    The preview ignores hidden files and the `node_modules` folder. If the file isn't one of those, look for a line that starts with `✖` in the terminal.
+  </Expandable>
+</ExpandableGroup>
+
+## Related
+
+- [Check your docs before you publish](/cli/checks)
+- [`dai dev` options](/cli/commands#dai-dev)
+- [Write in your code editor](/write-and-publish/code-editor)

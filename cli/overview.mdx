@@ -8,7 +8,7 @@ import CliOverviewDrawing from "/snippets/cli/overview-drawing.mdx"
 
 `dai` is the Documentation.AI command line tool. It is for anyone who keeps their docs in a Git repository, and for the AI agents that work there. Use it to see your site as you write and to catch mistakes before you publish.
 
-<CliOverviewDrawing />
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798542127017-vqrtyokmg98-cli-help.png?fm=auto&auto=compress%2Cformat" alt="The dai start screen in a terminal: the Documentation.AI name in coral, then the commands dev, validate, broken-links, lint, setup, update, and version with what each one does." caption="Every command, from dai --help" width="963" height="457" priority="true" />
 
 Your pages stay on your computer. Previews and checks need no Documentation.AI account.
 
@@ -46,7 +46,7 @@ dai version
 ```
 
 ```text
-dai 0.1.0
+dai 0.1.1
 ```
 
 To run it once without installing, put `npx @documentation.ai/cli` in front of a command, as in `npx @documentation.ai/cli validate`.
@@ -75,9 +75,7 @@ To run it once without installing, put `npx @documentation.ai/cli` in front of a
     dai validate
     ```
 
-    ```text
-    ✔ Ready to publish  ·  4 files
-    ```
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798542132699-d49rtzwny1q-cli-ok.png?fm=auto&auto=compress%2Cformat" alt="dai validate prints Ready to publish and the number of files it checked." caption="No errors, so you can publish" width="963" height="187" />
   </Step>
 
   <Step title="Publish" icon="rocket" title-type="p">
@@ -86,6 +84,8 @@ To run it once without installing, put `npx @documentation.ai/cli` in front of a
 </Steps>
 
 ## What you can do
+
+<CliOverviewDrawing />
 
 | Command | Use it to | Guide |
 | --- | --- | --- |

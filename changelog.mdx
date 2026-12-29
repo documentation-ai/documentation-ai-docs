@@ -2,6 +2,17 @@
 title: Release Notes
 description: 'Changes, fixes, and improvements across versions'
 ---
+<Update label="2026-12-29" description="The Documentation.AI CLI: preview your docs locally, check them before you publish, and connect your AI agents" tags={["feature"]}>
+  ## Documentation.AI CLI
+
+  `dai` is the Documentation.AI command line tool, for teams that keep their docs in a Git repository and the AI agents that work there. Install it with `npm install -g @documentation.ai/cli`. Previews and checks run on your computer and need no Documentation.AI account. See [Documentation.AI CLI](/cli/overview).
+
+  - **Local preview**: `dai dev` runs your site at `http://localhost:3000` and shows each page, setting, API spec, CSS, and JavaScript change as you save. See [Preview your docs locally](/cli/preview).
+  - **Checks before you publish**: `dai validate` finds pages, settings, and API specs that would break when you publish, `dai broken-links` finds links, headings, and images that lead nowhere, and `dai lint` checks spelling and style with your Linting rules. See [Check your docs before you publish](/cli/checks).
+  - **Checks on pull requests**: run the same checks in GitHub Actions or GitLab CI/CD, so a pull request with a broken page or a dead link fails before you merge it. See [Check your docs on every pull request](/cli/ci).
+  - **Connect AI agents**: `dai setup` connects Claude Code, Cursor, Codex, VS Code, Claude, and ChatGPT to the Authoring MCP Server. See [Connect AI agents from the terminal](/cli/connect-agents).
+</Update>
+
 <Update label="2026-12-14" description="Review and approval workflow, preview change markers, editor linting, related pages, navigation, and platform improvements" tags={["feature","improvement","fix"]}>
   ## Review and approval workflow
 

@@ -1,0 +1,130 @@
+---
+title: Documentation.AI CLI
+description: >-
+  Install the dai command line tool to preview your docs on your computer, find
+  mistakes before you publish, and connect your AI agents.
+---
+import CliOverviewDrawing from "/snippets/cli/overview-drawing.mdx"
+
+`dai` is the Documentation.AI command line tool. It is for anyone who keeps their docs in a Git repository, and for the AI agents that work there. Use it to see your site as you write and to catch mistakes before you publish.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798542127017-vqrtyokmg98-cli-help.png?fm=auto&auto=compress%2Cformat" alt="The dai start screen in a terminal: the Documentation.AI name in coral, then the commands dev, validate, broken-links, lint, setup, update, and version with what each one does." caption="Every command, from dai --help" width="963" height="457" priority="true" />
+
+Your pages stay on your computer. Previews and checks need no Documentation.AI account.
+
+<Callout kind="info">
+  **Before you begin**
+
+  - Install [Node.js](https://nodejs.org) 20 or later. Run `node --version` to see yours.
+  - Have your docs on your computer: the folder that holds `documentation.json`. If you connected a repository, [clone it](/write-and-publish/code-editor#2-clone-and-open-in-your-editor).
+</Callout>
+
+## Install
+
+<CodeGroup tabs="npm,pnpm,Yarn,Bun">
+```bash
+npm install -g @documentation.ai/cli
+```
+
+```bash
+pnpm add -g @documentation.ai/cli
+```
+
+```bash
+yarn global add @documentation.ai/cli
+```
+
+```bash
+bun add -g @documentation.ai/cli
+```
+</CodeGroup>
+
+Check that it works:
+
+```bash
+dai version
+```
+
+```text
+dai 0.1.1
+```
+
+To run it once without installing, put `npx @documentation.ai/cli` in front of a command, as in `npx @documentation.ai/cli validate`.
+
+## Quickstart
+
+<Steps>
+  <Step title="Open your docs folder" icon="folder-open" title-type="p">
+    Go to the folder that holds `documentation.json`.
+
+    ```bash
+    cd docs
+    ```
+  </Step>
+
+  <Step title="Preview your site" icon="monitor" title-type="p">
+    ```bash
+    dai dev
+    ```
+
+    Your site opens at `http://localhost:3000`. Edit a page and save it, and the browser shows the change. Press `q` to stop.
+  </Step>
+
+  <Step title="Check for mistakes" icon="list-checks" title-type="p">
+    ```bash
+    dai validate
+    ```
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798542132699-d49rtzwny1q-cli-ok.png?fm=auto&auto=compress%2Cformat" alt="dai validate prints Ready to publish and the number of files it checked." caption="No errors, so you can publish" width="963" height="187" />
+  </Step>
+
+  <Step title="Publish" icon="rocket" title-type="p">
+    Commit and push your changes. Documentation.AI publishes them from your [connected repository](/integrations/github). `dai` itself never publishes.
+  </Step>
+</Steps>
+
+## What you can do
+
+<CliOverviewDrawing />
+
+| Command | Use it to | Guide |
+| --- | --- | --- |
+| `dai dev` | See your site as you write | [Preview your docs locally](/cli/preview) |
+| `dai validate` | Find what would break when you publish | [Check your docs](/cli/checks) |
+| `dai broken-links` | Find links and images that lead nowhere | [Check your docs](/cli/checks#find-broken-links) |
+| `dai lint` | Find spelling and style mistakes | [Check your docs](/cli/checks#check-your-writing) |
+| `dai setup` | Connect Claude, ChatGPT, Codex, Cursor, or VS Code | [Connect AI agents](/cli/connect-agents) |
+
+Every option is in the [command reference](/cli/commands).
+
+## Update
+
+```bash
+dai update
+```
+
+`dai dev` tells you when a newer version is out. You can keep working on the one you have.
+
+If `dai` is a dependency of a project, `dai update` prints the command to run there instead of updating it.
+
+## Uninstall
+
+```bash
+npm uninstall -g @documentation.ai/cli
+```
+
+Then delete the `.dai` folder in your home folder. It holds the unpacked preview and saved API specs.
+
+## Troubleshooting
+
+<ExpandableGroup>
+  <Expandable title="command not found: dai" default-open="false">
+    Your terminal can't find the folder where npm puts global commands. Run `npm prefix -g` to see it. On macOS and Linux, add its `bin` folder to your `PATH`. On Windows, add the folder itself. Then open a new terminal.
+
+    Or run it through npm: `npx @documentation.ai/cli dev`.
+  </Expandable>
+
+  <Expandable title="No documentation.json found" default-open="false">
+    You're in a different folder. Go to the one that holds `documentation.json`, or name it after the command: `dai dev docs`.
+  </Expandable>
+</ExpandableGroup>

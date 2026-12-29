@@ -1,0 +1,110 @@
+---
+title: Connect AI agents from the terminal
+description: >-
+  Run dai setup to connect Claude Code, Cursor, Codex, VS Code, Claude, or
+  ChatGPT to Documentation.AI, so your agent can write and publish your docs.
+---
+`dai setup` connects the AI apps on your computer to Documentation.AI. Your agent can then write, edit, and publish your docs through the [Authoring MCP Server](/ai/authoring-mcp-server).
+
+<Callout kind="info">
+  **Before you begin**
+
+  - Install [Node.js](https://nodejs.org) 20 or later.
+  - Have a Documentation.AI account, or sign up when your browser asks you to sign in.
+</Callout>
+
+## Connect your apps
+
+<Steps>
+  <Step title="Run setup" icon="terminal" title-type="p">
+    ```bash
+    npx @documentation.ai/cli setup
+    ```
+
+    If you [installed the CLI](/cli/overview#install), run `dai setup`. It finds the apps on your computer and connects each one, or tells you what to do:
+
+    <Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798542166945-nrsy9cw1pa-cli-setup.png?fm=auto&auto=compress%2Cformat" alt="dai setup shows the steps left for Cursor, says that VS Code was added, and gives the text to paste into the app." caption="What is left to do in each app" width="963" height="412" />
+  </Step>
+
+  <Step title="Follow the steps for each app" icon="list-ordered" title-type="p">
+    You sign in through the app or your browser. `dai` never asks for your password.
+  </Step>
+
+  <Step title="Tell your agent to start" icon="message-square" title-type="p">
+    Paste this into the app. The agent creates your site, or opens the one you have, and offers to write a first page.
+
+    ```text wrap
+    Set up Documentation.AI for me. Follow the instructions at https://documentation.ai/docs/setup.md
+    ```
+  </Step>
+</Steps>
+
+To connect one app only, name it: `dai setup cursor`.
+
+## What happens in each app
+
+| App | Name to type | What `dai setup` does |
+| --- | --- | --- |
+| Claude Code | `claude-code` | Adds the Documentation.AI connector to your Claude account, or the MCP server if your account can't add connectors from the terminal |
+| Cursor | `cursor` | Shows how to install the [official plugin](https://cursor.com/marketplace/documentation-ai) |
+| Codex | `codex` | Shows how to install the [official plugin](https://chatgpt.com/plugins/plugin_asdk_app_6adb3cc1852881918af40a4c81a9c271) |
+| VS Code | `vscode` | Adds the MCP server to your user settings |
+| Claude on the web, desktop, and mobile | `claude` | Shows how to add the [official connector](https://claude.ai/directory/connectors/documentation-ai) |
+| ChatGPT | `chatgpt` | Shows how to install the [official plugin](https://chatgpt.com/plugins/plugin_asdk_app_6adb3cc1852881918af40a4c81a9c271) |
+
+If an app is already connected, `dai setup` leaves it as it is.
+
+## What the results mean
+
+| Result | Meaning |
+| --- | --- |
+| **Connected** | Ready to use |
+| **Added, sign in to finish** | The connection is there. Sign in if you haven't yet |
+| **Your turn** | Only you can do this part. Follow the steps shown |
+| **Not connected** | Something went wrong. The message says what |
+
+## Use the MCP server instead of a plugin
+
+If your company doesn't allow plugins or connectors, add `--mcp`:
+
+```bash
+dai setup cursor --mcp
+```
+
+It works with Claude Code, Cursor, and Codex. VS Code always uses the MCP server.
+
+## If you're an AI agent
+
+Run setup with the name of the app you run in:
+
+```bash
+npx @documentation.ai/cli setup cursor --json
+```
+
+It never asks a question. Read `apps[].status` in the result:
+
+- `connected`: continue with the [setup instructions](/setup).
+- `added` or `action`: give the person the `steps`, and wait until they have signed in.
+- `failed`: tell the person what `detail` says. The exit code is `2`.
+
+## Troubleshooting
+
+<ExpandableGroup>
+  <Expandable title="The claude command is not on this computer" default-open="false">
+    `dai setup claude-code` needs Claude Code itself. [Install it](https://claude.com/claude-code), open a new terminal, and run the command again.
+  </Expandable>
+
+  <Expandable title="mcp.json is not plain JSON" default-open="false">
+    The app's settings file has comments or extra commas, so `dai` left it unchanged. Copy the entry from the message into the file yourself.
+  </Expandable>
+
+  <Expandable title="The tools don't appear after you sign in" default-open="false">
+    Start a new chat or session in the app. If they are still missing, see [Authoring MCP Server troubleshooting](/ai/authoring-mcp-server#troubleshooting).
+  </Expandable>
+</ExpandableGroup>
+
+## Related
+
+- [What agents can do with the Authoring MCP Server](/ai/authoring-mcp-server)
+- [Using Claude Code](/write-and-publish/claude-code)
+- [Using Cursor](/write-and-publish/cursor)

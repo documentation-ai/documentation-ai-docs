@@ -19,7 +19,7 @@ The rest of this page is written for the AI agent doing the setup.
 
 ## How setup works
 
-The person you're helping wants a Documentation.AI site, or wants to work on one they already have. Everything happens through the Documentation.AI MCP server at `https://api.documentation.ai/mcp`. Signing in to it also lets a new person sign up, and its tools create the organization and site, write pages, and publish. There is no CLI to install and no API key.
+The person you're helping wants a Documentation.AI site, or wants to work on one they already have. Everything happens through the Documentation.AI MCP server at `https://api.documentation.ai/mcp`. Signing in to it also lets a new person sign up, and its tools create the organization and site, write pages, and publish. Setup needs no API key and nothing to install. If you can run commands on the person's computer, the optional [CLI](/cli/connect-agents#if-youre-an-ai-agent) can add the connection for you.
 
 Work through these parts in order, and skip any part that is already done:
 
@@ -67,6 +67,8 @@ The new chat starts again at [Check whether you're connected](#1-check-whether-y
 ### Yes: you're a coding agent
 
 Work out which client you're running in: Claude Code, Codex, Cursor, or VS Code. If you can't tell, ask, because a configuration written for the wrong client does nothing. Then follow that client's steps below. You add the server, and the person signs in once, because sign-in opens their browser.
+
+If Node.js 20 or later is installed, you can let the CLI do the client's steps instead. Run `npx @documentation.ai/cli setup <client> --json`, where `<client>` is `claude-code`, `codex`, `cursor`, or `vscode`, and read `apps[].status` in the result. `connected` means you can go on to [Set up the site](#3-set-up-the-site). `added` or `action` means you send the person the `steps` and wait until they have signed in. `failed` means you tell the person what `detail` says, then follow the client's steps below. See [Connect AI agents from the terminal](/cli/connect-agents#if-youre-an-ai-agent).
 
 #### Ground rules
 

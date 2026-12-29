@@ -1,0 +1,51 @@
+<div style={{ overflowX: "auto", margin: "24px 0" }}>
+  <svg viewBox="0 0 700 384" role="img" aria-label="A terminal running dai dev next to a browser at localhost:3000. The terminal lists each saved file, and the browser shows the change." style={{ display: "block", width: "100%", minWidth: "640px", height: "auto", color: "var(--heading)" }}>
+    <defs>
+      <pattern id="cli-pv-dots" width="18" height="18" patternUnits="userSpaceOnUse"><rect x="8" y="8" width="2" height="2" fill="currentColor" opacity="0.13" /></pattern>
+      <filter id="cli-pv-lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#17171a" floodOpacity="0.14" /></filter>
+    </defs>
+
+    <rect width="700" height="384" rx="12" fill="var(--da-card)" />
+    <rect width="700" height="384" rx="12" fill="url(#cli-pv-dots)" />
+
+    <g filter="url(#cli-pv-lift)"><rect x="226" y="36" width="434" height="286" rx="12" fill="color-mix(in srgb, var(--background) 90%, white)" stroke="color-mix(in srgb, var(--heading) 12%, transparent)" /></g>
+    <text x="443" y="60" textAnchor="middle" fontFamily="var(--da-mono)" fontSize="12" fill="var(--da-muted)">localhost:3000</text>
+
+    <g fill="currentColor" fillOpacity="0.14">
+      <circle cx="246" cy="56" r="4" />
+      <circle cx="260" cy="56" r="4" />
+      <circle cx="274" cy="56" r="4" />
+      <rect x="246" y="92" width="72" height="7" rx="3.5" />
+      <rect x="246" y="112" width="56" height="7" rx="3.5" />
+      <rect x="246" y="132" width="64" height="7" rx="3.5" />
+      <rect x="362" y="126" width="262" height="7" rx="3.5" />
+      <rect x="362" y="143" width="214" height="7" rx="3.5" />
+    </g>
+
+    <text x="362" y="106" fontFamily="var(--da-sans)" fontSize="19" fontWeight="500" fill="currentColor">Webhooks</text>
+    <rect x="352" y="164" width="2.5" height="20" fill="var(--da-coral)" />
+    <text x="362" y="179" fontFamily="var(--da-sans)" fontSize="13.5" fill="currentColor">Check the signature of each request.</text>
+
+    <g filter="url(#cli-pv-lift)"><rect x="40" y="204" width="416" height="144" rx="12" fill="color-mix(in srgb, var(--background) 90%, white)" stroke="color-mix(in srgb, var(--heading) 12%, transparent)" /></g>
+    <text x="248" y="228" textAnchor="middle" fontFamily="var(--da-mono)" fontSize="12" fill="var(--da-muted)">dai dev</text>
+
+    <g fill="currentColor" fillOpacity="0.14">
+      <circle cx="60" cy="224" r="4" />
+      <circle cx="74" cy="224" r="4" />
+      <circle cx="88" cy="224" r="4" />
+    </g>
+
+    <g fontFamily="var(--da-mono)" fontSize="12.5" fill="var(--da-muted)">
+      <circle cx="64" cy="258" r="4" fill="#2f9e64" />
+      <text x="78" y="262"><tspan fill="currentColor">Live preview</tspan><tspan dx="12">ready in 1.0s</tspan></text>
+      <text x="60" y="294">15:17:33</text>
+      <text x="132" y="294">↻</text>
+      <text x="152" y="294" fill="currentColor">documentation.json</text>
+      <text x="350" y="294">site · 17ms</text>
+      <text x="60" y="320">15:17:49</text>
+      <text x="132" y="320">↻</text>
+      <text x="152" y="320" fill="currentColor">guides/webhooks.mdx</text>
+      <text x="350" y="320">page · 21ms</text>
+    </g>
+  </svg>
+</div>

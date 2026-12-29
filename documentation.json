@@ -1327,7 +1327,7 @@
     },
     {
       "source": "/write-and-publish/broken-link-check",
-      "destination": "/write-and-publish/linting#broken-link-check"
+      "destination": "/write-and-publish/web-editor#broken-link-check"
     }
   ],
   "hidden": {

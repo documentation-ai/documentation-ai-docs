@@ -257,13 +257,13 @@
     color: var(--da-muted) !important;
   }
 
-  /* Sidebar group titles read as the website's footer group headings. */
+  /* Sidebar group titles: as written, in Inter, at the size of the pages under them. */
   .dai-sidebar-group-title {
-    font-family: var(--da-mono) !important;
-    font-size: 12px !important;
+    font-family: var(--da-sans) !important;
+    font-size: 15px !important;
     font-weight: 500 !important;
-    letter-spacing: 0.1em !important;
-    text-transform: uppercase;
+    letter-spacing: normal !important;
+    text-transform: none;
     color: var(--heading) !important;
   }
 

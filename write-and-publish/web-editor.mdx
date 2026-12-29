@@ -453,6 +453,8 @@ A typical loop:
 
    - Lint your changes for spelling mistakes and your style rules: **More options** → **Linting** ([learn more](/write-and-publish/linting#how-to-lint-pages-in-the-editor)).
 
+   - Check your links: **More options** → **Broken Link Check** ([learn more](#how-to-check-your-links-in-the-editor)).
+
 3. **Publish**\
    When you are satisfied with the page:
 
@@ -468,6 +470,38 @@ A typical loop:
    - Test any links or interactive elements.
 
 You can repeat this cycle as often as needed. For teams that require code review, or if you prefer a Git-based pipeline, use the [code editor overview](/write-and-publish/code-editor) to understand the alternative publishing flow.
+
+## Broken Link Check
+
+The Broken Link Check finds links to pages, headings and sites that do not exist. You can run it in the editor at any time, and each deployment can run it. You choose whether a broken link only shows a warning or blocks a deployment to the live site. It is available on the Standard plan and higher.
+
+### How to turn on the Broken Link Check
+
+As an Admin of the project, go to **Settings** → **Publishing**. Under **Broken Link Check**, turn on **Check the links each deployment changes**, then choose what a broken link does:
+
+- **Show a warning**: the deployment goes ahead, and its logs in **Activity** list the broken links.
+- **Block the deployment**: a broken link stops the deployment to the live site, which keeps its previous version. Your changes stay saved, and the editor opens the Broken Link Check panel on the links to fix. Preview deployments only show a warning.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798462099052-siljwjqmdn-broken-link-check-setting.png?fm=auto&auto=compress%2Cformat" width="2152" height="590" alt="The Broken Link Check section of the Publishing settings, turned on, with Block the deployment chosen" caption="The Broken Link Check in Settings, set to Block the deployment." style="width: 1076px; height: auto; margin: 0 auto;" />
+
+Each deployment, a push to GitHub or GitLab included, checks the links in the pages it changes, and the links on other pages to a page or heading it renames or removes. A renamed page with a [redirect](/customize/redirects-and-rewrites) from its old address breaks no link.
+
+### How to check your links in the editor
+
+Open **More options** and click **Broken Link Check**. The panel works whether or not the Broken Link Check is turned on for deployments:
+
+- **Check changes** checks the links your changes can break, unsaved changes included. It appears while the branch has changes.
+- **Check full site** checks every link on the pages in your navigation, the navigation itself, and the links in `documentation.json`.
+
+Click a broken link to open its page at that line, fix it, and click **Rerun**. Links inside snippets are not checked.
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798462095437-h8btxcd4p1-broken-link-check-panel.png?fm=auto&auto=compress%2Cformat" width="872" height="856" alt="The Broken Link Check panel listing three broken links under one page, with Rerun, Fix with AI and Copy for AI above the list" caption="The Broken Link Check panel with a page open." style="width: 436px; height: auto; margin: 0 auto;" />
+
+### How to fix broken links with AI
+
+**Fix with AI** puts a request in the AI Documentation Agent's chat box: send it, and the Agent fixes the broken links page by page. **Copy for AI** copies the same request with every broken link listed, for the Agent or another AI tool. While the Broken Link Check is turned on for deployments, you can also ask the Agent to check your links.
+
+Each check uses credits: 1 credit for every 100 pages it checks, plus 1 for every 25 external links, and at least 1. See [AI credits](/ai/ai-credits).
 
 ## Site Config
 

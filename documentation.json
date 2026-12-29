@@ -1324,6 +1324,10 @@
     {
       "source": "/write-and-publish/ai-agent-guide",
       "destination": "/write-and-publish/agents-guide"
+    },
+    {
+      "source": "/write-and-publish/broken-link-check",
+      "destination": "/write-and-publish/web-editor#broken-link-check"
     }
   ],
   "hidden": {

@@ -22,6 +22,10 @@ Common use cases for redirects include:
 
 - **Platform migrations**: Send every address of your old documentation site to its new place with a few [dynamic redirects](#dynamic-redirects)
 
+<Callout kind="tip" collapsed="false">
+  A redirect keeps outside links working, but links inside your docs should point to the new address. If you keep your docs in Git, list them before you move a page with `dai broken-links --links-to <page>`, and run `dai broken-links` after the move to find any you missed. See [Before you move or delete a page](/cli/checks#before-you-move-or-delete-a-page).
+</Callout>
+
 ## Add a redirect from the Editor
 
 <Steps>

@@ -149,6 +149,8 @@ You must be an organization owner.
 
 Media files are not committed to your repository. You upload them in the dashboard, then reference their URLs in `.mdx` files. For the branch and pull request flow around those edits, see [Code editor](/write-and-publish/code-editor).
 
+To find pages that still point to a file in your repository, run [`dai validate`](/cli/checks#find-what-would-break). It warns about each one, because those files won't show on your live site. The local preview from `dai dev` [lists them too](/cli/preview#images-that-your-live-site-would-miss).
+
 ### How to get a file's URL
 
 1. Open the documentation in the [web editor](/write-and-publish/web-editor) and select the **Media** tab.

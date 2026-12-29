@@ -378,7 +378,9 @@ When you must change a slug:
 
 2. Add redirects in [Redirects & Rewrites](/customize/redirects-and-rewrites) so existing links continue to work.
 
-3. Communicate the change if external integrations or apps rely on the old URL.
+3. Update the links to the old path on your other pages. If you keep your docs in Git, [`dai broken-links --links-to <old path>`](/cli/checks#before-you-move-or-delete-a-page) lists them.
+
+4. Communicate the change if external integrations or apps rely on the old URL.
 
 <Callout kind="tip" collapsed="false">
   Plan slugs as if they will live for a long time. It is easier to adjust titles and group structure than to rename paths once other systems and users depend on them.

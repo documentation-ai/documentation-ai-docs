@@ -133,15 +133,15 @@ Preview sites are available on every plan.
 
 ### Live preview or preview site
 
-Both show your site before readers see the changes. Use the [live preview](/write-and-publish/web-editor#live-preview) while you write, and a preview site to share or approve finished work.
+Both show your site before readers see the changes. Use the [live preview](/write-and-publish/web-editor#live-preview) while you write, and a preview site to share or approve finished work. If you write in your own code editor, [`dai dev`](/cli/preview) shows the same site on your computer before you push.
 
-| | Live preview | Preview site |
-| --- | --- | --- |
-| **Shows** | Unpublished changes, as they're typed | The branch as it was last saved |
-| **Opens from** | **Live preview** in the editor navbar | The branch's **Preview** link |
-| **Works on** | Any branch, Live included | Branches other than Live |
-| **Who can open it** | People with access to the documentation in the dashboard | Reviewers with the link |
-| **Ready** | At once | After the preview is built |
+| | Live preview | Preview site | Local preview |
+| --- | --- | --- | --- |
+| **Shows** | Unpublished changes, as they're typed | The branch as it was last saved | The files on your computer, as you save them |
+| **Opens from** | **Live preview** in the editor navbar | The branch's **Preview** link | `dai dev` in a terminal |
+| **Works on** | Any branch, Live included | Branches other than Live | The branch you have checked out |
+| **Who can open it** | People with access to the documentation in the dashboard | Reviewers with the link | You, or devices on your network with `--host` |
+| **Ready** | At once | After the preview is built | At once |
 
 ### View changes on a preview
 

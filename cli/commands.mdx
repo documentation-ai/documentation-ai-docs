@@ -1,0 +1,150 @@
+---
+title: CLI command reference
+description: >-
+  Every dai command with its options, defaults, exit codes, and environment
+  variables, for the Documentation.AI command line tool.
+---
+Look up any command or option of `dai`, the Documentation.AI command line tool. New to it? Start with [Install the CLI](/cli/overview).
+
+```bash
+dai <command> [argument] [options]
+```
+
+| Command | What it does |
+| --- | --- |
+| [`dai dev`](#dai-dev) | Previews your docs on your computer |
+| [`dai validate`](#dai-validate) | Finds what would break when you publish |
+| [`dai broken-links`](#dai-broken-links) | Finds links, headings, and images that lead nowhere |
+| [`dai lint`](#dai-lint) | Checks spelling and style |
+| [`dai setup`](#dai-setup) | Connects AI apps to Documentation.AI |
+| [`dai update`](#dai-update) | Updates `dai` |
+| [`dai version`](#dai-version) | Shows the installed version |
+
+`[folder]` is the folder that holds `documentation.json`. Leave it out to use the current folder. Add `--help` to any command to see its options in the terminal.
+
+## dai dev
+
+Previews your docs in the browser and updates as you save. See [Preview your docs locally](/cli/preview).
+
+```bash
+dai dev [folder] [options]
+```
+
+| Option | What it does | Default |
+| --- | --- | --- |
+| `-p`, `--port <number>` | Sets the port. If it's busy, the next free one is used | `3000` |
+| `--host` | Lets other devices on your network open the preview | Off |
+| `--no-open` | Doesn't open the browser | Off |
+| `--preview-app <folder>` | Uses a preview app you built yourself | The one in the package |
+
+While it runs, press `o` to open the browser, `c` to clear the terminal, or `q` to quit.
+
+## dai validate
+
+Finds errors in your settings, pages, and API specs. See [Find what would break](/cli/checks#find-what-would-break).
+
+```bash
+dai validate [folder] [options]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--files <paths>` | Checks only these files, and `documentation.json` |
+| `--skip-specs` | Skips OpenAPI, AsyncAPI, and GraphQL specs |
+| `--strict` | Fails on warnings too |
+| `--json` | Prints the result as JSON |
+
+## dai broken-links
+
+Finds links, headings, and images that lead nowhere. See [Find broken links](/cli/checks#find-broken-links).
+
+```bash
+dai broken-links [folder] [options]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--files <paths>` | Checks only these files |
+| `--check-external` | Also opens links to other websites |
+| `--skip-anchors` | Skips links to a heading, such as `/quickstart#install` |
+| `--links-to <page[#heading]>` | Lists every link to this page instead. Always exits with `0` |
+| `--strict` | Fails on links that couldn't be checked too |
+| `--json` | Prints the result as JSON |
+
+## dai lint
+
+Checks spelling and style with [Vale](https://vale.sh). See [Check your writing](/cli/checks#check-your-writing).
+
+```bash
+dai lint [folder] [options]
+```
+
+| Option | What it does | Default |
+| --- | --- | --- |
+| `--files <paths>` | Checks only these files | All published pages |
+| `--min-severity <level>` | Shows findings from this level up: `suggestion`, `warning`, or `error` | `suggestion` |
+| `--fail-on <level>` | Fails from this level up: `suggestion`, `warning`, or `error` | `error` |
+| `--offline` | Doesn't download the Vale packages your `.vale.ini` names | Off |
+| `--json` | Prints the result as JSON | Off |
+
+## dai setup
+
+Connects your AI apps to Documentation.AI. See [Connect AI agents](/cli/connect-agents).
+
+```bash
+dai setup [app] [options]
+```
+
+`[app]` is `claude-code`, `cursor`, `codex`, `vscode`, `claude`, or `chatgpt`. Leave it out to set up every app found on your computer.
+
+| Option | What it does |
+| --- | --- |
+| `--mcp` | Adds the MCP server instead of the official plugin or connector, for Claude Code, Cursor, and Codex |
+| `--json` | Prints the result as JSON |
+
+## dai update
+
+Updates `dai` to the latest version, with the package manager you installed it with. It has no options.
+
+```bash
+dai update
+```
+
+If `dai` is a dependency of a project, it prints the command to run there instead.
+
+## dai version
+
+Shows the installed version. `dai --version` and `dai -v` do the same.
+
+```bash
+dai version
+```
+
+## Choose files
+
+`--files` takes paths from your docs folder. Separate them with commas, or repeat the option:
+
+```bash
+dai validate --files guides/webhooks.mdx,guides/refunds.mdx
+dai validate --files guides/webhooks.mdx --files guides/refunds.mdx
+```
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Passed, or finished |
+| `1` | A check found something to fix |
+| `2` | The command could not run, such as a missing folder or an unknown option |
+
+See [Check your docs on every pull request](/cli/ci) to use them in a pipeline.
+
+## Environment variables
+
+| Variable | What it does |
+| --- | --- |
+| `DAI_HOME` | Sets the folder for the unpacked preview and saved API specs. Default: `~/.dai` |
+| `DAI_NO_UPDATE_CHECK` | Set to `1` to never look for a newer version. `CI` and `DO_NOT_TRACK=1` do the same |
+| `DAI_PREVIEW_APP_PATH` | Same as `--preview-app` |
+| `DAI_VALE_PATH` | Sets the Vale program that `dai lint` runs |
+| `NO_COLOR` | Set to `1` for output without color |

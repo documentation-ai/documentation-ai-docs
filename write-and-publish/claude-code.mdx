@@ -26,6 +26,8 @@ claude mcp add --transport http documentation-ai https://api.documentation.ai/mc
 
 Then run `/mcp` in Claude Code, select `documentation-ai`, and sign in when the browser opens. See [Authoring MCP Server](https://documentation.ai/docs/ai/authoring-mcp-server.md).
 
+`npx @documentation.ai/cli setup claude-code` checks for an existing connection and adds one if there is none. See [Connect AI agents from the terminal](/cli/connect-agents).
+
 Without it, Claude Code edits the files and pushes them with Git, and uses the [REST API](https://documentation.ai/docs/api-reference/overview.md) with an API key you give it for what Git can't do, such as adding images. The Agents Guide explains how.
 
 ## Search these docs from Claude Code

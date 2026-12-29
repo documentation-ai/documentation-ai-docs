@@ -1,0 +1,54 @@
+<div style={{ overflowX: "auto", margin: "24px 0" }}>
+  <svg viewBox="0 0 700 316" role="img" aria-label="Three checks on a pull request. dai validate and dai lint pass with exit code 0. dai broken-links finds 4 broken links and fails with exit code 1." style={{ display: "block", width: "100%", minWidth: "640px", height: "auto", color: "var(--heading)" }}>
+    <defs>
+      <pattern id="cli-ci-dots" width="18" height="18" patternUnits="userSpaceOnUse"><rect x="8" y="8" width="2" height="2" fill="currentColor" opacity="0.13" /></pattern>
+      <filter id="cli-ci-lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#17171a" floodOpacity="0.14" /></filter>
+    </defs>
+
+    <rect width="700" height="316" rx="12" fill="var(--da-card)" />
+    <rect width="700" height="316" rx="12" fill="url(#cli-ci-dots)" />
+
+    <g filter="url(#cli-ci-lift)"><rect x="40" y="36" width="500" height="208" rx="12" fill="color-mix(in srgb, var(--background) 90%, white)" stroke="color-mix(in srgb, var(--heading) 12%, transparent)" /></g>
+    <text x="64" y="70" fontFamily="var(--da-sans)" fontSize="15" fontWeight="500" fill="currentColor">Check docs</text>
+    <text x="516" y="70" textAnchor="end" fontFamily="var(--da-sans)" fontSize="13" fill="var(--da-muted)">1 of 3 failed</text>
+
+    <g stroke="currentColor" strokeOpacity="0.12">
+      <path d="M40 90H540" />
+      <path d="M40 141H540" />
+      <path d="M40 192H540" />
+    </g>
+
+    <g fill="none" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M65 116l4 4 8-9" stroke="#2f9e64" />
+      <path d="M66 162l9 9m0-9l-9 9" stroke="var(--da-coral)" />
+      <path d="M65 218l4 4 8-9" stroke="#2f9e64" />
+    </g>
+
+    <g fontFamily="var(--da-mono)" fontSize="13" fill="currentColor">
+      <text x="92" y="120">dai validate</text>
+      <text x="92" y="171">dai broken-links</text>
+      <text x="92" y="222">dai lint</text>
+    </g>
+
+    <g fontFamily="var(--da-sans)" fontSize="13" fill="var(--da-muted)">
+      <text x="250" y="120">Ready to publish</text>
+      <text x="250" y="171">4 broken links</text>
+      <text x="250" y="222">No errors</text>
+    </g>
+
+    <g filter="url(#cli-ci-lift)"><rect x="430" y="124" width="230" height="156" rx="12" fill="color-mix(in srgb, var(--background) 90%, white)" stroke="color-mix(in srgb, var(--heading) 12%, transparent)" /></g>
+    <text x="450" y="154" fontFamily="var(--da-sans)" fontSize="14" fontWeight="500" fill="currentColor">Exit code</text>
+
+    <g fontFamily="var(--da-mono)" fontSize="13" fill="currentColor">
+      <text x="450" y="188">0</text>
+      <text x="450" y="218">1</text>
+      <text x="450" y="248">2</text>
+    </g>
+
+    <g fontFamily="var(--da-sans)" fontSize="13" fill="var(--da-muted)">
+      <text x="476" y="188">Passed</text>
+      <text x="476" y="218">Found something to fix</text>
+      <text x="476" y="248">Could not run</text>
+    </g>
+  </svg>
+</div>

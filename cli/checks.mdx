@@ -1,0 +1,150 @@
+---
+title: Check your docs before you publish
+description: >-
+  Use dai validate, dai broken-links, and dai lint to find configuration errors,
+  dead links, and spelling mistakes in your docs before your readers do.
+---
+The CLI has three checks. Run them on your computer before you push your docs, or let your [pull requests run them](/cli/ci).
+
+| Check | Finds | Fails on |
+| --- | --- | --- |
+| [`dai validate`](#find-what-would-break) | Pages, settings, and API specs that would break when you publish | Errors |
+| [`dai broken-links`](#find-broken-links) | Links, headings, and images that lead nowhere | Broken links |
+| [`dai lint`](#check-your-writing) | Spelling, repeated words, and your own style rules | Errors, not warnings |
+
+<Callout kind="info">
+  **Before you begin**
+
+  - [Install the CLI](/cli/overview#install). It needs Node.js 20 or later.
+  - Open a terminal in the folder that holds `documentation.json`.
+</Callout>
+
+All three check the pages your site publishes: pages in the navigation, hidden pages, and snippets.
+
+## Find what would break
+
+```bash
+dai validate
+```
+
+Each finding says what to do, then gives the file, line, and column:
+
+```text wrap
+✖ The page "guides/refunds" has no file. Create guides/refunds.mdx, or remove it from the navigation.  nav_path_missing
+  documentation.json:28:13
+
+▲ Publishing does not upload media. Add these files to your Media Library and use the links it gives you.  local_media_not_published
+  getting-started/quickstart.mdx:14  "/images/invoices.png" won't show on your live site
+
+✖ 1 error  ·  ▲ 1 warning  ·  4 files
+```
+
+- **✖ Error**: stops a publish, or is missing or broken on your live site. Fix it first.
+- **▲ Warning**: you can publish with it. Add `--strict` to fail on warnings too.
+
+If you see `Ready to publish`, there are no errors.
+
+## Find broken links
+
+```bash
+dai broken-links
+```
+
+```text
+✖ /api/invoices is not a page
+  getting-started/quickstart.mdx:12:9  /api/invoices
+
+✖ /guides/webhooks#retries is not a heading on that page
+  getting-started/quickstart.mdx:12:60  /guides/webhooks#retries
+
+✖ 2 broken links  ·  4 files, 1 web link skipped (add --check-external)
+```
+
+### Check links to other websites
+
+These are skipped at first, because opening them takes longer and needs the internet. To include them:
+
+```bash
+dai broken-links --check-external
+```
+
+### Before you move or delete a page
+
+List every link to it, so you know what to change:
+
+```bash
+dai broken-links --links-to getting-started/quickstart
+```
+
+```text
+● 2 links to getting-started/quickstart
+  getting-started/introduction.mdx:6:45  /getting-started/quickstart
+  guides/webhooks.mdx:8:47               /getting-started/quickstart
+```
+
+Add a heading to list only the links to that section: `--links-to guides/webhooks#verify-signatures`.
+
+## Check your writing
+
+```bash
+dai lint
+```
+
+```text wrap
+✖ getting-started/quickstart.mdx  2 findings
+  ▲ getting-started/quickstart.mdx:12:41   Did you really mean 'recieve'?  Vale.Spelling
+  ✖ getting-started/quickstart.mdx:12:100  'the' is repeated!  Vale.Repetition
+
+✖ 1 error  ·  ▲ 1 warning  ·  3 pages, Vale 3.25.1
+```
+
+A spelling mistake is a warning, so it doesn't fail the check. To fail on warnings too, run `dai lint --fail-on warning`.
+
+`dai lint` runs [Vale](https://vale.sh) on your computer and uses no credits. It follows the same rules as [Linting](/write-and-publish/linting) in Documentation.AI: your `.vale.ini`, or the default rules if you have none.
+
+### Accept a product name
+
+If `dai lint` reports a word you use on purpose, add it to your accepted words, one per line:
+
+```text title=".vale/styles/config/vocabularies/DocumentationAI/accept.txt"
+Acmeflow
+AcmePay
+```
+
+That is the place when you have no `.vale.ini`. If you have one, see [How to accept or reject words](/write-and-publish/linting#how-to-accept-or-reject-words).
+
+## Check only some files
+
+All three commands take `--files`, with paths from your docs folder:
+
+```bash
+dai lint --files guides/webhooks.mdx,getting-started/quickstart.mdx
+```
+
+`dai validate` always checks `documentation.json` too.
+
+## Troubleshooting
+
+<ExpandableGroup>
+  <Expandable title="Vale is not installed" default-open="false">
+    Your package manager may have blocked Vale's download during the install. Install Vale yourself, then run `dai lint` again:
+
+    - macOS: `brew install vale`
+    - Windows: `choco install vale`
+    - Anything else: see [Vale's install guide](https://vale.sh/docs/install)
+  </Expandable>
+
+  <Expandable title="documentation.json could not be read" default-open="false">
+    Run `dai validate` first. It shows the line and column of the mistake.
+  </Expandable>
+
+  <Expandable title="A page could not be read, so its links were not checked" default-open="false">
+    The page has a syntax mistake, such as a component that is never closed. Fix the line in the message, then run `dai broken-links` again to check the page's links.
+  </Expandable>
+</ExpandableGroup>
+
+## Related
+
+- [Run the checks on pull requests](/cli/ci)
+- [Preview your docs locally](/cli/preview)
+- [Check links in the web editor](/write-and-publish/web-editor#broken-link-check)

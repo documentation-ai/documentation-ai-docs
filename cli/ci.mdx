@@ -1,0 +1,147 @@
+---
+title: Check your docs on every pull request
+description: >-
+  Run the Documentation.AI CLI in GitHub Actions or GitLab CI/CD, so a pull
+  request with a broken page or a dead link fails before you merge it.
+---
+import CliCiDrawing from "/snippets/cli/ci-drawing.mdx"
+
+Run the CLI's checks in your CI pipeline to catch mistakes in a pull request before they reach your live site. This page is for teams that keep their docs in a Git repository.
+
+<CliCiDrawing />
+
+<Callout kind="info">
+  **Before you begin**
+
+  - Know the folder in your repository that holds `documentation.json`. The examples use the root. For a folder such as `docs`, add it to each command: `dai validate docs`.
+  - You don't need a Documentation.AI API key. The checks only read your files.
+</Callout>
+
+## Add the checks
+
+<Tabs>
+  <Tab title="GitHub Actions" icon="github">
+    Create this file and commit it:
+
+    ```yaml title=".github/workflows/docs.yml"
+    name: Check docs
+
+    on: pull_request
+
+    permissions:
+      contents: read
+
+    jobs:
+      docs:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v7
+          - uses: actions/setup-node@v7
+            with:
+              node-version: 22
+          - run: npm install -g @documentation.ai/cli
+          - run: dai validate
+          - run: dai broken-links
+            if: always()
+          - run: dai lint
+            if: always()
+    ```
+
+    `if: always()` runs every check even when an earlier one fails, so one run shows every mistake.
+  </Tab>
+
+  <Tab title="GitLab CI/CD" icon="gitlab">
+    Add this job to `.gitlab-ci.yml`:
+
+    ```yaml title=".gitlab-ci.yml"
+    docs:
+      image: node:22
+      rules:
+        - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      script:
+        - npm install -g @documentation.ai/cli
+        - dai validate
+        - dai broken-links
+        - dai lint
+    ```
+
+    The job stops at the first check that fails.
+  </Tab>
+</Tabs>
+
+The next pull request shows the result. To stop a merge while a check fails, make the check required in your Git provider's branch settings.
+
+## Exit codes
+
+Each command ends with a code that tells your pipeline what happened:
+
+| Code | Meaning | What to do |
+| --- | --- | --- |
+| `0` | Passed | Nothing |
+| `1` | Found something to fix | Read the findings in the log |
+| `2` | Could not run | Check the folder, the options, and the message in the log |
+
+## Choose what fails
+
+| To fail on | Run |
+| --- | --- |
+| Warnings from `validate` too | `dai validate --strict` |
+| Dead links to other websites | `dai broken-links --check-external` |
+| Links that couldn't be checked | `dai broken-links --check-external --strict` |
+| Spelling mistakes | `dai lint --fail-on warning` |
+
+<Callout kind="tip">
+  A website can be down for a moment. Check external links on a schedule rather than on every pull request, so an outage elsewhere doesn't block your merge.
+</Callout>
+
+## Keep results the same between runs
+
+A new version of the CLI can find new mistakes. To decide yourself when that happens, install a fixed version:
+
+```bash
+npm install -g @documentation.ai/cli@0.1.0
+```
+
+## Read the result in a script
+
+Add `--json` to any check:
+
+```bash
+dai validate --json
+```
+
+```json
+{
+  "ok": false,
+  "directory": "/home/runner/work/docs/docs",
+  "errors": [
+    {
+      "severity": "error",
+      "code": "mdx_syntax_error",
+      "file": "getting-started/quickstart.mdx",
+      "line": 16,
+      "column": 1,
+      "message": "Expected a closing tag for `<Callout>`"
+    }
+  ],
+  "warnings": [],
+  "summary": {
+    "filesChecked": 4,
+    "specsChecked": 0,
+    "errorCount": 1,
+    "warningCount": 0
+  }
+}
+```
+
+Every check prints `ok`, `directory`, and `summary`. If the check could not run, it prints `"ok": false` and an `error` message.
+
+## Checks that Documentation.AI runs for you
+
+Documentation.AI can also check pages when it publishes them, with no pipeline of your own. See [Linting](/write-and-publish/linting) and [Broken Link Check](/write-and-publish/web-editor#broken-link-check).
+
+## Related
+
+- [What each check finds](/cli/checks)
+- [All options](/cli/commands)
+- [Review and approval workflow](/write-and-publish/review-and-approval-workflow)

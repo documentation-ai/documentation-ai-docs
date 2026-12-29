@@ -330,8 +330,8 @@ Create platform-specific guides that adapt to your users' operating systems:
 <Tabs>
   <Tab title="npm" icon="package">
     ```bash
-    npm install @documentation-ai/sdk
-    npm install --save-dev @documentation-ai/cli
+    npm install express
+    npm install --save-dev nodemon
     ```
     
     Add scripts to your package.json:
@@ -339,17 +339,17 @@ Create platform-specific guides that adapt to your users' operating systems:
     ```json
     {
       "scripts": {
-        "docs:dev": "doc-ai dev",
-        "docs:build": "doc-ai build",
-        "docs:deploy": "doc-ai deploy"
+        "dev": "nodemon server.js",
+        "test": "node --test",
+        "start": "node server.js"
       }
     }
     ```
   </Tab>
   <Tab title="pnpm" icon="package">
     ```bash
-    pnpm add @documentation-ai/sdk
-    pnpm add -D @documentation-ai/cli
+    pnpm add express
+    pnpm add -D nodemon
     ```
     
     Add scripts to your package.json:
@@ -357,17 +357,17 @@ Create platform-specific guides that adapt to your users' operating systems:
     ```json
     {
       "scripts": {
-        "docs:dev": "doc-ai dev",
-        "docs:build": "doc-ai build",
-        "docs:deploy": "doc-ai deploy"
+        "dev": "nodemon server.js",
+        "test": "node --test",
+        "start": "node server.js"
       }
     }
     ```
   </Tab>
   <Tab title="Yarn" icon="package">
     ```bash
-    yarn add @documentation-ai/sdk
-    yarn add --dev @documentation-ai/cli
+    yarn add express
+    yarn add --dev nodemon
     ```
     
     Add scripts to your package.json:
@@ -375,9 +375,9 @@ Create platform-specific guides that adapt to your users' operating systems:
     ```json
     {
       "scripts": {
-        "docs:dev": "doc-ai dev",
-        "docs:build": "doc-ai build",
-        "docs:deploy": "doc-ai deploy"
+        "dev": "nodemon server.js",
+        "test": "node --test",
+        "start": "node server.js"
       }
     }
     ```
@@ -388,8 +388,8 @@ Create platform-specific guides that adapt to your users' operating systems:
 <Tabs>
   <Tab title="npm" icon="package">
     ```bash
-    npm install @documentation-ai/sdk
-    npm install --save-dev @documentation-ai/cli
+    npm install express
+    npm install --save-dev nodemon
     ```
 
     Add scripts to your package.json:
@@ -397,9 +397,9 @@ Create platform-specific guides that adapt to your users' operating systems:
     ```json
     {
       "scripts": {
-        "docs:dev": "doc-ai dev",
-        "docs:build": "doc-ai build",
-        "docs:deploy": "doc-ai deploy"
+        "dev": "nodemon server.js",
+        "test": "node --test",
+        "start": "node server.js"
       }
     }
     ```
@@ -407,8 +407,8 @@ Create platform-specific guides that adapt to your users' operating systems:
 
   <Tab title="pnpm" icon="package">
     ```bash
-    pnpm add @documentation-ai/sdk
-    pnpm add -D @documentation-ai/cli
+    pnpm add express
+    pnpm add -D nodemon
     ```
 
     Add scripts to your package.json:
@@ -416,9 +416,9 @@ Create platform-specific guides that adapt to your users' operating systems:
     ```json
     {
       "scripts": {
-        "docs:dev": "doc-ai dev",
-        "docs:build": "doc-ai build",
-        "docs:deploy": "doc-ai deploy"
+        "dev": "nodemon server.js",
+        "test": "node --test",
+        "start": "node server.js"
       }
     }
     ```
@@ -426,8 +426,8 @@ Create platform-specific guides that adapt to your users' operating systems:
 
   <Tab title="Yarn" icon="package">
     ```bash
-    yarn add @documentation-ai/sdk
-    yarn add --dev @documentation-ai/cli
+    yarn add express
+    yarn add --dev nodemon
     ```
 
     Add scripts to your package.json:
@@ -435,9 +435,9 @@ Create platform-specific guides that adapt to your users' operating systems:
     ```json
     {
       "scripts": {
-        "docs:dev": "doc-ai dev",
-        "docs:build": "doc-ai build",
-        "docs:deploy": "doc-ai deploy"
+        "dev": "nodemon server.js",
+        "test": "node --test",
+        "start": "node server.js"
       }
     }
     ```

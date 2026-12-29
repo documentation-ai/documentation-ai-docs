@@ -4,11 +4,9 @@ description: >-
   Run dai dev to see your Documentation.AI site on your own computer. Every page,
   setting, and API spec you save shows in the browser at once.
 ---
-import CliPreviewDrawing from "/snippets/cli/preview-drawing.mdx"
-
 `dai dev` runs your documentation site on your computer. Use it to see a change before you commit it: each file you save shows in the browser at once.
 
-<CliPreviewDrawing />
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798542138823-q4ifjiwej0f-cli-dev.png?fm=auto&auto=compress%2Cformat" alt="dai dev in a terminal: a box with the preview address, network, and folder, then a line for each saved file. One save fails because a Callout is never closed, and the next save is marked fixed." caption="Each save shows in the terminal, and so does each mistake" width="963" height="480" priority="true" />
 
 <Callout kind="info">
   **Before you begin**
@@ -26,34 +24,17 @@ import CliPreviewDrawing from "/snippets/cli/preview-drawing.mdx"
     dai dev
     ```
 
-    Your browser opens the site, and the terminal shows its address:
-
-    ```text
-    ● Live preview  ready in 1.0s · v0.1.0
-
-    Local    http://localhost:3000
-    Network  add --host to open it on other devices
-    Folder   ~/docs
-    ```
+    Your browser opens the site, and the terminal shows its address next to **Local**.
   </Step>
 
   <Step title="Edit and save" icon="pencil" title-type="p">
-    Change a page in your editor and save it. The browser updates, and the terminal lists the file:
-
-    ```text
-    15:17:33  ↻  getting-started/quickstart.mdx  page · 12ms
-    ```
+    Change a page in your editor and save it. The browser updates, and the terminal lists the file with `↻`.
 
     Changes to `documentation.json`, API specs, CSS, and JavaScript show the same way.
   </Step>
 
   <Step title="Fix mistakes as they appear" icon="wrench" title-type="p">
-    If a saved page can't be shown, the terminal says why and where. Save it again once it's fixed:
-
-    ```text wrap
-    15:17:38  ✖  getting-started/quickstart.mdx: Expected a closing tag for `<Callout>` (10:1-10:22)
-    15:17:43  ✔  getting-started/quickstart.mdx  fixed  page · 26ms
-    ```
+    If a saved page can't be shown, the terminal marks it with `✖` and says why and where. Fix it and save again, and the file shows `✔` and **fixed**.
   </Step>
 
   <Step title="Stop the preview" icon="square" title-type="p">

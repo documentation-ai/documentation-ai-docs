@@ -29,15 +29,7 @@ dai validate
 
 Each finding says what to do, then gives the file, line, and column:
 
-```text wrap
-✖ The page "guides/refunds" has no file. Create guides/refunds.mdx, or remove it from the navigation.  nav_path_missing
-  documentation.json:28:13
-
-▲ Publishing does not upload media. Add these files to your Media Library and use the links it gives you.  local_media_not_published
-  getting-started/quickstart.mdx:14  "/images/invoices.png" won't show on your live site
-
-✖ 1 error  ·  ▲ 1 warning  ·  4 files
-```
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798542145907-d4npsnfj5rm-cli-validate.png?fm=auto&auto=compress%2Cformat" alt="dai validate reports one error, a page in the navigation that has no file, and one warning, an image that would not show on the live site." caption="One error to fix, and one warning" width="963" height="367" />
 
 - **✖ Error**: stops a publish, or is missing or broken on your live site. Fix it first.
 - **▲ Warning**: you can publish with it. Add `--strict` to fail on warnings too.
@@ -50,15 +42,7 @@ If you see `Ready to publish`, there are no errors.
 dai broken-links
 ```
 
-```text
-✖ /api/invoices is not a page
-  getting-started/quickstart.mdx:12:9  /api/invoices
-
-✖ /guides/webhooks#retries is not a heading on that page
-  getting-started/quickstart.mdx:12:60  /guides/webhooks#retries
-
-✖ 2 broken links  ·  4 files, 1 web link skipped (add --check-external)
-```
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798542151424-9nc3t8jvd99-cli-links.png?fm=auto&auto=compress%2Cformat" alt="dai broken-links lists four broken links: a missing page, a navigation entry without a file, a missing heading, and a missing image, each with its file and line." caption="Each broken link, with its file and line" width="963" height="457" />
 
 ### Check links to other websites
 
@@ -76,11 +60,7 @@ List every link to it, so you know what to change:
 dai broken-links --links-to getting-started/quickstart
 ```
 
-```text
-● 2 links to getting-started/quickstart
-  getting-started/introduction.mdx:6:45  /getting-started/quickstart
-  guides/webhooks.mdx:8:47               /getting-started/quickstart
-```
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798542156196-jy6aaicfj7-cli-linksto.png?fm=auto&auto=compress%2Cformat" alt="dai broken-links --links-to lists the two links to the quickstart page, with the file and line of each." caption="Every link to the quickstart page" width="963" height="277" />
 
 Add a heading to list only the links to that section: `--links-to guides/webhooks#verify-signatures`.
 
@@ -90,13 +70,7 @@ Add a heading to list only the links to that section: `--links-to guides/webhook
 dai lint
 ```
 
-```text wrap
-✖ getting-started/quickstart.mdx  2 findings
-  ▲ getting-started/quickstart.mdx:12:41   Did you really mean 'recieve'?  Vale.Spelling
-  ✖ getting-started/quickstart.mdx:12:100  'the' is repeated!  Vale.Repetition
-
-✖ 1 error  ·  ▲ 1 warning  ·  3 pages, Vale 3.25.1
-```
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1798542161358-7j5da4jvj7-cli-lint.png?fm=auto&auto=compress%2Cformat" alt="dai lint reports a misspelled word as a warning and a repeated word as an error, with the line of each." caption="A misspelled word and a repeated one" width="963" height="277" />
 
 A spelling mistake is a warning, so it doesn't fail the check. To fail on warnings too, run `dai lint --fail-on warning`.
 

@@ -92,6 +92,10 @@
           {
             "label": "Security",
             "href": "https://documentation.ai/security"
+          },
+          {
+            "label": "Cookie settings",
+            "href": "#c15t-preferences"
           }
         ]
       },
@@ -1138,14 +1142,12 @@
     },
     {
       "src": "scripts/home-links.js"
+    },
+    {
+      "src": "scripts/cookie-consent.js"
     }
   ],
   "ai": {},
-  "integrations": {
-    "gtm": {
-      "tagId": "GTM-NDB4L6DV"
-    }
-  },
   "redirects": [
     {
       "source": "/api-documentation-and-playground/graphql-support",

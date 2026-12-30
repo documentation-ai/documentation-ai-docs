@@ -99,19 +99,23 @@ That distinction matters because saving a branch and publishing the live site ar
 
 Preview sites let you review a non-live branch on its own URL before merging or publishing changes. This is the safest way to check larger edits, page structure changes, or updates that need approval.
 
-Preview sites are available on every plan.
+Preview sites require the Professional plan or AppSumo Tier 4. Turn on previews for each documentation project in **Settings → Publishing**.
 
 <Steps>
+  <Step title="Turn on previews" icon="settings" title-type="p">
+    In **Settings → Publishing**, turn on **Build a preview for each branch**. The branch's preview is built the next time it is saved or pushed to.
+  </Step>
+
   <Step title="Save changes on a non-live branch" icon="save" title-type="p">
     Work on a non-live branch, then save your changes from that branch.
 
-    On eligible plans, saving changes can create a preview site for that branch.
+    Saving the branch starts a preview build.
   </Step>
 
   <Step title="Wait for the preview to become available" icon="clock" title-type="p">
-    A preview link appears only when a preview site is available and ready.
+    A preview link appears only when your plan includes previews, previews are turned on for the project, and the preview is ready.
 
-    If you do not see a preview link yet, the preview may still be processing, or your plan may not include preview sites.
+    If you do not see a preview link yet, the preview may still be processing.
   </Step>
 
   <Step title="Open the preview URL" icon="external-link" title-type="p">
@@ -128,7 +132,7 @@ Preview sites are available on every plan.
 </Steps>
 
 <Callout kind="info" collapsed="false">
-  If your plan does not include preview sites, the dashboard shows an upgrade prompt instead of a working preview flow.
+  If your plan does not include previews, **Settings → Publishing** shows an upgrade prompt instead of a switch. The branch menu and branches dialog say whether previews require an upgrade or are turned off in **Settings → Publishing**.
 </Callout>
 
 ### Live preview or preview site

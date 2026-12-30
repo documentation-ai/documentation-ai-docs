@@ -71,6 +71,8 @@ Choose where readers open the assistant. These settings are also under **Setting
 
 Both entry points are on by default, and each can be turned off on its own. They only apply while **Enable AI Assistant** is on: turning the assistant off hides both.
 
+[Add to assistant](#how-add-to-assistant-behaves) has no switch of its own: readers can use it whenever **Enable AI Assistant** is on.
+
 ### Placeholder text
 
 To change the text in the empty Ask AI bar and chat box, open **Site Config** in the Editor, choose **AI Agent**, set **Placeholder text**, and publish. An empty field keeps the defaults, **Ask a question** and **Write a message...**. In `documentation.json` it is [`ai.ai-assistant:placeholder`](/customize/site-configuration#ai-assistant-configuration).
@@ -171,6 +173,7 @@ Readers open the assistant from the entry points you turn on:
 
 - **Ask AI Button** – click **Ask AI** in the navbar to open the assistant.
 - **Ask AI Bar** – type a question in the **Ask a question** bar at the bottom of the page and press **Enter**. The assistant opens with the question already asked. Press **Shift+Enter** for a new line; the bar grows to fit a longer question.
+- **Add to assistant** – select text on a page and click **Add to assistant** above it, or press **⌘I** (**Ctrl+I** on Windows and Linux). The assistant opens with the selected text above its message box, ready for a question about it.
 
 Then:
 
@@ -188,6 +191,19 @@ How the assistant opens depends on the settings you choose. You can present it a
 - **Steps aside while the assistant is open** – the assistant has its own input, so the bar hides until it closes.
 - **On phones** – the bar takes the place of the floating **Ask AI** button.
 - **Not in embedded docs** – [Embedded Docs](/embedded-docs/overview) have their own Ask AI bar, set up in the embed.
+
+### How Add to assistant behaves
+
+<Image src="https://blob-cdn.documentation.ai/org-53a37986-2c9e-4094-b9e8-1e1ffae9e9ee/doc-b389b141-ae58-4fd5-91f9-6702fae9ac58/1797575928430-srj8nyv5cs-add-to-assistant.png?fm=auto&auto=compress%2Cformat" width="2392" height="1432" alt="A docs page with a list item selected and the Add to assistant button above it, with the Ctrl+I shortcut; beside it, the AI Assistant with an earlier selected text as a tab above its message box." caption="Select text, then click Add to assistant or press Ctrl+I. Each selected text shows as a tab above the message box." style="width: 720px; height: auto; margin: 0 auto;" />
+
+- **Several at once** – readers can add more text, from the same page or another one, before they send. Each selected text shows as its own tab above the message box, and **Remove selected text** (the **×** on a tab) takes one out.
+- **With or without a question** – readers can type a question about the selected text, or send it on its own to have the assistant explain it. In [Ask AI Analytics](/analytics/overview#ai-assistant), a message sent with no question shows its selected text as the question.
+- **Sent with its page** – the assistant gets each selected text with the path of the page it came from, and answers from your docs as usual. The selected text also shows in the sent message and stays part of the conversation for follow-up questions.
+- **Keeps the conversation** – adding text while the assistant is open adds it to the message box and leaves the conversation as it is.
+- **Limits** – a selected text longer than 4,000 characters is cut to its first 4,000. One message can carry up to 10; adding another replaces the oldest. A conversation can hold up to 40,000 characters of selected text, after which readers start a new chat. A sent message that has selected text can't be edited; readers ask again instead.
+- **Only the page's own text** – text in the navbar, the sidebar, a form field or the assistant itself offers no button.
+- **Not in embedded docs** – [Embedded Docs](/embedded-docs/overview) show the assistant in your own product, so selecting text in them offers no button.
+- **Hide it with custom CSS** – add `.dai-add-to-assistant { display: none; }` to your [custom CSS](/customize/custom-css).
 
 ## Use it in your product
 

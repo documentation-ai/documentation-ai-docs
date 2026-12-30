@@ -17,12 +17,12 @@
     "actions": {
       "primary": {
         "title": "Get Started",
-        "link": "https://dashboard.documentation.ai/signup"
+        "link": "https://app.documentation.ai/signup"
       },
       "links": [
         {
           "title": "Login",
-          "link": "https://dashboard.documentation.ai/login"
+          "link": "https://app.documentation.ai/login"
         },
         {
           "title": "Book a Demo",

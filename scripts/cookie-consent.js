@@ -82,6 +82,12 @@
     button[data-variant="primary"][data-mode="stroke"]:not(.headless):hover {
       background-color: var(--da-muted);
     }
+    /* Above the "Ask a question" bar, where the banner would cover it. */
+    @media (width < 1360px) {
+      [data-testid="consent-banner-root"][data-position]:not(.headless) {
+        padding-bottom: 100px;
+      }
+    }
   `
 
   window.c15t = window.c15t || []

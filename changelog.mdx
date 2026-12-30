@@ -2,7 +2,7 @@
 title: Release Notes
 description: 'Changes, fixes, and improvements across versions'
 ---
-<Update label="2026-12-29" description="The Documentation.AI CLI: preview your docs locally, check them before you publish, and connect your AI agents" tags={["feature"]}>
+<Update label="2026-12-29" description="Documentation.AI CLI, Broken Link Check, live preview, API reference, analytics, and Reader MCP updates" tags={["feature","improvement","fix"]}>
   ## Documentation.AI CLI
 
   `dai` is the Documentation.AI command line tool, for teams that keep their docs in a Git repository and the AI agents that work there. Install it with `npm install -g @documentation.ai/cli`. Previews and checks run on your computer and need no Documentation.AI account. See [Documentation.AI CLI](/cli/overview).
@@ -11,6 +11,48 @@ description: 'Changes, fixes, and improvements across versions'
   - **Checks before you publish**: `dai validate` finds pages, settings, and API specs that would break when you publish, `dai broken-links` finds links, headings, and images that lead nowhere, and `dai lint` checks spelling and style with your Linting rules. See [Check your docs before you publish](/cli/checks).
   - **Checks on pull requests**: run the same checks in GitHub Actions or GitLab CI/CD, so a pull request with a broken page or a dead link fails before you merge it. See [Check your docs on every pull request](/cli/ci).
   - **Connect AI agents**: `dai setup` connects Claude Code, Cursor, Codex, VS Code, Claude, and ChatGPT to the Authoring MCP Server. See [Connect AI agents from the terminal](/cli/connect-agents).
+
+  ## Broken Link Check
+
+  Turn on Broken Link Check to review links as part of a deployment. The editor panel and deployment notifications show findings for links in changed pages, links to deleted or renamed pages, and links to headings removed from changed pages. The check also covers footer, logo, and sidebar links. Broken Link Check is available on Standard and above.
+
+  ## Live preview
+
+  Preview unpublished page edits in the editor, including changes to custom CSS, API specs, and snippets. See [Web editor](/write-and-publish/web-editor).
+
+  ## Badge and Prompt components
+
+  Add inline badges to label content and Prompt cards that readers can copy or open in an enabled AI tool. Configure badge colors and appearance in the editor. See [Badge](/components/badge) and [Prompt](/components/prompt).
+
+  ## Preview deployments
+
+  Turn on preview deployments for each documentation project in **Settings → Publishing**. Preview deployments are available on Professional and AppSumo tier 4.
+
+  ## Plans and billing
+
+  New organizations start with a 14-day Professional trial. Free starter now includes 1,000 AI credits per month; Automations require Standard, and Editor and Viewer roles are available from Standard.
+
+  ## Improvements
+
+  - **AI analytics question categories**: Group reader questions into categories named on the Analytics page. The assistant can add a category when none fits, up to a limit; uncategorised questions sort last.
+  - **Traffic analytics**: The Traffic page now splits page views into human, agent, and other-bot views, with unique visitors, search, sorting, and paging. See [Analytics overview](/analytics/overview).
+  - **Search**: Add keywords in **Page settings → Search** to help readers find a page by additional terms. Boost or bury pages and groups, or keep a page out of site search. Readers can filter results by product and use filters inside the search bar; result snippets highlight matching text. Configure search and Ask AI placeholder text under Branding.
+  - **Ask AI**: Readers can select text on a page and add it to the assistant with the page context. Ask AI uses Turnstile protection and a per-site daily question limit. When AI credits are empty, the assistant returns a message with the site owner's email or support link if one is set. See [AI Assistant](/ai/ai-assistant) and [AI Credits](/ai/ai-credits).
+  - **API reference**: Readers can download the uploaded API spec from the page menu, including endpoints hidden from the reference. Use `x-hidden` and `x-excluded` in a spec to control the reference, and configure example prefilling for playground inputs. See [Organize API reference](/api-documentation-and-playground/organize-api-reference) and [Interactive playground setup](/api-documentation-and-playground/interactive-playground-setup).
+  - **Linting**: Linting runs during deployment after a commit. Use Fix with AI to have the agent address lint findings. See [Web editor](/write-and-publish/web-editor).
+  - **Editor and dashboard**: New pages open immediately while creation finishes, and organization and documentation URLs now identify the workspace. Comment notifications open on the relevant branch.
+  - **Publishing**: Preview links appear when a preview deployment is ready. Deployments retry with more memory after running out of memory, and Git repositories with SHA-256 commits are supported.
+  - **Reader MCP search**: Results now use page search boosts. Results also include links to preview, changes, and settings, and plan refusals identify where to see the plans. See [Reader MCP Server](/ai/reader-mcp-server).
+  - **Analytics retention**: Reader analytics older than one year are deleted, including page views, search queries, AI questions, answer feedback, Assistant API requests, and page feedback. See [Data retention](/help/data-retention).
+  - **Embedded AI Assistant**: Proxies forwarding the Assistant API from your domain must forward only `Origin` and `Referer`. Rate limiting uses the connecting address, so readers behind a proxy share its limit of 10 questions per minute. See [AI Assistant](/ai/ai-assistant).
+
+  ## Fixes
+
+  - **Embedded AI Assistant**: Widget version 1.1.1 shows the assistant's own message when the site's daily questions run out, instead of a generic wait message.
+  - **Private publishing**: Private sites no longer go live without their access protection.
+  - **Agent editing**: The agent can edit an existing page with an empty body.
+  - **Broken Link Check**: Page links ending in `.md` and links that work through wildcard redirects are recognized correctly.
+  - **Security**: Frontmatter is no longer executed as code.
 </Update>
 
 <Update label="2026-12-14" description="Review and approval workflow, preview change markers, editor linting, related pages, navigation, and platform improvements" tags={["feature","improvement","fix"]}>
